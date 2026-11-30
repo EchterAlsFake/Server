@@ -28,9 +28,9 @@ pip install unofficial-api-for-beeg
 For **TS→MP4 remuxing** and metadata tagging support (recommended for HLS downloads with `remux=True`), ensure `ffmpeg` is installed on your system `PATH` (or set `RuntimeConfig.ffmpeg_path`).
 
 **Note**
-Requires **Python ≥ 3.12**. `eaf_base_api ≥ 4.2.5` is installed automatically as a dependency.
+Requires **Python ≥ 3.12**. `eaf-base-api>=4.3.0` is installed automatically as a dependency.
 
-Release **1.7.4** requires `eaf-base-api>=4.2.5` from PyPI. A local base-API checkout is not required.
+Release **1.7.6** requires `eaf-base-api>=4.3.0` from PyPI. A local base-API checkout is not required.
 
 ## Quick Start
 
@@ -57,6 +57,31 @@ async def main():
 
 asyncio.run(main())
 ```
+
+## Account quick start
+
+Account support was added in Beeg API 1.7.6 and requires `eaf-base-api>=4.3.0`. Install the browser extra with `pip install 'unofficial-api-for-beeg[browser]>=1.7.6'` and sign in to Beeg in your browser.
+
+```python
+import asyncio
+
+from base_api import BaseCore
+from beeg_api import Client
+
+
+async def main():
+    async with BaseCore() as core:
+        client = Client(core=core)
+        account = await client.login_from_browser("brave")
+        async with account.get_liked_videos(pages="all") as videos:
+            async for result in videos:
+                print(result.unwrap().url)
+
+
+asyncio.run(main())
+```
+
+See the [client reference](reference/client.md#account-login-and-libraries) for cookie-jar login and all account collections.
 
 ## Configuration
 

@@ -12,8 +12,8 @@ keywords:
 
 # Porndoe API getting started
 
-Version 1.0.1. Package: `unofficial-api-for-porndoe`. Import: `porndoe_api`.
-Requires Python 3.12+ and `eaf-base-api>=4.2.2` with `selectolax`.
+Version 2.0.0. Package: `unofficial-api-for-porndoe`. Import: `porndoe_api`.
+Requires Python 3.12+ and `eaf-base-api[hls]>=4.3.0` with `selectolax`.
 
 Install from PyPI:
 

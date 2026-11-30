@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">RedGIFs API</span>
                 </a>
-                <span class="sidebar-version">v1.0.0</span>
+                <span class="sidebar-version">v1.1.0</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -75,7 +75,7 @@
                             <span aria-hidden="true">/</span>
                             <span>RedGIFs API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v1.0.0</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v1.1.0</div>
                         <h1>RedGIFs API</h1>
                         <p>An asynchronous Python API for RedGIFs videos, images, creator profiles, tags, niches, public collections, lazy API/HTML metadata and direct downloads. Powered by eaf_base_api.</p>
                         <div class="hero-actions">
@@ -108,7 +108,7 @@
                         <section class="section" id="getting-started">
 <h2>RedGIFs API getting started</h2>
 <p>Version <strong>1.0.0</strong>. Distribution: <code>unofficial-api-for-redgifs</code>. Import: <code>redgifs_api</code>.
-Requires Python 3.12+, <code>eaf-base-api&gt;=4.2.6</code>, and <code>selectolax</code>.</p>
+Requires Python 3.12+, <code>eaf-base-api&gt;=4.3.0</code>, and <code>selectolax</code>.</p>
 <p>Install from PyPI:</p>
 <pre><code class="language-sh">pip install unofficial-api-for-redgifs
 </code></pre>
@@ -1926,6 +1926,11 @@ validation. The latest suite has 38 passing and 12 rate-limited failures; see
 
 <section class="section" id="changelog">
 <h2>Changelog — RedGIFs API</h2>
+    <h3>1.1.0 — 2026-11-15</h3>
+    <ul>
+        <li>Follow the server's page totals for search and profiles. Collection streams keep the source order of images and videos.</li>
+    </ul>
+
 <h3>0.1.0 — initial local implementation</h3>
 <ul>
 <li>Async <code>Client</code>, <code>Video</code>, <code>Image</code>, <code>User</code>, <code>Niche</code>, <code>Collection</code> and immutable <code>Tag</code> records.</li>

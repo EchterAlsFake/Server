@@ -1,7 +1,3 @@
-const docsMessages = JSON.parse(document.getElementById('docs-messages')?.textContent || '{}');
-const docsText = (message, values = {}) => (docsMessages[message] ?? message)
-    .replace(/%\((\w+)\)s/g, (token, name) => values[name] ?? token);
-
 (() => {
     "use strict";
 
@@ -16,7 +12,7 @@ const docsText = (message, values = {}) => (docsMessages[message] ?? message)
         if (!sidebar || !mobileToggle || !mobileOverlay) return;
         sidebar.classList.toggle("open", open);
         mobileToggle.setAttribute("aria-expanded", String(open));
-        mobileToggle.setAttribute("aria-label", docsText(open ? "Close navigation" : "Open navigation"));
+        mobileToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
         mobileOverlay.hidden = !open;
         document.body.classList.toggle("nav-open", open);
     };
@@ -76,7 +72,7 @@ const docsText = (message, values = {}) => (docsMessages[message] ?? message)
 
     const showCopiedState = (element, idleText = "Copy") => {
         const previous = element.textContent;
-        element.textContent = docsText("Copied");
+        element.textContent = "Copied";
         element.setAttribute("aria-live", "polite");
         window.setTimeout(() => {
             element.textContent = previous || idleText;
@@ -91,7 +87,7 @@ const docsText = (message, values = {}) => (docsMessages[message] ?? message)
             await writeClipboard(code.textContent);
             showCopiedState(button);
         } catch {
-            button.textContent = docsText("Copy failed");
+            button.textContent = "Copy failed";
         }
     };
 
@@ -103,7 +99,7 @@ const docsText = (message, values = {}) => (docsMessages[message] ?? message)
             await writeClipboard(command);
             showCopiedState(status);
         } catch {
-            status.textContent = docsText("Copy failed");
+            status.textContent = "Copy failed";
         }
     };
 
@@ -142,7 +138,7 @@ const docsText = (message, values = {}) => (docsMessages[message] ?? message)
             : null;
         if (heading.tagName === "H2" && sectionAnchor) return sectionAnchor.id;
 
-        heading.id = uniqueHeadingId(slugify(heading.dataset.sourceHeading || heading.textContent));
+        heading.id = uniqueHeadingId(slugify(heading.textContent));
         return heading.id;
     };
 
@@ -154,7 +150,7 @@ const docsText = (message, values = {}) => (docsMessages[message] ?? message)
         const anchor = document.createElement("a");
         anchor.className = "heading-anchor";
         anchor.href = `#${target}`;
-        anchor.setAttribute("aria-label", docsText("Link to %(heading)s", {heading: headingLabel(heading)}));
+        anchor.setAttribute("aria-label", "Link to " + headingLabel(heading));
         anchor.textContent = "#";
         heading.append(anchor);
     });

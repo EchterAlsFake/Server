@@ -119,23 +119,32 @@ Type: str | None; Source: HTML; Description: Author's profile URL
 
 Type: dict[str, Any] | None; Source: HTML; Description: Author details: name, link, video count, subscriber count
 
-**Important**
-To download a video, you **must** load the HTML source (either via `client.get_video(url, load_html=True)` or by calling `await video.load_sources("html")` afterward). The m3u8 streaming URLs are only available from that source.
+To inspect `m3u8_base_url` yourself, load the HTML source first. The download
+method fetches playback metadata as needed.
 
 ## Methods & Properties
 
 ## download
 
-Downloads the video via HLS streaming. Auto-appends the video title to the output path unless `no_title=True` is set on the config.
+Downloads a video using HLS with MP4 fallback, or requests MP4 directly when the
+primary configuration is `DownloadConfigRAW`. The title is appended to the
+output directory unless `no_title=True`.
 
 ```python
 await video.download(
-    configuration: DownloadConfigHLS
+    configuration: DownloadConfigHLS | DownloadConfigRAW,
+    backup_configuration: DownloadConfigRAW | None = None,
+    *,
+    on_raw=None
 ) -> bool | DownloadReport
 ```
 
 ### Parameters
-- configuration DownloadConfigHLS — HLS download settings. See [Downloading](../guides/downloading.md).
+- `configuration` — Primary HLS or RAW settings.
+- `backup_configuration` — Optional settings for RAW fallback from HLS.
+- `on_raw` — Optional callback when the downloader starts MP4.
+
+See [Downloading](../guides/downloading.md).
 
 ### Returns
 

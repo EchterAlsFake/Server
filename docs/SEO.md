@@ -277,10 +277,11 @@ in `pf_server/website_locale.py`. Translations were drafted locally with
 [Spanish](https://huggingface.co/michaelfeil/ct2fast-opus-mt-en-es), and
 [Chinese](https://huggingface.co/Zoowr/opus-mt-en-zh-ct2-int8), and
 [AI4Bharat IndicTrans2 for Hindi](https://huggingface.co/zaidwhys/indictrans2-en-indic-dist-200M-ct2-int8).
-The catalogs incorporate edited guide copy and labels from the app. The
-documentation uses its own catalogs in `i18n/docs/`. Checkout records the
-localized declarations alongside the English contract snapshot. Rendering uses
-repository files and needs no translation service.
+The catalogs incorporate edited guide copy and labels from the app. API
+documentation and the documentation site's transparency page are served in
+English. Legacy documentation URLs with a language prefix redirect to the
+English page. Checkout records the localized declarations alongside the
+English contract snapshot. Rendering uses repository files.
 
 For a new release, put translations in the website release manifest alongside
 the English `notes` field. Use the URL locale codes as keys, for example

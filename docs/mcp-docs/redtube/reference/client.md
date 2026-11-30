@@ -20,9 +20,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the Redtube API.
 
-## URL handling in 1.4.3
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile pagination retains query filters and the resolved localized host. Relative video links use the listing origin, and user playlist URLs retain the user slug and host. Channel lookups accept singular and plural channel paths. A configured `Accept-Language` header is preserved.
+This version requires `eaf-base-api>=4.3.0`. Profile pagination retains query filters and the resolved localized host. Relative video links use the listing origin, and user playlist URLs retain the user slug and host. Channel lookups accept singular and plural channel paths. A configured `Accept-Language` header is preserved.
 
 Main entry point class to execute searches and load resource models.
 
@@ -160,14 +160,17 @@ Queries Redtube search index pages and yields video scrape results.
 ```python
 async for result in client.search(
     query: str,
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - query str — Search query words
-- pages int — Number of search pages to parse
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads `html`.
 
 ### Returns

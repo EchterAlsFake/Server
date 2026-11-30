@@ -71,6 +71,10 @@ await video.download(
 
 Alongside the title and duration, Video exposes `tags: list[str] | None`, `author: str | None`, `thumbnail: str | None` and `publish_date: str | None` from its `api` source. `video_id` can be an integer or string. Author metadata can be absent when the upstream tags do not identify an owner or performer.
 
+## Credits and publication metadata
+
+`owners` and `people` are lists of names from API owner and person tags. The existing `author` and `tags` fields are still available.
+
 ## Related MCP documents
 
 - [Beeg API getting started](../getting-started.md)

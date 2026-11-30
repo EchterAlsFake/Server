@@ -92,13 +92,16 @@ Iterates over videos in the playlist. Uses the internal chunked API for paginate
 
 ```python
 async for result in playlist.get_videos(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of chunked playlist pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default constructs results without eager source loading.
 
 ### Returns

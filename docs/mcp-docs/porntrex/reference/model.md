@@ -46,13 +46,16 @@ Iterates over the videos uploaded/featuring this model.
 
 ```python
 async for result in model.videos(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Pages to parse (default: `2`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Per-iterator concurrency, source loading, ordering, retry, error-mode, and custom-handler settings. The package default loads the `html` source.
 
 ### Returns

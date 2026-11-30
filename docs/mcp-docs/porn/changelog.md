@@ -8,6 +8,19 @@ keywords: ["Porn.com", "porn_api", "unofficial-api-for-porn", "changelog", "0.1.
 
 # Changelog — Porn.com API
 
+## 0.2.1 — 2026-11-30
+
+- Follow explicit Next links on empty listing pages.
+- Report scenes that redirect to another provider as unavailable through the Porn.com SDK.
+
+[PyPI 0.2.1](https://pypi.org/project/unofficial-api-for-porn/0.2.1/)
+
+## 0.2.0 — 2026-11-15
+
+- Use the shared paginator for search, collection videos, and profile directories. Check the numbered route when a listing stops showing a Next link.
+
+[PyPI 0.2.0](https://pypi.org/project/unofficial-api-for-porn/0.2.0/)
+
 ## 0.1.0
 
 - Initial async Client and typed `Video`, `Rendition`, `Collection`, `Pornstar`,

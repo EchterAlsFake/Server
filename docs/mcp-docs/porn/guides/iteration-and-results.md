@@ -9,9 +9,9 @@ keywords: ["Porn.com", "porn_api", "unofficial-api-for-porn", "ScrapeResult", "I
 # Iteration and results — Porn.com API
 
 Search, profile/category/source videos, related videos, and directories return
-async `ScrapeResult` streams. Defaults construct observed summaries and raise
-terminal errors. Every result must be unwrapped; a configured yielded failure
-must not silently disappear from the caller's loop.
+async `ScrapeResult` streams. Use `result.unwrap()` to read each item or raise
+the stored error. Methods that return `PaginatedStream` directly also expose a
+completion summary.
 
 ```python
 from contextlib import aclosing
@@ -50,16 +50,19 @@ configuration is passed through to the shared Helper for each page.
 - Disabled/missing Next links are not sufficient proof of completion. If more
   pages were requested, the established `pg` route is probed until a genuine
   empty page or terminal boundary 404. Repeated URLs/entire pages raise errors.
-- A boundary probe's 404 ends iteration. An explicitly requested initial page
-  returning 404 raises a typed page error. Other failures remain governed by
-  the caller's error policy. A skipped/failed page cannot establish completeness.
+- A 404 ends iteration for a boundary probe or an out-of-range `start_page`
+  after the first page has been verified. A 404 on an advertised Next link is
+  a page error. Other failures follow the caller's error policy.
 
-The verified Mia Khalifa grid disables Next at page 13, but pages 14–23 still
-contain videos. Page 24 returns 404. `pages="all"` includes these extra live pages.
+The November 10 Mia Khalifa grid disabled Next at page 13. Numbered pages 14–23
+still contained videos, and `pages="all"` included them.
 No hard-coded page size or advertised count truncates the feed.
+
+An empty page with a Next link is followed. A large source index can contain
+gaps between populated pages.
 
 Only actual cards in the intended video grid become items; native ad slots have
 no video identity and are excluded. Duplicate/pinned IDs and recommendations
 blended into that grid are preserved in site order. `video_count` is an advertised
-slot total, not a unique-ID count. [Reconciliation](live-validation.md) records
-the observed differences exactly. Use `aclosing` when stopping a stream early.
+site total that can differ from the visible grid size. [Live validation](live-validation.md)
+records both counts. Use `aclosing` when stopping a stream early.

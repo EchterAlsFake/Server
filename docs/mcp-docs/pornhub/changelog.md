@@ -13,7 +13,34 @@ keywords:
 
 Records the versions and documented changes for the PornHub API.
 
-## 5.4.6 — 2026-10-27 (current)
+## 6.0.3 — 2026-11-27
+
+- Keep the channel's selected sort and language host when following its own video list.
+- Preserve the caller's routing and playback restrictions when a download refreshes its sources.
+
+[PyPI 6.0.3](https://pypi.org/project/unofficial-api-for-pornhub/6.0.3/)
+
+## 6.0.2 — 2026-11-25
+
+- New sessions no longer set cookies that assert age or access status.
+
+## 6.0.1 — 2026-11-17
+
+- Follow pagination when an uploads tab resolves to the same profile's main videos tab.
+
+## 6.0.0 — 2026-11-15
+
+- Use "all" for full listings and start_page for one-based offsets across search, profiles, and supported account feeds.
+
+## 5.4.8 — 2026-11-14
+
+- Reject a Short page that omits the requested Short instead of returning another item from the page.
+
+## 5.4.7 — 2026-11-12
+
+- Refresh expired HLS sources when playback requests fail.
+
+## 5.4.6 — 2026-10-27
 - Parse HubTraffic search results as JSON instead of treating them as HTML.
 - Use the correct upload and GIF routes for regular users, with more resilient profile listing extraction.
 - Fix photo extension parsing and album downloads to directory paths.

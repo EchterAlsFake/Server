@@ -1,7 +1,7 @@
 <!-- SLOT:TITLE = Porndoe API -->
 <!-- SLOT:HERO_TITLE = Porndoe API -->
 <!-- SLOT:HERO_SUBTITLE = An asynchronous Python API for the Porndoe video catalog, with rich metadata, search, pornstar and channel profiles, categories and downloads. Powered by eaf_base_api. -->
-<!-- SLOT:VERSION = 1.0.1 -->
+<!-- SLOT:VERSION = 2.0.0 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-porndoe -->
 <!-- SLOT:PYPI_PACKAGE = unofficial-api-for-porndoe -->
 
@@ -24,8 +24,8 @@
 <!-- BEGIN:MAIN_CONTENT -->
 <section class="section" id="getting-started">
 <h2>Porndoe API getting started</h2>
-<p>Version 1.0.1. Package: <code>unofficial-api-for-porndoe</code>. Import: <code>porndoe_api</code>.
-Requires Python 3.12+ and <code>eaf-base-api&gt;=4.2.2</code> with <code>selectolax</code>.</p>
+<p>Version 2.0.0. Package: <code>unofficial-api-for-porndoe</code>. Import: <code>porndoe_api</code>.
+Requires Python 3.12+ and <code>eaf-base-api[hls]&gt;=4.3.0</code> with <code>selectolax</code>.</p>
 <p>Install from PyPI:</p>
 <pre><code class="language-sh">pip install unofficial-api-for-porndoe
 </code></pre>
@@ -875,7 +875,7 @@ Unsuccessful downloads raise an error and give the process a failing exit code.<
 
 <section class="section" id="supported-platforms">
 <h2>Supported platforms — Porndoe API</h2>
-<p>Requires Python 3.12 or later, <code>selectolax</code> and <code>eaf-base-api&gt;=4.2.2</code>.
+<p>Requires Python 3.12 or later, <code>selectolax</code> and <code>eaf-base-api[hls]&gt;=4.3.0</code>.
 The base engine uses curl-cffi for asynchronous networking. Platform availability
 depends on compatible dependency wheels or a working native build environment.
 No browser or JavaScript runtime is required by the wrapper.</p>
@@ -888,6 +888,16 @@ cookies, cache, pacing and concurrency configuration. See
 
 <section class="section" id="changelog">
 <h2>Changelog — Porndoe API</h2>
+    <h3>2.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Apply one-based offsets to video listings, directories, and profile cross-listings. Preserve the language host and sorting when following pages.</li>
+    </ul>
+
+    <h3>1.0.2 — 2026-11-14</h3>
+    <ul>
+        <li>Preserve structured credits and roles for metadata export.</li>
+    </ul>
+
 <h2>1.0.1</h2>
 <ul>
 <li>Parse video totals, page sizes and profile fields on the German, French,

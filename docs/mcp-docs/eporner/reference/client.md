@@ -18,9 +18,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the Eporner API.
 
-## URL handling in 2.4.3
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Video IDs are read from the URL path, excluding query parameters and fragments; embed links are normalized to full video pages. Pornstar and channel objects expose `total_pages` from HTML pagination links. Their `videos(pages=0)` iterates the discovered pages instead of using a fixed page count.
+This version requires `eaf-base-api>=4.3.1`. Video IDs are read from the URL path, excluding query parameters and fragments; embed links are normalized to full video pages. A profile exposes `total_pages` when its page has an explicit last-page link. Iteration can still follow numbered navigation when that field is empty.
 
 Scraper instance to orchestrate requests and retrieve media objects.
 
@@ -69,8 +69,10 @@ async for result in client.search_videos(
     sorting_order: str | Order = Order.latest,
     sorting_low_quality: str | LowQuality = LowQuality.include_low_quality_content,
     per_page: int = 30,
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
@@ -80,7 +82,8 @@ async for result in client.search_videos(
 - sorting_order Order | str — Sort order (see [Sorting Enums](sorting-enums.md))
 - sorting_low_quality LowQuality | str — Low quality exclusions (see [Sorting Enums](sorting-enums.md))
 - per_page int — Number of video results per index page
-- pages int — Number of search pages to parse
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Concurrency, source loading, ordering, retry, and error policy; defaults to Eporner's API+HTML configuration
 
 ### Returns
@@ -94,13 +97,18 @@ Retrieves video lists categorized under specific tags.
 ```python
 async for result in client.get_videos_by_category(
     category: str | Category,
-    iterator_config: IteratorConfig | None = None
+    iterator_config: IteratorConfig | None = None,
+    *,
+    pages: int | Literal["all"] = 1,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - category Category | str — Eporner Category enum (e.g. `Category._4K`)
-- iterator_config IteratorConfig | None — Concurrency, source loading, ordering, retry, and error policy; defaults to Eporner's API+HTML configuration
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
+- iterator_config IteratorConfig | None — Concurrency, source loading, ordering, retries, and error handling. By default, results use listing-card metadata.
 
 ### Returns
 
@@ -146,7 +154,7 @@ await client.get_channel(
 
 ## Behavior and edge cases
 
-Search defaults are `Gay.include_gay_content`, `Order.latest`, `LowQuality.include_low_quality_content`, `per_page=30` and `pages=2`. Pages must be positive; `per_page` must be between 1 and 1000. Invalid enum values raise `ValueError`. Search pagination is one-based. Video identity handling also accepts localized `/porno-video/` paths.
+Search defaults are `Gay.include_gay_content`, `Order.latest`, `LowQuality.include_low_quality_content`, `per_page=30` and `pages=1`. Use `pages="all"` for the full result set; `per_page` must be between 1 and 1000. Invalid enum values raise `ValueError`. Search pagination is one-based. Video identity handling also accepts localized `/porno-video/` paths.
 
 ## Related MCP documents
 

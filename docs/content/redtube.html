@@ -6,7 +6,7 @@
 <!-- SLOT:TITLE = Redtube API -->
 <!-- SLOT:HERO_TITLE = Redtube API -->
 <!-- SLOT:HERO_SUBTITLE = A fully asynchronous Python API wrapper and scraper for Redtube. Fetch video details, custom playlists, publishers channels, users, and pornstars. Stream downloads via HLS. Powered by the eaf_base_api networking engine. -->
-<!-- SLOT:VERSION = 1.4.4 -->
+<!-- SLOT:VERSION = 2.0.1 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-redtube -->
 <!-- SLOT:PYPI_PACKAGE = unofficial-api-for-redtube -->
 
@@ -119,10 +119,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. <code>eaf_base_api ≥ 4.2.5</code> is installed automatically.
+        Requires <strong>Python ≥ 3.12</strong>. <code>eaf-base-api&gt;=4.3.0</code> is installed automatically.
     </div>
 
-<p>Release <strong>1.4.4</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>2.0.1</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -156,8 +156,9 @@ asyncio.run(main())</code></pre>
 <div class="section" id="configuration-section">
     <span class="section-anchor" id="configuration"></span>
     <h2><span class="section-icon">⚙️</span> Configuration</h2>
+    <p>Fresh sessions use the site's normal access flow. Supply your own authorized session when the site requires sign-in.</p>
 
-    <p>Redtube API uses <code>eaf_base_api ≥ 4.2.2</code>. Its singular proxy, request attempts, timeouts, and other networking behavior are configured through <code>RuntimeConfig</code> passed to <code>BaseCore</code>.</p>
+    <p>Redtube API uses <code>eaf-base-api&gt;=4.3.0</code>. Its singular proxy, request attempts, timeouts, and other networking behavior are configured through <code>RuntimeConfig</code> passed to <code>BaseCore</code>.</p>
     <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for details.</p>
 
     <div class="code-window">
@@ -184,8 +185,8 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     <span class="section-anchor" id="client"></span>
     <h2><span class="section-icon">🔌</span> Client</h2>
 
-    <h3>URL handling in 1.4.3</h3>
-    <p>This version requires <code>eaf-base-api&gt;=4.2.2</code>. Profile pagination retains query filters and the resolved localized host. Relative video links use the listing origin, and user playlist URLs retain the user slug and host. Channel lookups accept singular and plural channel paths. A configured <code>Accept-Language</code> header is preserved.</p>
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile pagination retains query filters and the resolved localized host. Relative video links use the listing origin, and user playlist URLs retain the user slug and host. Channel lookups accept singular and plural channel paths. A configured <code>Accept-Language</code> header is preserved.</p>
     <p>Main entry point class to execute searches and load resource models.</p>
 
     <div class="code-window">
@@ -366,14 +367,17 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         <div class="method-desc">Queries Redtube search index pages and yields video scrape results.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.search(
     query: <span class="token-builtin">str</span>,
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
             <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search query words</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of search pages to parse</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads <code>html</code>.</span></li>
         </ul>
         
@@ -544,13 +548,16 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         </div>
         <div class="method-desc">Yields video scrape results nested inside this playlist.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> playlist.get_videos(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
         
@@ -592,15 +599,18 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
                 <span class="tag tag-async">async</span>
             </div>
         </div>
-        <div class="method-desc">Yields videos uploaded by or featuring this profile.</div>
+        <div class="method-desc">Yields videos from the user's video-tab JSON feed. RedTube can require a signed-in session and reports HTTP 401 as an access failure.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> user.get_videos(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
         
@@ -619,13 +629,16 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         </div>
         <div class="method-desc">Yields playlists created by the user. <strong>Available for User objects only.</strong></div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> user.get_playlists(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Playlist], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each playlist's <code>html</code> source.</span></li>
         </ul>
         
@@ -672,13 +685,16 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         </div>
         <div class="method-desc">Yields video scrape results uploaded by this studio channel.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> channel.get_videos(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
         
@@ -718,6 +734,8 @@ success = <span class="token-keyword">await</span> video.download(configuration=
 <div class="section" id="scraping-results-section">
     <span class="section-anchor" id="scraping-results"></span>
     <h2><span class="section-icon">📊</span> Scraping Results</h2>
+    <p>Paginated listings start at page one and fetch one source page by default. Use <code>pages="all"</code> for the remaining listing or <code>pages=2, start_page=3</code> to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for <code>pages</code> is <code>"all"</code>.</p>
+    <p>See <a href="../eaf_base_api/#pagination">PaginatedStream and its summary</a> for completion and errors.</p>
     <p>Iterator methods yield a typed <code>ScrapeResult[T]</code> wrapper. Use <code>succeeded</code> to branch safely or <code>unwrap()</code> to return the item and raise its terminal error on failure:</p>
 
     <div class="code-window">
@@ -748,7 +766,7 @@ success = <span class="token-keyword">await</span> video.download(configuration=
     </div>
 
     <h3>IteratorConfig, bounded retries, and custom handlers</h3>
-    <p>All iterator-only controls now live in one <code>IteratorConfig</code>. Redtube's package default uses <code>ErrorMode.SKIP</code> for terminal page failures; a supplied config replaces that behavior, and a bare <code>IteratorConfig</code> instead defaults to <code>ErrorMode.YIELD</code>. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Fully populated results require the <code>html</code> source.</p>
+    <p>A paginated stream raises or yields a failed page or item according to <code>IteratorConfig</code>. On these streams, <code>ErrorMode.SKIP</code> yields the error so callers can see that the scan is incomplete. Call <code>result.unwrap()</code> to get the item or raise the stored error. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Fully populated results require the <code>html</code> source.</p>
     <p>Leave <code>page_retry</code> or <code>item_retry</code> as <code>None</code> to derive that stage's bounded policy from the active <code>RuntimeConfig</code> request-attempt and backoff settings; an explicit <code>RetryPolicy</code> overrides it per stage.</p>
 
     <div class="code-window">
@@ -843,7 +861,17 @@ iterator_config = <span class="token-class">IteratorConfig</span>(
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📝</span> Changelog</h2>
-<h3>1.4.4 — 2026-10-27 (current)</h3>
+    <h3>2.0.1 — 2026-11-25</h3>
+    <ul>
+        <li>New sessions no longer set cookies that assert age or access status.</li>
+    </ul>
+
+    <h3>2.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use the shared paginator for search, profiles, and playlists. User video tabs use the site's JSON feed and can require a signed-in session.</li>
+    </ul>
+
+<h3>1.4.4 — 2026-10-27</h3>
 <ul>
 <li>Accept bare video and playlist IDs and normalize profile routes to the paths the site supports.</li>
 <li>Return real thumbnail URLs instead of lazy-loading placeholders or raw srcset strings.</li>

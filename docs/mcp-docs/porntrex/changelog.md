@@ -16,7 +16,13 @@ keywords:
 
 Records the versions and documented changes for the Porntrex API.
 
-## 1.8.3 — 2026-10-27 (current)
+## 2.0.0 — 2026-11-15
+
+- Follow the KVS listing block's pagination controls for models and channels. Apply the same page count and offset options to search.
+
+[PyPI 2.0.0](https://pypi.org/project/unofficial-api-for-porntrex/2.0.0/)
+
+## 1.8.3 — 2026-10-27
 - Start search pagination at the first page and encode search terms correctly in paths and query strings.
 - Recognize MP4 download links with signed query strings or fragments without changing their tokens.
 - Remove the fixed, outdated search cache-buster.

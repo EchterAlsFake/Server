@@ -18,9 +18,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the SpankBang API.
 
-## URL handling in 2.4.3
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile pagination preserves filters and removes stale page query keys without adding duplicate slashes. `pages` is the total number of pages to fetch; `0` retains the first-page-only default. Embed and play links normalize to video links. A configured `Accept-Language` header is preserved.
+This version requires `eaf-base-api>=4.3.0`. Profile pagination preserves filters and removes stale page query keys without adding duplicate slashes. Paginated listings start at page one and fetch one source page by default. Use `pages="all"` for the remaining listing or `pages=2, start_page=3` to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for `pages` is `"all"`. Embed and play links normalize to video links. A configured `Accept-Language` header is preserved.
 
 The `Client` class manages the network session, cookies, and HTTP headers to interact with SpankBang. It serves as the primary entry point to retrieve video details, explore profile channels/pornstars/creators, and run search queries.
 
@@ -126,8 +126,10 @@ async for result in client.search(
     quality: Literal['hd', 'fhd', 'uhd'] | None = None,
     duration: Literal['10', '20', '40'] | None = None,
     date: Literal['d', 'w', 'm', 'y'] | None = None,
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
@@ -137,7 +139,8 @@ async for result in client.search(
 - quality str | None — Quality filter: `"hd"` (720p), `"fhd"` (1080p), `"uhd"` (4k)
 - duration str | None — Duration limits: `"10"` (10+ min), `"20"` (20+ min), `"40"` (40+ min)
 - date str | None — Upload date range: `"d"` (day), `"w"` (week), `"m"` (month), `"y"` (year)
-- pages int — Number of pages to iterate (default: `2`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads `html`.
 
 ### Returns

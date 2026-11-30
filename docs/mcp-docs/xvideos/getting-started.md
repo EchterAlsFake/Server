@@ -28,9 +28,9 @@ pip install unofficial-api-for-xvideos
 For **TS → MP4 remuxing** and metadata tagging support (recommended for HLS downloads with `remux=True`), ensure `ffmpeg` is installed on your system `PATH` (or set `RuntimeConfig.ffmpeg_path`).
 
 **Note**
-Requires **Python ≥ 3.12**. `eaf_base_api ≥ 4.2.5` is installed automatically as a dependency.
+Requires **Python ≥ 3.12**. `eaf-base-api>=4.3.0` is installed automatically as a dependency.
 
-Release **2.5.3** requires `eaf-base-api>=4.2.5` from PyPI. A local base-API checkout is not required.
+Release **3.0.0** requires `eaf-base-api>=4.3.0` from PyPI. A local base-API checkout is not required.
 
 ## Quick Start
 
@@ -61,7 +61,7 @@ asyncio.run(main())
 
 ## Configuration
 
-The API uses `eaf_base_api ≥ 4.2.2`. Pass a custom `BaseCore` to configure its singular proxy, bounded request attempts, timeouts, and other networking behavior.
+The API uses `eaf-base-api>=4.3.0`. Pass a custom `BaseCore` to configure its singular proxy, bounded request attempts, timeouts, and other networking behavior.
 
 Please refer to the [eaf_base_api Documentation](../eaf-base-api/overview.md) for the complete reference on how to set up `RuntimeConfig` and properly integrate it with this API.
 

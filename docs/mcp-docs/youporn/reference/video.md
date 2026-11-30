@@ -159,6 +159,10 @@ await video.author(
 
 Author and performer lookup does not require an unrelated title field for logging. `author()` is a coroutine method, while `pornstars` is an async-generator property used without parentheses. Optional collection metadata can be `None`.
 
+## Credits and publication metadata
+
+`performers` pairs the HTML profile labels with their URLs alongside the existing performer URL field.
+
 ## Related MCP documents
 
 - [YouPorn API getting started](../getting-started.md)

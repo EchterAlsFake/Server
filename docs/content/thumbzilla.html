@@ -6,7 +6,7 @@
 <!-- SLOT:TITLE = Thumbzilla API -->
 <!-- SLOT:HERO_TITLE = Thumbzilla API -->
 <!-- SLOT:HERO_SUBTITLE = A fully asynchronous Python API wrapper and scraper for Thumbzilla. Fetch video metadata, playlists, pornstar biographies, amateur profiles, and studio channels. Stream downloads via HLS with auto-constructed master playlists. Powered by the eaf_base_api networking engine. -->
-<!-- SLOT:VERSION = 1.4.3 -->
+<!-- SLOT:VERSION = 2.0.0 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-thumbzilla -->
 <!-- SLOT:PYPI_PACKAGE = unofficial-api-for-thumbzilla -->
 
@@ -112,10 +112,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. Version 1.4.3 uses <code>eaf_base_api ≥ 4.2.5</code>, which is installed automatically.
+        Requires <strong>Python ≥ 3.12</strong>. Version 2.0.0 uses <code>eaf-base-api&gt;=4.3.0</code>, which is installed automatically.
     </div>
 
-<p>Release <strong>1.4.3</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>2.0.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -174,8 +174,8 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     <span class="section-anchor" id="client"></span>
     <h2><span class="section-icon">🔌</span> Client</h2>
 
-    <h3>URL handling in 1.4.2</h3>
-    <p>This version requires <code>eaf-base-api&gt;=4.2.2</code>. Profile pagination replaces the page query key while preserving filters and the resolved localized host. Relative video links use the listing origin. Profile constructors require an individual resource URL, and a configured <code>Accept-Language</code> header is preserved.</p>
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile pagination replaces the page query key while preserving filters and the resolved localized host. Relative video links use the listing origin. Profile constructors require an individual resource URL, and a configured <code>Accept-Language</code> header is preserved.</p>
     <p>Main entry point class to execute searches and load resource models.</p>
 
     <div class="code-window">
@@ -300,15 +300,18 @@ client = <span class="token-class">Client</span>()</code></pre>
         <div class="method-desc">Queries Thumbzilla search index pages and yields structured video scrape results.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.search(
     query: <span class="token-builtin">str</span>,
-    pages: <span class="token-builtin">int</span> = 2,
+    pages: int | Literal[&quot;all&quot;] = 1,
     iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
-    iterator_configuration: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
             <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search query words</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of search pages to parse</span></li>
-            <li class="param-item"><span class="param-name">iterator_configuration</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, ordering, source loading, retry, and terminal-error policy. The package default loads the <code>html</code> source.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, ordering, source loading, retry, and terminal-error policy. The package default loads the <code>html</code> source.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
         <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
@@ -405,12 +408,15 @@ client = <span class="token-class">Client</span>()</code></pre>
         </div>
         <div class="method-desc">Yields video scrape results nested inside this playlist.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> playlist.get_videos(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Complete iterator policy. The package default loads the <code>html</code> source.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -450,13 +456,16 @@ client = <span class="token-class">Client</span>()</code></pre>
         </div>
         <div class="method-desc">Yields videos uploaded by or featuring this profile.</div>
         <div class="method-signature"><span class="token-keyword">async for</span> result <span class="token-keyword">in</span> profile.get_videos(
-    pages: <span class="token-builtin">int</span> = <span class="token-number">2</span>,
-    iterator_configuration: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], None]</div>
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load</span></li>
-            <li class="param-item"><span class="param-name">iterator_configuration</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Complete iterator policy. The package default loads the <code>html</code> source.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Complete iterator policy. The package default loads the <code>html</code> source.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
         <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
@@ -494,9 +503,11 @@ client = <span class="token-class">Client</span>()</code></pre>
         </div>
         <div class="method-desc">Yields video scrape results uploaded by this studio channel. Inherits from <code>UserHelper.get_videos()</code>.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> channel.get_videos(
-    pages: <span class="token-builtin">int</span> = 2,
+    pages: int | Literal[&quot;all&quot;] = 1,
     iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
-    iterator_configuration: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         <h4 class="method-section-title">Returns</h4>
         <span class="returns-tag">→ AsyncGenerator[ScrapeResult[Video], None]</span>
@@ -529,9 +540,11 @@ report = <span class="token-keyword">await</span> video.download(configuration=c
 <div class="section" id="scraping-results-section">
     <span class="section-anchor" id="scraping-results"></span>
     <h2><span class="section-icon">📊</span> Scraping Results</h2>
+    <p>Paginated listings start at page one and fetch one source page by default. Use <code>pages="all"</code> for the remaining listing or <code>pages=2, start_page=3</code> to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for <code>pages</code> is <code>"all"</code>.</p>
+    <p>See <a href="../eaf_base_api/#pagination">PaginatedStream and its summary</a> for completion and errors.</p>
 
     <p>A missing main video container raises <code>ValueError</code> instead of returning an empty successful extraction. During iteration, <code>Helper</code> logs the page URL and traceback, then applies the page retry/error policy; a terminal failure is a <code>PageFetchError</code> when raised or yielded. An existing container with no matching videos can still produce an empty result.</p>
-    <p>All concurrently iterated methods accept one <code>IteratorConfig</code> policy and yield immutable <code>ScrapeResult[Video]</code> values. The package default loads <code>html</code> and skips terminal page failures. A supplied configuration replaces that default, so include <code>load_specific_sources=("html",)</code> and <code>page_error_mode=ErrorMode.SKIP</code> when preserving both behaviors; the example below deliberately opts into yielding page failures.</p>
+    <p>All concurrently iterated methods accept one <code>IteratorConfig</code> policy and yield immutable <code>ScrapeResult[Video]</code> values. The package default loads <code>html</code>. A supplied configuration replaces that default, so include <code>load_specific_sources=("html",)</code> and <code>page_error_mode=ErrorMode.SKIP</code> when preserving both behaviors; the example below deliberately opts into yielding page failures.</p>
     <p>The public configuration fields are <code>max_page_concurrency</code>, <code>max_item_concurrency</code>, <code>max_pending_items</code>, <code>extract_in_thread</code>, <code>order</code>, both <code>*_error_mode</code>, both <code>*_retry</code>, both <code>*_error_handler</code>, <code>load_specific_fields</code>, and <code>load_specific_sources</code>.</p>
 
     <div class="code-window">
@@ -558,7 +571,7 @@ iterator_config = <span class="token-class">IteratorConfig</span>(
 )
 
 <span class="token-keyword">async for</span> result <span class="token-keyword">in</span> pornstar.get_videos(
-    pages=<span class="token-number">3</span>, iterator_configuration=iterator_config
+    pages=<span class="token-number">3</span>, iterator_config=iterator_config
 ):
     <span class="token-keyword">if</span> result.succeeded:
         video = result.unwrap()
@@ -691,7 +704,12 @@ thumbzilla_api --file urls.txt --quality best --output ./downloads --no-title Fa
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📝</span> Changelog</h2>
-<h3>1.4.3 — 2026-10-27 (current)</h3>
+    <h3>2.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use the shared paginator for search and video listings. An advertised next page that returns 404 leaves the scan incomplete.</li>
+    </ul>
+
+<h3>1.4.3 — 2026-10-27</h3>
 <ul>
 <li>Handle playlists with missing optional metadata or fewer statistics fields without crashing.</li>
 <li>Encode search terms correctly, including reserved characters and Unicode.</li>

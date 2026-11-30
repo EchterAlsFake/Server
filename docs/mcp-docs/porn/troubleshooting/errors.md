@@ -35,8 +35,9 @@ actual network source on this site.
 
 Listing failures use `PageFetchError`, `ItemFetchError`, or configured yielded
 `ScrapeResult.error` values. Always unwrap yielded results. A speculative terminal
-404 after a confirmed listing page ends iteration; an initial explicit missing
-page still raises. Other errors are not converted into successful empty videos.
+404 ends iteration during a boundary probe or after a direct offset passes the
+end of a verified listing. A missing first page or a 404 on an advertised Next
+link remains a page error.
 
 | Symptom | Check |
 |---|---|
@@ -46,7 +47,7 @@ page still raises. Other errors are not converted into successful empty videos.
 | Old HLS source fails | Keep normal `refresh=True` download behavior; signatures expire and can vary by session. |
 | No exact requested resolution | Inspect `get_qualities()`; nearest-tier fallback is intentional. |
 | MPEG-TS data in a `.mp4` filename | Enable `remux=True` with FFmpeg for an MP4 container. |
-| Counts differ from yielded unique IDs | Account for native ad replacements and visible duplicate occurrences before assuming missing videos. |
+| Counts differ from yielded unique IDs | Compare the visible grid with the API results. The site total can differ from the grid size, which includes ad slots and duplicate cards. |
 | Next is disabled despite more entries | Use `pages="all"`; this provider probes the established numeric route to its real end. |
 
 The REST metadata root (401), `/pics` (403), encrypted/protected streams, and

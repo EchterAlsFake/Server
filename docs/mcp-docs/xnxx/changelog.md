@@ -13,7 +13,17 @@ keywords:
 
 Records the versions and documented changes for the XNXX API.
 
-## 2.4.4 — 2026-10-27 (current)
+## 3.0.0 — 2026-11-15
+
+- Use one-based offsets for search and profile videos. Use the profile feed's page size and count to find the last page.
+
+[PyPI 3.0.0](https://pypi.org/project/unofficial-api-for-xnxx/3.0.0/)
+
+## 2.4.5 — 2026-11-14
+
+- Use structured upload dates when present and leave the date empty when the page only supplies a comment timestamp.
+
+## 2.4.4 — 2026-10-27
 - Encode search terms as one path segment, including literal slashes and hashes.
 - Read video metadata from JSON-LD arrays and graph objects.
 - Handle empty profiles without dividing by zero and close profile scrapers when iteration stops early.

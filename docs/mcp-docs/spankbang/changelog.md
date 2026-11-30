@@ -13,7 +13,13 @@ keywords:
 
 Records the versions and documented changes for the SpankBang API.
 
-## 2.4.4 — 2026-10-27 (current)
+## 3.0.0 — 2026-11-15
+
+- Use positive one-based offsets for search and profile videos. Follow the listing's own navigation for a full scan.
+
+[PyPI 3.0.0](https://pypi.org/project/unofficial-api-for-spankbang/3.0.0/)
+
+## 2.4.4 — 2026-10-27
 - Build independent search page URLs and preserve special characters in search terms.
 - Use conservative default listing concurrency and standard navigation headers.
 - Keep each RAW download URL paired with its resolution and support numeric and named quality choices.

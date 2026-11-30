@@ -13,7 +13,13 @@ keywords:
 
 Records the versions and documented changes for the TNAFlix API.
 
-## 1.0.1 — 2026-10-27 (current)
+## 2.0.0 — 2026-11-15
+
+- Use one-based offsets for search and profiles. Follow the video listing beyond stale totals and stop at the actual end.
+
+[PyPI 2.0.0](https://pypi.org/project/unofficial-api-for-tnaflix/2.0.0/)
+
+## 1.0.1 — 2026-10-27
 - Follow canonical watch links when short or embedded pages omit metadata and related videos.
 - Normalize video, profile, channel and pornstar links and return the correct media types.
 - Expose callable author and performer helpers and keep channel authors out of tags and categories.

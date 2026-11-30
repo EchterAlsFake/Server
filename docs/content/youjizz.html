@@ -1,7 +1,7 @@
 <!-- SLOT:TITLE = YouJizz API -->
 <!-- SLOT:HERO_TITLE = YouJizz API -->
 <!-- SLOT:HERO_SUBTITLE = Asynchronous public video metadata, users, pornstar and tag directories, search, lazy sources and MP4/HLS downloads with eaf_base_api. -->
-<!-- SLOT:VERSION = 0.1.0 -->
+<!-- SLOT:VERSION = 0.2.0 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-youjizz -->
 <!-- SLOT:PYPI_PACKAGE = unofficial-api-for-youjizz -->
 <!-- SLOT:LICENSE_LABEL = AGPL-3.0-only -->
@@ -27,13 +27,18 @@
 <section id="changelog" class="doc-section">
 <h1>Changelog — YouJizz API</h1>
 <h2>0.1.0 — current source</h2>
+    <h3>0.2.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use shared pagination for video listings and search. Public user feeds read the site's ordered upload IDs in thumbnail batches.</li>
+    </ul>
+
 <p>Typed Video, Collection, Pornstar, Category, User and Comment objects; lazy API,
 HTML and comments; search, listings and directories; MP4/HLS downloads; CLI;
 shared networking and iterator controls. This entry describes the public interface.</p>
 </section>
 <section id="getting-started" class="doc-section">
 <h1>YouJizz API getting started</h1>
-<p>Version <strong>0.1.0</strong>. Requires Python 3.12+, <code>eaf-base-api[hls]&gt;=4.2.6</code> and <code>selectolax</code>.</p>
+<p>Version <strong>0.2.0</strong>. Requires Python 3.12+, <code>eaf-base-api[hls]&gt;=4.3.0</code> and <code>selectolax</code>.</p>
 <pre><code class="language-sh">pip install unofficial-api-for-youjizz
 youjizz_api -h
 </code></pre>
@@ -101,7 +106,7 @@ uv pip install --python .venv/bin/python -e ../eaf_base_api -e '.[test]'
 uvx ruff check youjizz_api --select F
 uv build --out-dir dist
 </code></pre>
-<p>The authoritative local backend is <code>eaf-base-api</code> 4.2.6. Runtime dependencies include <code>selectolax</code> and the backend's <code>m3u8</code> extra. FFmpeg/ffprobe validate finished media. There are no offline fixtures, synthetic parser tests, mocks, skipped network gates, or browser cookie reads.</p>
+<p>The SDK uses <code>eaf-base-api[hls]&gt;=4.3.0</code>. Runtime dependencies include <code>selectolax</code> and the backend's <code>m3u8</code> extra. FFmpeg/ffprobe validate finished media. There are no offline fixtures, synthetic parser tests, mocks, skipped network gates, or browser cookie reads.</p>
 <p>Final full-suite result: <strong>63 passed, 0 failed, 0 errors, 0 skipped</strong>, in <strong>198.64 seconds</strong> with four test workers. The suite emitted 899 deprecation warnings from the shared backend's existing Tenacity <code>initial</code> parameter; these do not represent failed requests or skipped checks.</p>
 <p>Recorded pytest summary:</p>
 <pre><code class="language-text">63 passed, 899 warnings in 198.64s (0:03:18)
@@ -461,7 +466,7 @@ sources or fields. Networking, caches, retries and proxies use the supplied Base
 <p>Install from PyPI:</p>
 <pre><code class="language-bash">pip install unofficial-api-for-youjizz
 </code></pre>
-<p>Python 3.12+ and <code>eaf-base-api[hls]&gt;=4.2.6</code> are required. FFmpeg is needed for HLS remuxing and ffprobe for live download tests. The local shared backend is authoritative; see <a href="#guides-live-validation">live validation</a> for the development environment setup.</p>
+<p>Python 3.12+ and <code>eaf-base-api[hls]&gt;=4.3.0</code> are required. FFmpeg is needed for HLS remuxing and ffprobe for live download tests. The local shared backend is authoritative; see <a href="#guides-live-validation">live validation</a> for the development environment setup.</p>
 <h1>Quickstart</h1>
 <pre><code class="language-python">import asyncio
 from contextlib import aclosing

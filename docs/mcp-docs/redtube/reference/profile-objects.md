@@ -57,13 +57,16 @@ Yields videos uploaded by or featuring this profile.
 
 ```python
 async for result in user.get_videos(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Pages to load
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy. The default eagerly loads each video's `html` source.
 
 ### Returns
@@ -76,18 +79,25 @@ Yields playlists created by the user. **Available for User objects only.**
 
 ```python
 async for result in user.get_playlists(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Playlist], None]
 ```
 
 ### Parameters
-- pages int — Pages to load
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy. The default eagerly loads each playlist's `html` source.
 
 ### Returns
 
 → AsyncGenerator[ScrapeResult[Playlist], None]
+
+## Public user feeds
+
+`User.get_videos()` reads the video tab’s JSON feed. RedTube can require an authorized session for this feed. A successful feed with zero entries is empty. HTTP 401 is reported as an access failure.
 
 ## Related MCP documents
 

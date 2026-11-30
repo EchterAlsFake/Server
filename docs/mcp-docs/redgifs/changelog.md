@@ -14,6 +14,12 @@ keywords:
 
 # Changelog — RedGIFs API
 
+## 1.1.0 — 2026-11-15
+
+- Follow the server's page totals for search and profiles. Collection streams keep the source order of images and videos.
+
+[PyPI 1.1.0](https://pypi.org/project/unofficial-api-for-redgifs/1.1.0/)
+
 ## 0.1.0 — initial local implementation
 
 - Async `Client`, `Video`, `Image`, `User`, `Niche`, `Collection` and immutable `Tag` records.

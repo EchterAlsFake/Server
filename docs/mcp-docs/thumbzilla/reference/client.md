@@ -19,9 +19,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the Thumbzilla API.
 
-## URL handling in 1.4.2
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile pagination replaces the page query key while preserving filters and the resolved localized host. Relative video links use the listing origin. Profile constructors require an individual resource URL, and a configured `Accept-Language` header is preserved.
+This version requires `eaf-base-api>=4.3.0`. Profile pagination replaces the page query key while preserving filters and the resolved localized host. Relative video links use the listing origin. Profile constructors require an individual resource URL, and a configured `Accept-Language` header is preserved.
 
 Main entry point class to execute searches and load resource models.
 
@@ -137,16 +137,19 @@ Queries Thumbzilla search index pages and yields structured video scrape results
 ```python
 async for result in client.search(
     query: str,
-    pages: int = 2,
+    pages: int | Literal["all"] = 1,
     iterator_config: IteratorConfig | None = None,
-    iterator_configuration: IteratorConfig | None = None
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - query str — Search query words
-- pages int — Number of search pages to parse
-- iterator_configuration IteratorConfig | None — Concurrency, ordering, source loading, retry, and terminal-error policy. The package default loads the `html` source.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
+- iterator_config IteratorConfig | None — Concurrency, ordering, source loading, retry, and terminal-error policy. The package default loads the `html` source.
 
 ### Returns
 

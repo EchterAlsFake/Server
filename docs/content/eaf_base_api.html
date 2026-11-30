@@ -6,7 +6,7 @@
 <!-- SLOT:TITLE = Base API -->
 <!-- SLOT:HERO_TITLE = eaf_base_api -->
 <!-- SLOT:HERO_SUBTITLE = The version 4 asynchronous networking and media-loading engine for EchterAlsFake API wrappers. It provides explicit request APIs, bounded retries, byte-limited TTL caches, source-aware media models, structured scrape streams, and HLS/RAW downloads. -->
-<!-- SLOT:VERSION = 4.2.5 -->
+<!-- SLOT:VERSION = 4.3.1 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/eaf_base_api -->
 <!-- SLOT:PYPI_PACKAGE = eaf_base_api -->
 
@@ -27,6 +27,7 @@
 <div class="nav-section-title">Media & Iteration</div>
 <a href="#base-media" class="nav-link">BaseMedia</a>
 <a href="#iterator-config" class="nav-link">IteratorConfig</a>
+<a href="#pagination" class="nav-link">Pagination</a>
 <a href="#error-policy" class="nav-link">Retry & Error Policy</a>
 <a href="#scrape-results" class="nav-link">Streams & Results</a>
 
@@ -73,7 +74,7 @@
 <span class="token-comment"># Install optional HLS playlist parsing dependencies</span>
 pip install "eaf_base_api[hls]"</code></pre>
     </div>
-    <p>Version 4.2.5 requires <strong>Python 3.12 or newer</strong>. The package ships a <code>py.typed</code> marker, so type checkers can consume its inline annotations. TS→MP4 remuxing (<code>remux=True</code>) and MP4 metadata/cover-art tagging use an external <code>ffmpeg</code> executable (discovered via <code>RuntimeConfig.ffmpeg_path</code>, <code>EAF_FFMPEG_BINARY</code> / <code>PORN_FETCH_FFMPEG_BINARY</code>, bundled <code>third_party/</code> directories, or the system <code>PATH</code>).</p>
+    <p>Version 4.3.1 requires <strong>Python 3.12 or newer</strong>. The package ships a <code>py.typed</code> marker, so type checkers can consume its inline annotations. TS→MP4 remuxing (<code>remux=True</code>) and MP4 metadata/cover-art tagging use an external <code>ffmpeg</code> executable (discovered via <code>RuntimeConfig.ffmpeg_path</code>, <code>EAF_FFMPEG_BINARY</code> / <code>PORN_FETCH_FFMPEG_BINARY</code>, bundled <code>third_party/</code> directories, or the system <code>PATH</code>).</p>
 </div>
 
 <div class="section" id="runtime-config-section">
@@ -446,6 +447,22 @@ stream = helper.iterator(
     </div>
 </div>
 
+<div class="section" id="pagination-section">
+    <span class="section-anchor" id="pagination"></span>
+    <h2>Pagination</h2>
+    <p>Since 4.3.0, providers can use <code>paginated_stream()</code> with a page URL builder, an item extractor, and a navigation callback that returns <code>PageInfo</code>. It discovers pages one at a time from the actual responses. Item processing uses <code>IteratorConfig</code>.</p>
+    <p><code>pages=1</code> and <code>start_page=1</code> request the first source page. A positive page count limits the scan from the one-based starting page. <code>pages="all"</code> follows the exposed listing until it ends. On these streams, <code>ErrorMode.SKIP</code> yields page and item failures so callers can detect gaps.</p>
+    <p>Use <code>async with</code> or <code>aclose()</code> when you stop early. Methods that return a <code>PaginatedStream</code> directly expose <code>stream.summary</code> after iteration.</p>
+    <ul>
+        <li><code>exhausted</code> means the exposed listing ended without recorded errors.</li>
+        <li><code>limit_reached</code> means the requested page count ended the scan.</li>
+        <li><code>incomplete</code> means a page or item failure left a gap.</li>
+        <li><code>failed</code> means an error stopped iteration.</li>
+        <li><code>cancelled</code> means the stream closed early.</li>
+    </ul>
+    <p><code>summary.pages</code> counts processed pages. <code>summary.last_page</code> is one-based. <code>ScrapeResult.page_index</code> is zero-based relative to the requested start.</p>
+</div>
+
 <div class="section" id="downloads-section">
     <span class="section-anchor" id="downloads"></span>
     <h2><span class="section-icon">⬇️</span> Download Configurations</h2>
@@ -698,7 +715,23 @@ core.enable_logging(
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📋</span> Changelog</h2>
-<h3>4.2.5 — 2026-10-27 (current)</h3>
+    <h3>4.3.1 — 2026-11-30</h3>
+    <ul>
+       <li>Build the starting page URL after first-page validation so providers can use the canonical listing URL.</li>
+    </ul>
+
+    <h3>4.3.0 — 2026-11-15</h3>
+    <ul>
+        <li>Add lazy listing pagination with one-based offsets, explicit page limits, and a stream summary.</li>
+        <li>Keep page and item failures visible on paginated streams. Reuse each listing response for navigation and extraction.</li>
+    </ul>
+
+    <h3>4.2.6 — 2026-11-05</h3>
+    <ul>
+        <li>Run FFmpeg without an inherited console input handle during Windows GUI downloads and metadata writes.</li>
+    </ul>
+
+<h3>4.2.5 — 2026-10-27</h3>
 <ul>
 <li>Keep URLs containing percent escapes from breaking contextual log formatting.</li>
 <li>Sanitize automatic download filenames and use a safe fallback when a title is missing.</li>

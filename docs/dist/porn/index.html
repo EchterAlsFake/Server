@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">Porn.com API</span>
                 </a>
-                <span class="sidebar-version">v0.1.0</span>
+                <span class="sidebar-version">v0.2.1</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -75,7 +75,7 @@
                             <span aria-hidden="true">/</span>
                             <span>Porn.com API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v0.1.0</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v0.2.1</div>
                         <h1>Porn.com API</h1>
                         <p>An asynchronous Python wrapper for Porn.com scenes, performers, channels, categories and source indexes, with lazy HTML metadata, filtered search and HLS downloads through eaf_base_api.</p>
                         <div class="hero-actions">
@@ -108,7 +108,7 @@
                         <section class="section" id="getting-started">
 <h2>Porn.com API getting started</h2>
 <p>Version <strong>0.1.0</strong>. Distribution: <code>unofficial-api-for-porn</code>. Import: <code>porn_api</code>.
-Requires Python <strong>3.12+</strong>, <code>eaf-base-api[hls]&gt;=4.2.6</code>, and <code>selectolax</code>.</p>
+Requires Python <strong>3.12+</strong>, <code>eaf-base-api[hls]&gt;=4.3.0</code>, and <code>selectolax</code>.</p>
 <p>Install from PyPI:</p>
 <pre><code class="language-sh">pip install unofficial-api-for-porn
 </code></pre>
@@ -521,10 +521,9 @@ summaries. <code>pages</code> counts requested pages from the one-based <code>st
 <code>"all"</code> follows the complete exposed feed. URL filters survive pagination unless
 the caller supplies a replacement <code>Filters</code> object. Ads are excluded; real
 duplicate/pinned entries and entries blended into the grid retain their order.</p>
-<p><code>video_count</code> is the website's advertised count, not <code>len(unique_ids)</code>.
-The initial implementation reconciled total grid positions exactly after native
-ad replacements were accounted for. It does not fabricate results to match a
-counter. See <a href="#guides-live-validation">live validation</a>.</p>
+<p><code>video_count</code> is the website's advertised count. The total can differ
+from the number of grid slots even after counting native ads. The stream yields
+the video cards present in the grid. See <a href="#guides-live-validation">live validation</a>.</p>
 <p>Native profile <code>info</code> retains localized labels rather than silently converting
 them into another provider's schema. A verified German heading renders malformed
 <code>ge Videos</code>; its valid <code>Gesamtzahl der Videos</code> statistic is used as a fallback.
@@ -835,9 +834,9 @@ No additional sort parameter or sorting enums were verified.</p>
 <section class="section" id="guides-iteration-and-results">
 <h2>Iteration and results — Porn.com API</h2>
 <p>Search, profile/category/source videos, related videos, and directories return
-async <code>ScrapeResult</code> streams. Defaults construct observed summaries and raise
-terminal errors. Every result must be unwrapped; a configured yielded failure
-must not silently disappear from the caller's loop.</p>
+async <code>ScrapeResult</code> streams. Use <code>result.unwrap()</code> to read each item or raise
+the stored error. Methods that return <code>PaginatedStream</code> directly also expose a completion summary.</p>
+<p>An empty page with a Next link is followed. A large source index can contain gaps between populated pages.</p>
 <pre><code class="language-python"><span class="token-keyword">from</span> contextlib <span class="token-keyword">import</span> aclosing
 <span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> ErrorMode, IteratorConfig, ResultOrder
 <span class="token-keyword">from</span> porn_api <span class="token-keyword">import</span> Client
@@ -872,18 +871,19 @@ configuration is passed through to the shared Helper for each page.</p>
 <li>Disabled/missing Next links are not sufficient proof of completion. If more
   pages were requested, the established <code>pg</code> route is probed until a genuine
   empty page or terminal boundary 404. Repeated URLs/entire pages raise errors.</li>
-<li>A boundary probe's 404 ends iteration. An explicitly requested initial page
-  returning 404 raises a typed page error. Other failures remain governed by
-  the caller's error policy. A skipped/failed page cannot establish completeness.</li>
+<li>A 404 ends iteration for a boundary probe or an out-of-range
+  <code>start_page</code> after the first page has been verified. A 404 on an advertised
+  Next link is a page error. Other failures follow the caller's error policy.</li>
 </ul>
-<p>The verified Mia Khalifa grid disables Next at page 13, but pages 14–23 still
-contain videos. Page 24 returns 404. <code>pages="all"</code> includes these extra live pages.
-No hard-coded page size or advertised count truncates the feed.</p>
+<p>The November 10 Mia Khalifa grid disabled Next at page 13. Numbered pages
+14–23 still contained videos, and <code>pages="all"</code> included them.</p>
+<p>An empty page with a Next link is followed. A large source index can contain
+gaps between populated pages.</p>
 <p>Only actual cards in the intended video grid become items; native ad slots have
 no video identity and are excluded. Duplicate/pinned IDs and recommendations
 blended into that grid are preserved in site order. <code>video_count</code> is an advertised
-slot total, not a unique-ID count. <a href="#guides-live-validation">Reconciliation</a> records
-the observed differences exactly. Use <code>aclosing</code> when stopping a stream early.</p>
+site total that can differ from the visible grid size.
+<a href="#guides-live-validation">Live validation</a> records both counts. Use <code>aclosing</code> when stopping a stream early.</p>
 </section>
 
 <section class="section" id="guides-downloading">
@@ -1104,6 +1104,7 @@ of 117, then 68, fourteen pages of 37, then 21; valid pages continue to 23 after
 Next is disabled at 13. The next page is empty for Bratty Sis/Brazzers and 404
 for Azumi/Mia. First/next/middle/final/beyond-last, finite/all/start-page options,
 completion ordering, partial final pages, and partial stream closure were checked.</p>
+<p>On November 30, 2026, the Brazzers grid had 1,699 video cards and 45 ad slots across 15 pages. Its counter showed 1,747. The Mia Khalifa grid had 1,408 cards and 65 ad slots across 22 pages, with a counter of 1,474. Version 0.2.1 returned the video cards from every page in site order.</p>
 <h3>Metadata and discovery coverage</h3>
 <p>Eager/deferred/repeated/concurrent HTML loads, serialization, unloaded fields,
 listing seed preservation, unavailable referrals, real missing scenes, related
@@ -1189,8 +1190,9 @@ or <code>media</code> raise loader configuration errors. They are not substitute
 actual network source on this site.</p>
 <p>Listing failures use <code>PageFetchError</code>, <code>ItemFetchError</code>, or configured yielded
 <code>ScrapeResult.error</code> values. Always unwrap yielded results. A speculative terminal
-404 after a confirmed listing page ends iteration; an initial explicit missing
-page still raises. Other errors are not converted into successful empty videos.</p>
+404 ends iteration during a boundary probe or after a direct offset passes the
+end of a verified listing. A missing first page or a 404 on an advertised Next
+link remains a page error.</p>
 <table>
 <thead>
 <tr>
@@ -1225,7 +1227,7 @@ page still raises. Other errors are not converted into successful empty videos.<
 </tr>
 <tr>
 <td>Counts differ from yielded unique IDs</td>
-<td>Account for native ad replacements and visible duplicate occurrences before assuming missing videos.</td>
+<td>Compare the visible grid with the API results. The site total can differ from the grid size, which includes ad slots and duplicate cards.</td>
 </tr>
 <tr>
 <td>Next is disabled despite more entries</td>
@@ -1325,6 +1327,17 @@ Unobserved layouts and future site changes remain unverified.</p>
 
 <section class="section" id="changelog">
 <h2>Changelog — Porn.com API</h2>
+    <h3>0.2.1 — 2026-11-30</h3>
+    <ul>
+       <li>Follow explicit Next links on empty listing pages.</li>
+       <li>Report scenes that redirect to another provider as unavailable through the Porn.com SDK.</li>
+    </ul>
+
+    <h3>0.2.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use the shared paginator for search, collection videos, and profile directories. Check the numbered route when a listing stops showing a Next link.</li>
+    </ul>
+
 <h3>0.1.0</h3>
 <ul>
 <li>Initial async Client and typed <code>Video</code>, <code>Rendition</code>, <code>Collection</code>, <code>Pornstar</code>,

@@ -27,9 +27,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the PornHub API.
 
-## URL handling in 5.4.5
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile and channel tab URLs are normalized before pagination. For models, pornstars, and users, use `get_uploads()` for uploaded videos and `get_videos()` for featured videos. Embed URLs are normalized to watch URLs. Listing requests and relative video links retain the resolved site host; a configured `Accept-Language` header is preserved.
+This version requires `eaf-base-api>=4.3.0`. Profile and channel tab URLs are normalized before pagination. For models, pornstars, and users, use `get_uploads()` for uploaded videos and `get_videos()` for featured videos. Embed URLs are normalized to watch URLs. Listing requests and relative video links retain the resolved site host; a configured `Accept-Language` header is preserved.
 
 The `Client` class is your **entry point** for all interactions. It manages the session, headers, cookies, and authentication — providing methods to fetch individual resources, search, and access account features.
 
@@ -248,8 +248,10 @@ async for result in client.search_videos(
     sort_by: Literal['mr', 'mv', 'tr'] | None = None,
     duration_min: Literal['10', '20', '30'] | None = None,
     duration_max: Literal['10', '20', '30'] | None = None,
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
@@ -259,7 +261,8 @@ async for result in client.search_videos(
 - sort_by str | None — `"mr"` (Most Recent), `"mv"` (Most Viewed), `"tr"` (Top Rated)
 - duration_min str | None — Minimum duration in minutes: `"10"`, `"20"`, or `"30"`
 - duration_max str | None — Maximum duration in minutes: `"10"`, `"20"`, or `"30"`
-- pages int — Number of result pages to iterate (default: `5`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. By default, no media source is loaded eagerly.
 
 ### Returns
@@ -275,8 +278,10 @@ async for result in client.search_gifs(
     query: str,
     category: Literal['gay', 'transgender'] | None = None,
     search_filter: Literal['mr', 'mv', 'tr'] | None = None,
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[GIF], None]
 ```
 
@@ -284,7 +289,8 @@ async for result in client.search_gifs(
 - query str — Search keywords
 - category str | None — Category filter: `"gay"` or `"transgender"` (default: straight)
 - search_filter str | None — `"mr"` (Most Recent), `"mv"` (Most Viewed), `"tr"` (Top Rated)
-- pages int — Number of result pages (default: `5`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy. By default, no media source is loaded eagerly.
 
 ### Returns
@@ -301,8 +307,10 @@ async for result in client.search_hubtraffic(
     category: str | None = None,
     sort_by: Literal['newest', 'mostviewed', 'rating'] | None = None,
     period: Literal['weekly', 'monthly', 'alltime'] | None = None,
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
@@ -311,7 +319,8 @@ async for result in client.search_hubtraffic(
 - category str | None — Category filter string
 - sort_by str | None — `"newest"`, `"mostviewed"`, or `"rating"`
 - period str | None — Time period: `"weekly"`, `"monthly"`, or `"alltime"`
-- pages int — Number of result pages (default: `5`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy. The default uses higher page/item concurrency for HubTraffic but still performs no eager media-source load.
 
 ### Returns

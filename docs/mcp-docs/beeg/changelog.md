@@ -13,7 +13,17 @@ keywords:
 
 Records the versions and documented changes for the Beeg API.
 
-## 1.7.4 — 2026-10-27 (current)
+## 1.7.6 — 2026-11-26
+
+- Add cookie-session login and read-only access to Saved, Liked, Watch Later, the Following feed, and followed creators. Account pagination requires `eaf-base-api>=4.3.0`.
+
+[PyPI 1.7.6](https://pypi.org/project/unofficial-api-for-beeg/1.7.6/)
+
+## 1.7.5 — 2026-11-14
+
+- Keep the typed owner and person tags alongside the existing author and tags fields for metadata export.
+
+## 1.7.4 — 2026-10-27
 - Accept video IDs, links without a scheme, and video links copied from tag pages without losing the video key.
 - Expose author, tags, thumbnails and publication dates from the API response.
 - Report missing or malformed metadata as NotFound instead of failing with an indexing error.

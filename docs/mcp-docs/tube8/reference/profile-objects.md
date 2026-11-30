@@ -56,18 +56,25 @@ Yields videos uploaded by or featuring this profile.
 
 ```python
 async for result in user.get_videos(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Pages to load
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Complete iterator policy. The package default loads `html` and permits three attempts for pages and items.
 
 ### Returns
 
 → AsyncGenerator[ScrapeResult[Video], None]
+
+## Public user feeds
+
+`User.get_videos()` reads the video tab’s JSON feed when Tube8 exposes it. A user page without an available video feed raises an error.
 
 ## Related MCP documents
 

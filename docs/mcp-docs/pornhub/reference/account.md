@@ -67,13 +67,16 @@ Gets recommended videos for the logged-in account. Automatically fixes recommend
 
 ```python
 async for result in account.get_recommended(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of recommendation pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default performs no eager source loading.
 
 ### Returns
@@ -86,13 +89,16 @@ Gets the watch history for the logged-in account. Requires authentication.
 
 ```python
 async for result in account.get_history(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of history pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default performs no eager source loading.
 
 ### Returns
@@ -105,13 +111,16 @@ Gets favorite/liked videos for the logged-in account. Requires authentication.
 
 ```python
 async for result in account.get_favorites(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of favorites pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default performs no eager source loading.
 
 ### Returns
@@ -125,14 +134,17 @@ Gets the subscription feed for the logged-in account. Filterable by section type
 ```python
 async for result in account.get_feed(
     section: str = 'videos',
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - section str — Section to filter: `"videos"`, `"photos"`, `"posts"`, etc.
-- pages int — Number of feed pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default performs no eager source loading.
 
 ### Returns
@@ -145,13 +157,16 @@ Gets all subscribed users/creators for the logged-in account.
 
 ```python
 async for result in account.get_subscriptions(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[User], None]
 ```
 
 ### Parameters
-- pages int — Number of subscription pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default performs no eager source loading.
 
 ### Returns

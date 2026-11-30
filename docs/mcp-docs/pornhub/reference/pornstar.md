@@ -53,13 +53,16 @@ Iterates over videos featured on the pornstar's profile.
 
 ```python
 async for result in pornstar.get_videos(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of profile pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default does not eagerly load `html` or `api`.
 
 ### Returns
@@ -72,13 +75,16 @@ Iterates over videos directly uploaded by the pornstar (as opposed to featured v
 
 ```python
 async for result in pornstar.get_uploads(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of upload pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default constructs results without eager source loading.
 
 ### Returns
@@ -91,13 +97,16 @@ Iterates over GIFs associated with the pornstar's profile.
 
 ```python
 async for result in pornstar.get_gifs(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[GIF], None]
 ```
 
 ### Parameters
-- pages int — Number of GIF pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default constructs results without eager source loading.
 
 ### Returns

@@ -13,7 +13,17 @@ keywords:
 
 Records the versions and documented changes for the XVideos API.
 
-## 2.5.3 — 2026-10-27 (current)
+## 3.0.0 — 2026-11-15
+
+- Use the profile feed's page totals for full scans. Search, playlists, and supported account libraries accept one-based offsets and a page count.
+
+[PyPI 3.0.0](https://pypi.org/project/unofficial-api-for-xvideos/3.0.0/)
+
+## 2.5.4 — 2026-11-14
+
+- Retain cast names and URLs and use the structured upload date when the page supplies one.
+
+## 2.5.3 — 2026-10-27
 - Fix default search pagination and avoid double-encoding spaces in search terms.
 - Return real thumbnails and clean titles from listings, and skip profile cards that are not videos.
 - Decode HTML entities in profile JSON results.

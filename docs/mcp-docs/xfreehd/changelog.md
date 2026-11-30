@@ -15,7 +15,19 @@ keywords:
 
 Records the versions and documented changes for the XFreeHD API.
 
-## 1.7.4 — 2026-10-27 (current)
+## 2.0.1 — 2026-11-30
+
+- Scope the fallback rating to the requested video so a private page cannot pick up a recommendation's rating.
+
+[PyPI 2.0.1](https://pypi.org/project/unofficial-api-for-xfreehd/2.0.1/)
+
+## 2.0.0 — 2026-11-15
+
+- Add one-based offsets and full scans to video search. Album image aggregation accepts a page count and offset and still fetches the full album by default.
+
+[PyPI 2.0.0](https://pypi.org/project/unofficial-api-for-xfreehd/2.0.0/)
+
+## 1.7.4 — 2026-10-27
 - Normalize bare IDs, relative paths and embed links for videos and albums.
 - Return the available video qualities consistently and accept numeric quality aliases.
 - Expose private-video status and tolerate optional ratings and duration metadata.

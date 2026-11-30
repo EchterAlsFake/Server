@@ -40,7 +40,8 @@ Type: int | None; Description: Calculated total pages in the album
 
 Fetches direct photo image URLs for a specific album index page.
 
-`get_images_by_page(page)` raises `NotFound` when `page` exceeds `total_pages_count`; the message includes the requested page, album URL, and total page count.
+`get_images_by_page(page)` returns an empty list when `page` exceeds the
+reported album page count.
 
 ```python
 await album.get_images_by_page(
@@ -57,10 +58,11 @@ await album.get_images_by_page(
 
 ## get_all_images
 
-Iterates and collects direct image URLs for all pages in this album concurrently.
+Collects direct image URLs in page order and removes duplicates. The default
+fetches the entire album.
 
 ```python
-await album.get_all_images() -> list
+await album.get_all_images(pages: int | Literal["all"] = "all", *, start_page: int = 1) -> list[str]
 ```
 
 ### Returns

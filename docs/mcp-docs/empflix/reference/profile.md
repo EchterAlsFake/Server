@@ -115,13 +115,16 @@ Asynchronously yields video scrape results uploaded by this user profile across 
 
 ```python
 async for result in profile.videos(
-    pages: int = 1,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int | str — Number of pages to iterate (default: `2`) or `"all"`
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Per-iterator concurrency, source loading, ordering, retry, error-mode, and custom-handler settings.
 
 ### Returns

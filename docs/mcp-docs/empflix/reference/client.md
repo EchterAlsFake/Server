@@ -98,8 +98,10 @@ async for result in client.search(
     query: str,
     sorting_sort: str | Sort = Sort.Sort_relevance,
     sorting_date: str | SortDate = SortDate.Sort_all,
-    pages: int = 1,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
@@ -107,7 +109,8 @@ async for result in client.search(
 - query str — Search query term
 - sorting_sort str | Sort — Sort criteria enum (default: `Sort.RECENT`)
 - sorting_date str | SortDate — Date filtering enum (default: `SortDate.ALL_TIME`)
-- pages int | str — Number of search pages to parse (default: `2`) or `"all"`
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy. Defaults to eagerly loading `html` source.
 
 ### Returns

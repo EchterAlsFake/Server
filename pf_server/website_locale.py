@@ -46,10 +46,10 @@ BROWSER_ROUTES = {
     "/download_license", "/download_invoice", "/download_contract",
     "/mollie/test", "/mollie/unlock", "/mollie/lock", "/mollie/checkout", "/mollie/launch",
     "/withdrawal", "/withdrawal/preview", "/withdrawal/edit", "/withdrawal/confirm",
-    "/withdrawal/receipt", "/transparency", "/stats", "/checklist", "/checklist/login",
+    "/withdrawal/receipt", "/stats", "/checklist", "/checklist/login",
 }
 BROWSER_PATHS = re.compile(
-    r"^/(?:payment-preview/(?:patreon|card|banxa)|docs(?:/.*)?|"
+    r"^/(?:payment-preview/(?:patreon|card|banxa)|"
     r"checklist/api/(?:tasks|add|(?:toggle|remove)/[0-9]+)|static/notices/[a-z-]+\.txt)$"
 )
 ERROR_MESSAGES = {
@@ -83,9 +83,14 @@ class WebsiteLocaleMiddleware:
 
     def __call__(self, environ, start_response):
         locale, path = split_language(environ.get("PATH_INFO", ""))
-        if locale != "en" and (browser_path(path) or environ.get("HTTP_HOST", "").lower().startswith("docs.")):
-            environ["pf.website_language"] = locale
-            environ["PATH_INFO"] = path
+        if locale != "en":
+            docs_host = normalized_hostname(environ.get("HTTP_HOST", "")).startswith("docs.")
+            if docs_host or path in {"/docs", "/transparency"} or path.startswith("/docs/"):
+                environ["pf.docs_language_alias"] = True
+                environ["PATH_INFO"] = path
+            elif browser_path(path):
+                environ["pf.website_language"] = locale
+                environ["PATH_INFO"] = path
         return self.wsgi_app(environ, start_response)
 
 

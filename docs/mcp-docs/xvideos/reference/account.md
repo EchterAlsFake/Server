@@ -43,13 +43,16 @@ Fetches your liked videos page by page; the required account-page `POST` request
 
 ```python
 async for result in account.get_liked_videos(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of authenticated listing pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional public v4 iterator policy; account transport details remain internal.
 
 ### Returns
@@ -62,13 +65,16 @@ Fetches your recommended feed videos page by page; the required account-page `PO
 
 ```python
 async for result in account.get_recommended_videos(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of authenticated listing pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional public v4 iterator policy; account transport details remain internal.
 
 ### Returns
@@ -81,13 +87,16 @@ Fetches your watch later videos page by page; the required account-page `POST` r
 
 ```python
 async for result in account.get_watch_later_videos(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of authenticated listing pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional public v4 iterator policy; account transport details remain internal.
 
 ### Returns

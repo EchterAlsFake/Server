@@ -209,6 +209,10 @@ async for result in video.get_authors(
 
 `get_url_by_quality()` selects among heights available for the requested encoding. An AV1-only height will not prevent selection of an available H.264 alternative. Listing keywords and thumbnails are lists; `length_seconds` is an integer. Optional structured metadata may be absent. German and French profile statistics are recognized, and missing channels that return HTTP 200 raise `NotFound`.
 
+## Credits and publication metadata
+
+`performers` contains the names and available URLs from the HTML page's structured actor metadata.
+
 ## Related MCP documents
 
 - [Eporner API getting started](../getting-started.md)

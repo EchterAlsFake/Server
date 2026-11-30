@@ -13,7 +13,13 @@ keywords:
 
 Records the versions and documented changes for the xHamster API.
 
-## 2.6.5 — 2026-10-27 (current)
+## 3.0.0 — 2026-11-15
+
+- Use shared pagination for search, profiles, shorts, likes, and account playlists. Private playlists use the page number embedded in their listing route.
+
+[PyPI 3.0.0](https://pypi.org/project/unofficial-api-for-xhamster/3.0.0/)
+
+## 2.6.5 — 2026-10-27
 - Restore shorts and moments extraction from current page data and DOM layouts.
 - Keep profile shorts on the correct listing route and preserve regional URL hosts.
 - Read listing metadata from hydrated page data so later cards retain thumbnails and durations.

@@ -17,9 +17,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the XFreeHD API.
 
-## URL handling in 1.7.3
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Album pagination replaces an existing page query key and removes fragments while retaining other query parameters. An input that already contains `page` does not produce duplicate page parameters.
+This version requires `eaf-base-api>=4.3.0`. Album pagination replaces an existing page query key and removes fragments while retaining other query parameters. An input that already contains `page` does not produce duplicate page parameters.
 
 The main class to interact with the XFreeHD scraper ecosystem.
 
@@ -81,16 +81,19 @@ Queries XFreeHD search and streams video results via an asynchronous generator.
 ```python
 async for result in client.search(
     query: str,
-    pages: int = 5,
+    pages: int | Literal["all"] = 1,
     sort_by: str | None = None,
     time_frame: str | None = None,
-    iterator_config: IteratorConfig | None = None
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - query str — Search keywords
-- pages int — Number of search pages to parse (default: `5`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Per-iterator concurrency, source loading, ordering, retry, error-mode, and custom-handler settings. The package default loads the `html` source.
 
 ### Returns

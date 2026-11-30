@@ -57,7 +57,7 @@ Type: str | None; Description: Number of uploaded/starring videos (from BaseProf
 
 ## total_pages
 
-Type: int | None; Description: Page count discovered from HTML pagination links (from BaseProfile )
+Optional page count when the profile has an explicit last-page link.
 
 ## video_views
 
@@ -139,13 +139,16 @@ Yields video scrape results associated with this pornstar. Inherited from `BaseP
 
 ```python
 async for result in pornstar.videos(
-    pages: int = 0,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Pages to load (if `0`, uses `total_pages` discovered from HTML pagination links)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Concurrency, source loading, ordering, retry, and error policy
 
 ### Returns

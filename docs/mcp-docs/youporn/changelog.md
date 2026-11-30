@@ -13,7 +13,17 @@ keywords:
 
 Records the versions and documented changes for the YouPorn API.
 
-## 1.8.3 — 2026-10-27 (current)
+## 2.0.0 — 2026-11-15
+
+- Use one-based offsets for search, profiles, and collections. Follow the listing's next page until the site ends the feed.
+
+[PyPI 2.0.0](https://pypi.org/project/unofficial-api-for-youporn/2.0.0/)
+
+## 1.8.4 — 2026-11-14
+
+- Keep cast link labels alongside performer URLs for metadata export.
+
+## 1.8.3 — 2026-10-27
 - Fetch search results with default arguments and encode search queries correctly.
 - Handle empty listing pages, partial collections and users without public collections safely.
 - Resolve absolute collection links without adding a second site prefix.

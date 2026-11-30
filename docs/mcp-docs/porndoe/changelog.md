@@ -12,6 +12,16 @@ keywords:
 
 # Changelog — Porndoe API
 
+## 2.0.0 — 2026-11-15
+
+- Apply one-based offsets to video listings, directories, and profile cross-listings. Preserve the language host and sorting when following pages.
+
+[PyPI 2.0.0](https://pypi.org/project/unofficial-api-for-porndoe/2.0.0/)
+
+## 1.0.2 — 2026-11-14
+
+- Preserve structured credits and roles for metadata export.
+
 ## 1.0.1
 
 - Parse video totals, page sizes and profile fields on the German, French,

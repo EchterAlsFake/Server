@@ -34,6 +34,12 @@ async for result in client.search_videos("college", pages=2):
         print(result.stage, result.url, result.error)
 ```
 
+## Pagination
+
+Paginated listings start at page one and fetch one source page by default. Use `pages="all"` for the remaining listing or `pages=2, start_page=3` to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for `pages` is `"all"`.
+
+[PaginatedStream and its summary](../../eaf-base-api/reference/scrape-stream-and-result.md#paginatedstream)
+
 ## ScrapeResult
 
 ## stage
@@ -70,7 +76,7 @@ Type: bool; Description: True when error is None
 
 ## IteratorConfig, bounded retries, and custom handlers
 
-All iterator-only controls now live in one `IteratorConfig`. Pornhub's package default uses `ErrorMode.SKIP` for terminal page failures; a supplied config replaces that behavior, and a bare `IteratorConfig` instead defaults to `ErrorMode.YIELD`. A retry policy's `max_attempts` includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on `BaseCore`.
+A paginated stream raises or yields a failed page or item according to `IteratorConfig`. On these streams, `ErrorMode.SKIP` yields the error so callers can see that the scan is incomplete. Call `result.unwrap()` to get the item or raise the stored error. A retry policy's `max_attempts` includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on `BaseCore`.
 
 Leave `page_retry` or `item_retry` as `None` to derive that stage's bounded policy from the active `RuntimeConfig` request-attempt and backoff settings; an explicit `RetryPolicy` overrides it per stage.
 

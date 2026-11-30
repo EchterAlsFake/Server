@@ -17,9 +17,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the Porntrex API.
 
-## URL handling in 1.8.2
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Model pagination starts at page `01` and continues with `02`, avoiding the duplicate page `00`. Existing sorting and filter parameters are retained, and AJAX requests no longer contain a fixed timestamp.
+This version requires `eaf-base-api>=4.3.0`. Model pagination starts at page `01` and continues with `02`, avoiding the duplicate page `00`. Existing sorting and filter parameters are retained, and AJAX requests no longer contain a fixed timestamp.
 
 The main class to interact with the Porntrex scraper ecosystem.
 
@@ -100,14 +100,17 @@ Queries Porntrex search and streams video results via an asynchronous generator.
 ```python
 async for result in client.search(
     query: str,
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - query str — Search query string
-- pages int — Number of search pages to parse (default: `2`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Per-iterator concurrency, source loading, ordering, retry, error-mode, and custom-handler settings. The package default loads the `html` source.
 
 ### Returns

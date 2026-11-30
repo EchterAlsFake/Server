@@ -12,6 +12,12 @@ keywords:
 
 # Changelog — Pornhat API
 
+## 0.2.0 — 2026-11-15
+
+- Use the shared paginator for search, profile directories, and KVS video blocks. Follow the listing's page controls.
+
+[PyPI 0.2.0](https://pypi.org/project/unofficial-api-for-pornhat/0.2.0/)
+
 ## 0.1.0 — initial local implementation
 
 - Async `Client`, `Video`, `Model`, `Channel`, `Category`, and paysite/brand `Site` objects.

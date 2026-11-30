@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">Pornhat API</span>
                 </a>
-                <span class="sidebar-version">v0.1.0</span>
+                <span class="sidebar-version">v0.2.0</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -73,7 +73,7 @@
                             <span aria-hidden="true">/</span>
                             <span>Pornhat API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v0.1.0</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v0.2.0</div>
                         <h1>Pornhat API</h1>
                         <p>An asynchronous Python API for Pornhat videos, model and channel profiles, tags, paysite collections, lazy metadata, search and HLS downloads. Powered by eaf_base_api.</p>
                         <div class="hero-actions">
@@ -106,7 +106,7 @@
                         <section class="section" id="getting-started">
 <h2>Pornhat API getting started</h2>
 <p>Version <strong>0.1.0</strong>. Distribution: <code>unofficial-api-for-pornhat</code>. Import: <code>pornhat_api</code>.
-Requires Python 3.12+ and <code>eaf-base-api&gt;=4.2.6</code>, <code>selectolax</code>, and <code>m3u8</code>.</p>
+Requires Python 3.12+ and <code>eaf-base-api&gt;=4.3.0</code>, <code>selectolax</code>, and <code>m3u8</code>.</p>
 <p>Install from PyPI:</p>
 <pre><code class="language-sh">pip install unofficial-api-for-pornhat
 </code></pre>
@@ -1391,6 +1391,11 @@ Signed media URL queries are separate and preserved during resolution/download.<
 
 <section class="section" id="changelog">
 <h2>Changelog — Pornhat API</h2>
+    <h3>0.2.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use the shared paginator for search, profile directories, and KVS video blocks. Follow the listing's page controls.</li>
+    </ul>
+
 <h3>0.1.0 — initial local implementation</h3>
 <ul>
 <li>Async <code>Client</code>, <code>Video</code>, <code>Model</code>, <code>Channel</code>, <code>Category</code>, and paysite/brand <code>Site</code> objects.</li>

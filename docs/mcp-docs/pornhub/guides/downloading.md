@@ -15,7 +15,7 @@ Explains the documented download configuration and download procedure for the Po
 
 The PornHub API uses **two download modes** depending on the content type:
 - **HLS** (`DownloadConfigHLS`) — For **Videos** and **Shorts**. Downloads HLS streams with quality selection, threaded segment downloading, resume support, and optional TS→MP4 remuxing.
-- **RAW** (`DownloadConfigRAW`) — For **GIFs** and **Album photos**. Direct file downloads with multi-threaded range request support.
+- **RAW** (`DownloadConfigRAW`) — For **Videos**, **GIFs**, and **Album photos**. Direct file downloads support range requests.
 
 ## HLS Download (Videos & Shorts)
 
@@ -28,10 +28,19 @@ config = DownloadConfigHLS(
     no_title=False,           # Auto-append video.title + ".mp4" if False
 )
 
-# Must have HTML loaded for m3u8 URLs
-video = await client.get_video(url, load_html=True)
+video = await client.get_video(url)
 success = await video.download(configuration=config)
 ```
+
+Video downloads fetch playback metadata as needed. If the HLS source expires,
+the SDK can refresh the playback page and fall back to MP4 when the site offers
+one. In 6.0.3, refreshes keep the caller's session routing and continue to honor
+the site's playback restrictions.
+
+Pass a `DownloadConfigRAW` as the primary configuration to request MP4
+directly. For an HLS download, `backup_configuration` can set RAW worker,
+callback, and resume options for the fallback. Both modes use the primary
+configuration's output path, quality, and stop signal.
 
 ## RAW Download (GIFs & Photos)
 

@@ -20,9 +20,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the xHamster API.
 
-## URL handling in 2.6.3
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile pagination preserves the selected tab and query filters, replaces an existing numeric page suffix, and uses the resolved site host. Relative video links are resolved against that host. Account playlist pagination updates the page query key without duplicating it.
+This version requires `eaf-base-api>=4.3.0`. Profile pagination preserves the selected tab and query filters, replaces an existing numeric page suffix, and uses the resolved site host. Relative video links are resolved against that host. Account playlist pagination updates the page query key without duplicating it.
 
 The entry point for retrieving all resources from xHamster.
 
@@ -151,8 +151,10 @@ async for result in client.search_videos(
     date: Literal['latest', 'weekly', 'monthly', 'yearly'] | None = None,
     production: Literal['studios', 'creators'] | None = None,
     fps: Literal['30', '60'] | None = None,
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
@@ -167,7 +169,8 @@ async for result in client.search_videos(
 - date str — Upload age filter (e.g. `"weekly"`)
 - production str — Filter studio or creator-made uploads
 - fps str — Framerate filter
-- pages int — Number of search result index pages to scrape
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Concurrency, ordering, source loading, retry, and terminal-error policy. The package default loads the `html` source.
 
 ### Returns

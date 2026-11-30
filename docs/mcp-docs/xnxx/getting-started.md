@@ -28,9 +28,9 @@ pip install unofficial-api-for-xnxx
 For **TS→MP4 remuxing** and metadata tagging support (recommended for HLS downloads with `remux=True`), ensure `ffmpeg` is installed on your system `PATH` (or set `RuntimeConfig.ffmpeg_path`).
 
 **Note**
-Requires **Python ≥ 3.12**. `eaf_base_api ≥ 4.2.5` is installed automatically as a dependency.
+Requires **Python ≥ 3.12**. `eaf-base-api>=4.3.0` is installed automatically as a dependency.
 
-Release **2.4.4** requires `eaf-base-api>=4.2.5` from PyPI. A local base-API checkout is not required.
+Release **3.0.0** requires `eaf-base-api>=4.3.0` from PyPI. A local base-API checkout is not required.
 
 ## Quick Start
 
@@ -61,7 +61,7 @@ asyncio.run(main())
 
 ## Configuration
 
-The API uses `eaf_base_api ≥ 4.2.2`. Configure its singular proxy, bounded request attempts, timeouts, and other runtime behavior through a custom `BaseCore`.
+The API uses `eaf-base-api>=4.3.0`. Configure its singular proxy, bounded request attempts, timeouts, and other runtime behavior through a custom `BaseCore`.
 
 Please refer to the [eaf_base_api Documentation](../eaf-base-api/overview.md) for the complete reference on how to set up `RuntimeConfig` and properly integrate it with this API.
 

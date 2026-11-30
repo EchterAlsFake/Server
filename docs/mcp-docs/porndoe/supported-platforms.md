@@ -12,7 +12,7 @@ keywords:
 
 # Supported platforms — Porndoe API
 
-Requires Python 3.12 or later, `selectolax` and `eaf-base-api>=4.2.2`.
+Requires Python 3.12 or later, `selectolax` and `eaf-base-api[hls]>=4.3.0`.
 The base engine uses curl-cffi for asynchronous networking. Platform availability
 depends on compatible dependency wheels or a working native build environment.
 No browser or JavaScript runtime is required by the wrapper.

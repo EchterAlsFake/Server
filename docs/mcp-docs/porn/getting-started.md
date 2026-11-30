@@ -8,8 +8,8 @@ keywords: ["Porn.com", "porn_api", "unofficial-api-for-porn", "installation", "C
 
 # Porn.com API getting started
 
-Version **0.1.0**. Distribution: `unofficial-api-for-porn`. Import: `porn_api`.
-Requires Python **3.12+**, `eaf-base-api[hls]>=4.2.6`, and `selectolax`.
+Version **0.2.0**. Distribution: `unofficial-api-for-porn`. Import: `porn_api`.
+Requires Python **3.12+**, `eaf-base-api[hls]>=4.3.0`, and `selectolax`.
 
 Install from PyPI:
 

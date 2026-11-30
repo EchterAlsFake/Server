@@ -32,9 +32,9 @@ pip install unofficial-api-for-eporner[cli]
 ```
 
 **Note**
-Requires **Python ≥ 3.12**. Version 2.5.3 depends on `eaf-base-api>=4.2.5`, which is installed automatically.
+Requires **Python ≥ 3.12**. Version 3.0.1 depends on `eaf-base-api>=4.3.1`, which is installed automatically.
 
-Release **2.5.3** requires `eaf-base-api>=4.2.5` from PyPI. A local base-API checkout is not required.
+Release **3.0.1** requires `eaf-base-api>=4.3.1` from PyPI. A local base-API checkout is not required.
 
 ## Quick Start
 
@@ -81,7 +81,11 @@ client = Client(core=core)
 
 ### Iterator, retry, and error policy
 
-All listing methods accept one `IteratorConfig | None`. If omitted, Eporner eagerly loads both `"api"` and `"html"`, skips terminal page failures, and installs a handler that skips `ResourceGone`/`NotFound` failures (including those nested in media-load errors) while retrying other failures within the resolved budget. A supplied config replaces that complete default.
+Profile and API search listings load both API and HTML fields by default.
+Category listings use the data from the listing cards. Pass
+`IteratorConfig(load_specific_sources=())` when you only need listing data from
+a profile or search. Paginated failures are raised or yielded according to the
+active configuration.
 
 ```python
 from base_api import ErrorAction, ErrorMode, ResultOrder, RetryPolicy, ScrapeErrorContext
@@ -101,7 +105,7 @@ iterator_config = IteratorConfig(
     order=ResultOrder.ORIGINAL,
     page_retry=retry,
     item_retry=retry,
-    page_error_mode=ErrorMode.SKIP,
+    page_error_mode=ErrorMode.YIELD,
     item_error_mode=ErrorMode.YIELD,
     page_error_handler=handle_scrape_error,
     item_error_handler=handle_scrape_error,

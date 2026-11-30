@@ -51,9 +51,11 @@ Yields video scrape results uploaded by this studio channel. Inherits from `User
 
 ```python
 async for result in channel.get_videos(
-    pages: int = 2,
+    pages: int | Literal["all"] = 1,
     iterator_config: IteratorConfig | None = None,
-    iterator_configuration: IteratorConfig | None = None
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 

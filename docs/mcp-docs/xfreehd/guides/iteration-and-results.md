@@ -29,6 +29,14 @@ async for result in client.search("beach", pages=2):
         print(f"{result.stage} failed: {result.error}")
 ```
 
+## Pagination
+
+Paginated listings start at page one and fetch one source page by default. Use `pages="all"` for the remaining listing or `pages=2, start_page=3` to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for `pages` is `"all"`.
+
+A paginated stream raises or yields a failed page or item according to `IteratorConfig`. On these streams, `ErrorMode.SKIP` yields the error so callers can see that the scan is incomplete. Call `result.unwrap()` to get the item or raise the stored error.
+
+[PaginatedStream and its summary](../../eaf-base-api/reference/scrape-stream-and-result.md#paginatedstream)
+
 ## ScrapeResult Attributes
 
 ## succeeded

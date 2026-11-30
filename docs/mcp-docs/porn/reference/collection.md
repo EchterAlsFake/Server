@@ -37,10 +37,9 @@ summaries. `pages` counts requested pages from the one-based `start_page`;
 the caller supplies a replacement `Filters` object. Ads are excluded; real
 duplicate/pinned entries and entries blended into the grid retain their order.
 
-`video_count` is the website's advertised count, not `len(unique_ids)`.
-The initial implementation reconciled total grid positions exactly after native
-ad replacements were accounted for. It does not fabricate results to match a
-counter. See [live validation](../guides/live-validation.md).
+`video_count` is the website's advertised count. The total can differ from the
+number of grid slots even after counting native ads. The stream yields the video
+cards present in the grid. See [live validation](../guides/live-validation.md).
 
 Native profile `info` retains localized labels rather than silently converting
 them into another provider's schema. A verified German heading renders malformed

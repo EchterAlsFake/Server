@@ -63,6 +63,8 @@ Next is disabled at 13. The next page is empty for Bratty Sis/Brazzers and 404
 for Azumi/Mia. First/next/middle/final/beyond-last, finite/all/start-page options,
 completion ordering, partial final pages, and partial stream closure were checked.
 
+On November 30, 2026, the Brazzers grid had 1,699 video cards and 45 ad slots across 15 pages. Its counter showed 1,747. The Mia Khalifa grid had 1,408 cards and 65 ad slots across 22 pages, with a counter of 1,474. Version 0.2.1 returned the video cards from every page in site order.
+
 ## Metadata and discovery coverage
 
 Eager/deferred/repeated/concurrent HTML loads, serialization, unloaded fields,

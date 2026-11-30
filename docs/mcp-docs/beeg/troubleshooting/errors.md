@@ -7,6 +7,7 @@ aliases:
 keywords:
   - "Beeg"
   - "Errors and troubleshooting"
+  - "AuthenticationError"
   - "NotFound"
   - "NetworkError"
   - "BotDetection"
@@ -27,6 +28,10 @@ Request and download failures are logged with the operation, target URL, and ful
 The common provider errors `NotFound`, `NetworkError`, `BotDetection`, `ProxyError`, `UnknownNetworkError`, and `DownloadFailed` are catchable through `base_api.modules.errors`. They derive from `ScraperException`, which now derives from `BaseScraperError`. Existing provider import paths remain valid.
 
 See [Logging & Cleanup](../../eaf-base-api/overview.md) for application logging setup.
+
+## AuthenticationError
+
+Catch `beeg_api.AuthenticationError` for a missing or rejected login cookie or when Beeg denies account access after renewal. Sign in to Beeg in the browser again and supply a fresh session. A valid empty collection ends without yielding results.
 
 ## NotFound
 

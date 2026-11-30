@@ -28,9 +28,9 @@ pip install unofficial-api-for-tube8
 For **TS→MP4 remuxing** and metadata tagging support (recommended for HLS downloads with `remux=True`), ensure `ffmpeg` is installed on your system `PATH` (or set `RuntimeConfig.ffmpeg_path`).
 
 **Note**
-Requires **Python ≥ 3.12**. Version 1.3.3 uses `eaf_base_api ≥ 4.2.5`, which is installed automatically.
+Requires **Python ≥ 3.12**. Version 2.0.1 uses `eaf-base-api>=4.3.0`, which is installed automatically.
 
-Release **1.3.3** requires `eaf-base-api>=4.2.5` from PyPI. A local base-API checkout is not required.
+Release **2.0.1** requires `eaf-base-api>=4.3.0` from PyPI. A local base-API checkout is not required.
 
 ## Quick Start
 
@@ -55,6 +55,8 @@ asyncio.run(main())
 ```
 
 ## Configuration
+
+Fresh sessions use the site's normal access flow. Supply your own authorized session when the site requires sign-in.
 
 Proxy/interface, timeout, request-attempt/delay, cache, and concurrency settings are handled via `RuntimeConfig` passed to `BaseCore`.
 

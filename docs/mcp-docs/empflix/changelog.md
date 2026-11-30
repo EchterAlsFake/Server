@@ -13,7 +13,13 @@ keywords:
 
 Records the versions and documented changes for the EMPFlix API.
 
-## 1.0.1 — 2026-10-27 (current)
+## 2.0.0 — 2026-11-15
+
+- Use "all" for a full profile or search scan. Resolve studio profiles at /profile/<handle> and follow the listing even when the displayed count is zero.
+
+[PyPI 2.0.0](https://pypi.org/project/unofficial-api-for-empflix/2.0.0/)
+
+## 1.0.1 — 2026-10-27
 - Resolve short and embedded video links to the full watch page so metadata and related videos are available.
 - Return the correct profile, channel and pornstar types when resolving author links.
 - Keep channel authors out of categories and tags, and parse abbreviated rating counts safely.

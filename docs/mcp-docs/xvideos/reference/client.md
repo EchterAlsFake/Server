@@ -19,9 +19,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the XVideos API.
 
-## URL handling in 2.5.2
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile AJAX responses are parsed as JSON. Model aliases normalize only the leading path component to `/pornstars/`; profile tab/page suffixes are removed without changing the slug or mirror host. Relative video links retain the listing origin. Quickies are not supported by the video profile iterator.
+This version requires `eaf-base-api>=4.3.0`. Profile AJAX responses are parsed as JSON. Model aliases normalize only the leading path component to `/pornstars/`; profile tab/page suffixes are removed without changing the slug or mirror host. Relative video links retain the listing origin. Quickies are not supported by the video profile iterator.
 
 The `Client` class is your **entry point** for all interactions. It manages the session and provides methods to fetch videos, search, and access channels/pornstars.
 
@@ -57,14 +57,17 @@ async for result in client.search(
     sorting_date: str | SortDate = SortDate.Sort_all,
     sorting_time: str | SortVideoTime = SortVideoTime.Sort_all,
     sort_quality: str | SortQuality = SortQuality.Sort_all,
-    pages: int | str = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - query str — Search terms
-- pages int | "all" — Number of result pages (default 2), a digit string, or `"all"` for ten pages
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads `html`.
 
 ### Returns
@@ -78,14 +81,17 @@ Fetches videos from a playlist page by page.
 ```python
 async for result in client.get_playlist(
     url: str,
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - url str — The playlist URL
-- pages int — Number of pages to scrape
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy. The default eagerly loads each video's `html` source.
 
 ### Returns
@@ -138,7 +144,7 @@ client.get_account(
 
 ## Behavior and edge cases
 
-Search defaults to two pages. Positive integers, digit strings and `all` are accepted; `all` currently requests ten pages. Spaces are encoded once. Both `Channel` and `Account` are available from the package exports.
+Search starts at page one and fetches one page by default. Use `pages="all"` for the full listing. Spaces are encoded once. Both `Channel` and `Account` are available from the package exports.
 
 ## Related MCP documents
 

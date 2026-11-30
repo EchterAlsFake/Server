@@ -6,7 +6,7 @@
 <!-- SLOT:TITLE = Eporner API -->
 <!-- SLOT:HERO_TITLE = Eporner API -->
 <!-- SLOT:HERO_SUBTITLE = A fully asynchronous Python API wrapper and scraper for Eporner. Fetch video details via API and HTML endpoints, download files directly with multi-threaded range requests, and retrieve pornstar biographies. Powered by the eaf_base_api networking engine. -->
-<!-- SLOT:VERSION = 2.5.3 -->
+<!-- SLOT:VERSION = 3.0.1 -->
 <!-- SLOT:GITHUB_URL = https://github.com/EchterAlsFake/unofficial-api-for-eporner -->
 <!-- SLOT:PYPI_PACKAGE = unofficial-api-for-eporner -->
 
@@ -114,10 +114,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. Version 2.5.3 depends on <code>eaf-base-api&gt;=4.2.5</code>, which is installed automatically.
+        Requires <strong>Python ≥ 3.12</strong>. Version 3.0.1 depends on <code>eaf-base-api&gt;=4.3.1</code>, which is installed automatically.
     </div>
 
-<p>Release <strong>2.5.3</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>3.0.1</strong> requires <code>eaf-base-api&gt;=4.3.1</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -170,7 +170,7 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     </div>
 
     <h3>Iterator, retry, and error policy</h3>
-    <p>All listing methods accept one <code>IteratorConfig | None</code>. If omitted, Eporner eagerly loads both <code>"api"</code> and <code>"html"</code>, skips terminal page failures, and installs a handler that skips <code>ResourceGone</code>/<code>NotFound</code> failures (including those nested in media-load errors) while retrying other failures within the resolved budget. A supplied config replaces that complete default.</p>
+    <p>Profile and API search listings load <code>"api"</code> and <code>"html"</code> by default. Category listings use the data from the listing cards. Pass <code>IteratorConfig(load_specific_sources=())</code> when you only need listing data from a profile or search. Paginated failures are raised or yielded according to the active configuration.</p>
     <div class="code-window">
         <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> ErrorAction, ErrorMode, ResultOrder, RetryPolicy, ScrapeErrorContext
@@ -190,7 +190,7 @@ iterator_config = <span class="token-class">IteratorConfig</span>(
     order=ResultOrder.ORIGINAL,
     page_retry=retry,
     item_retry=retry,
-    page_error_mode=ErrorMode.SKIP,
+    page_error_mode=ErrorMode.YIELD,
     item_error_mode=ErrorMode.YIELD,
     page_error_handler=handle_scrape_error,
     item_error_handler=handle_scrape_error,
@@ -208,8 +208,8 @@ iterator_config = <span class="token-class">IteratorConfig</span>(
     <span class="section-anchor" id="client"></span>
     <h2><span class="section-icon">🔌</span> Client</h2>
 
-    <h3>URL handling in 2.4.3</h3>
-    <p>This version requires <code>eaf-base-api&gt;=4.2.2</code>. Video IDs are read from the URL path, excluding query parameters and fragments; embed links are normalized to full video pages. Pornstar and channel objects expose <code>total_pages</code> from HTML pagination links. Their <code>videos(pages=0)</code> iterates the discovered pages instead of using a fixed page count.</p>
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.1</code>. Video IDs are read from the URL path, excluding query parameters and fragments; embed links are normalized to full video pages. A profile exposes <code>total_pages</code> when its page has an explicit last-page link. Iteration can still follow numbered navigation when that field is empty.</p>
     <p>Scraper instance to orchestrate requests and retrieve media objects.</p>
 
     <div class="code-window">
@@ -271,8 +271,10 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
     sorting_order: <span class="token-builtin">str</span> | Order = Order.latest,
     sorting_low_quality: <span class="token-builtin">str</span> | LowQuality = LowQuality.include_low_quality_content,
     per_page: <span class="token-builtin">int</span> = 30,
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
@@ -282,7 +284,8 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
             <li class="param-item"><span class="param-name">sorting_order</span> <span class="param-type">Order | str</span> <span class="param-desc">— Sort order (see <a href="#sorting-enums">Sorting Enums</a>)</span></li>
             <li class="param-item"><span class="param-name">sorting_low_quality</span> <span class="param-type">LowQuality | str</span> <span class="param-desc">— Low quality exclusions (see <a href="#sorting-enums">Sorting Enums</a>)</span></li>
             <li class="param-item"><span class="param-name">per_page</span> <span class="param-type">int</span> <span class="param-desc">— Number of video results per index page</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of search pages to parse</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, source loading, ordering, retry, and error policy; defaults to Eporner's API+HTML configuration</span></li>
         </ul>
         
@@ -302,13 +305,18 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         <div class="method-desc">Retrieves video lists categorized under specific tags.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.get_videos_by_category(
     category: <span class="token-builtin">str</span> | Category,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    pages: int | Literal[&quot;all&quot;] = 1,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
             <li class="param-item"><span class="param-name">category</span> <span class="param-type">Category | str</span> <span class="param-desc">— Eporner Category enum (e.g. <code>Category._4K</code>)</span></li>
-            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, source loading, ordering, retry, and error policy; defaults to Eporner's API+HTML configuration</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, source loading, ordering, retries, and error handling. By default, results use listing-card metadata.</span></li>
         </ul>
         
         <h4 class="method-section-title">Returns</h4>
@@ -375,6 +383,7 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
 <div class="section" id="video-section">
     <span class="section-anchor" id="video"></span>
     <h2><span class="section-icon">🎬</span> Video</h2>
+    <p><code>performers</code> contains the names and available URLs from the HTML page's structured actor metadata.</p>
     <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a single video with details extracted from API endpoints and HTML elements. If a video has been deleted or removed by the platform, a <code>ResourceGone</code> error is raised cleanly.</p>
 
     <h3>Attributes</h3>
@@ -523,7 +532,7 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
                 <tr><td><code>subscribers</code></td><td><code>str | None</code></td><td>Number of subscribers (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>picture</code></td><td><code>str | None</code></td><td>Cover avatar picture URL (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>video_amount</code></td><td><code>str | None</code></td><td>Number of uploaded/starring videos (from <code>BaseProfile</code>)</td></tr>
-                <tr><td><code>total_pages</code></td><td><code>int | None</code></td><td>Page count discovered from HTML pagination links (from <code>BaseProfile</code>)</td></tr>
+                <tr><td><code>total_pages</code></td><td><code>int | None</code></td><td>Page count when the profile has an explicit last-page link</td></tr>
                 <tr><td><code>video_views</code></td><td><code>str | None</code></td><td>Accumulated views on videos (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>websites</code></td><td><code>dict[str, str] | None</code></td><td>External links and social pages (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>pornstar_id</code></td><td><code>str | None</code></td><td>Unique numeric pornstar ID</td></tr>
@@ -559,13 +568,16 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         </div>
         <div class="method-desc">Yields video scrape results associated with this pornstar. Inherited from <code>BaseProfile</code>.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> pornstar.videos(
-    pages: <span class="token-builtin">int</span> = 0,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load (if <code>0</code>, uses <code>total_pages</code> discovered from HTML pagination links)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, source loading, ordering, retry, and error policy</span></li>
         </ul>
         
@@ -593,7 +605,7 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
                 <tr><td><code>name</code></td><td><code>str | None</code></td><td>Channel name (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>subscribers</code></td><td><code>str | None</code></td><td>Subscriber count (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>video_amount</code></td><td><code>str | None</code></td><td>Total uploaded videos count (from <code>BaseProfile</code>)</td></tr>
-                <tr><td><code>total_pages</code></td><td><code>int | None</code></td><td>Page count discovered from HTML pagination links (from <code>BaseProfile</code>)</td></tr>
+                <tr><td><code>total_pages</code></td><td><code>int | None</code></td><td>Page count when the profile has an explicit last-page link</td></tr>
                 <tr><td><code>video_views</code></td><td><code>str | None</code></td><td>Accumulated video views count (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>picture</code></td><td><code>str | None</code></td><td>Profile/logo picture URL (from <code>BaseProfile</code>)</td></tr>
                 <tr><td><code>channel_id</code></td><td><code>str | None</code></td><td>Unique numeric channel ID</td></tr>
@@ -617,13 +629,16 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         </div>
         <div class="method-desc">Yields video scrape results for this channel. Inherited from <code>BaseProfile</code>.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> channel.videos(
-    pages: <span class="token-builtin">int</span> = 0,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
         
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Pages to load (if <code>0</code>, uses <code>total_pages</code> discovered from HTML pagination links)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Concurrency, source loading, ordering, retry, and error policy</span></li>
         </ul>
         
@@ -667,6 +682,9 @@ await video.download(configuration=config, mode=Encoding.mp4_h264)</code></pre>
 <div class="section" id="scraping-results-section">
     <span class="section-anchor" id="scraping-results"></span>
     <h2><span class="section-icon">📊</span> Scraping Results</h2>
+    <p>Paginated listings start at page one and fetch one source page by default. Use <code>pages="all"</code> for the remaining listing or <code>pages=2, start_page=3</code> to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for <code>pages</code> is <code>"all"</code>.</p>
+    <p>See <a href="../eaf_base_api/#pagination">PaginatedStream and its summary</a> for completion and errors.</p>
+    <p>Profile pagination follows the canonical profile URL when an alias redirects. This applies to offsets and full scans.</p>
     <p>Concurrently iterated methods yield immutable <code>ScrapeResult[Video]</code> values. A result contains exactly one of <code>item</code> or <code>error</code>:</p>
 
     <div class="code-window">
@@ -704,7 +722,25 @@ await video.download(configuration=config, mode=Encoding.mp4_h264)</code></pre>
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📜</span> Changelog</h2>
-<h3>2.5.3 — 2026-10-27 (current)</h3>
+    <h3>3.0.1 — 2026-11-30</h3>
+    <ul>
+       <li>Follow the canonical URL when a profile alias redirects, including when starting on a later page.</li>
+       <li>Read channel videos from the channel listing and follow its numbered pages.</li>
+       <li>Reject sign-in pages and other HTML responses before writing an MP4.</li>
+       <li>Require eaf-base-api 4.3.1 for offsets on aliased profiles.</li>
+    </ul>
+
+    <h3>3.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use "all" for a full scan. Profile listings follow numbered navigation as the link window moves, and API search uses the page metadata in its JSON response.</li>
+    </ul>
+
+    <h3>2.5.4 — 2026-11-14</h3>
+    <ul>
+        <li>Keep performer names and URLs together for metadata export.</li>
+    </ul>
+
+<h3>2.5.3 — 2026-10-27</h3>
 <ul>
 <li>Fix search pagination so later pages no longer repeat page one. Search queries now preserve reserved characters and Unicode.</li>
 <li>Correct IDs, embed links, keywords, thumbnails and duration types returned by listing parsers.</li>

@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">Bellesa API</span>
                 </a>
-                <span class="sidebar-version">v1.0.0</span>
+                <span class="sidebar-version">v1.1.0</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -73,7 +73,7 @@
                             <span aria-hidden="true">/</span>
                             <span>Bellesa API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v1.0.0</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v1.1.0</div>
                         <h1>Bellesa API</h1>
                         <p>An asynchronous Python API for Bellesa videos, performers, channels, categories, typed search, lazy API/HTML metadata, and HLS/MP4 downloads. Powered by eaf_base_api.</p>
                         <div class="hero-actions">
@@ -106,7 +106,7 @@
                         <section class="section" id="getting-started">
 <h2>Bellesa API getting started</h2>
 <p>Version <strong>1.0.0</strong>. Distribution: <code>unofficial-api-for-bellesa</code>; import: <code>bellesa_api</code>.
-Requires Python 3.12+, <code>eaf-base-api[hls]&gt;=4.2.6</code>, and <code>selectolax</code>.</p>
+Requires Python 3.12+, <code>eaf-base-api[hls]&gt;=4.3.0</code>, and <code>selectolax</code>.</p>
 <pre><code class="language-sh">pip install unofficial-api-for-bellesa
 </code></pre>
 <p>FFmpeg is needed to remux HLS output to MP4. Direct MP4 transfers use the shared RAW
@@ -1171,6 +1171,16 @@ Model/Pornstar subtype separate from Performer, or user-upload profile was verif
 
 <section class="section" id="changelog">
 <h2>Changelog — Bellesa API</h2>
+    <h3>1.1.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use the shared paginator for video, profile, search, and related-video listings. Follow the page totals returned in Bellesa's HTTP headers.</li>
+    </ul>
+
+    <h3>1.0.1 — 2026-11-14</h3>
+    <ul>
+        <li>Preserve structured credits and roles for metadata export.</li>
+    </ul>
+
 <h3>1.0.0 — current source</h3>
 <p>The current checkout declares version 1.0.0. This entry describes its public interface.</p>
 <ul>

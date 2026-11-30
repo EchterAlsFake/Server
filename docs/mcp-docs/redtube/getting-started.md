@@ -28,9 +28,9 @@ pip install unofficial-api-for-redtube
 For **TS→MP4 remuxing** and metadata tagging support (recommended for HLS downloads with `remux=True`), ensure `ffmpeg` is installed on your system `PATH` (or set `RuntimeConfig.ffmpeg_path`).
 
 **Note**
-Requires **Python ≥ 3.12**. `eaf_base_api ≥ 4.2.5` is installed automatically.
+Requires **Python ≥ 3.12**. `eaf-base-api>=4.3.0` is installed automatically.
 
-Release **1.4.4** requires `eaf-base-api>=4.2.5` from PyPI. A local base-API checkout is not required.
+Release **2.0.1** requires `eaf-base-api>=4.3.0` from PyPI. A local base-API checkout is not required.
 
 ## Quick Start
 
@@ -58,7 +58,9 @@ asyncio.run(main())
 
 ## Configuration
 
-Redtube API uses `eaf_base_api ≥ 4.2.2`. Its singular proxy, request attempts, timeouts, and other networking behavior are configured through `RuntimeConfig` passed to `BaseCore`.
+Fresh sessions use the site's normal access flow. Supply your own authorized session when the site requires sign-in.
+
+Redtube API uses `eaf-base-api>=4.3.0`. Its singular proxy, request attempts, timeouts, and other networking behavior are configured through `RuntimeConfig` passed to `BaseCore`.
 
 Please refer to the [eaf_base_api Documentation](../eaf-base-api/overview.md) for details.
 

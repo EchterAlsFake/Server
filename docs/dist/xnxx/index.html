@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">XNXX API</span>
                 </a>
-                <span class="sidebar-version">v2.4.4</span>
+                <span class="sidebar-version">v3.0.0</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -96,7 +96,7 @@
                             <span aria-hidden="true">/</span>
                             <span>XNXX API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v2.4.4</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v3.0.0</div>
                         <h1>XNXX API</h1>
                         <p>A fully asynchronous Python API wrapper and scraper for XNXX. Fetch videos, metadata, search with complex filters, and iterate over user uploads — all powered by the eaf_base_api networking engine.</p>
                         <div class="hero-actions">
@@ -170,10 +170,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. <code>eaf_base_api ≥ 4.2.5</code> is installed automatically as a dependency.
+        Requires <strong>Python ≥ 3.12</strong>. <code>eaf-base-api&gt;=4.3.0</code> is installed automatically as a dependency.
     </div>
 
-<p>Release <strong>2.4.4</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>3.0.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -211,7 +211,7 @@ asyncio.run(main())</code></pre>
     <span class="section-anchor" id="configuration"></span>
     <h2><span class="section-icon">⚙️</span> Configuration</h2>
 
-    <p>The API uses <code>eaf_base_api ≥ 4.2.2</code>. Configure its singular proxy, bounded request attempts, timeouts, and other runtime behavior through a custom <code>BaseCore</code>.</p>
+    <p>The API uses <code>eaf-base-api&gt;=4.3.0</code>. Configure its singular proxy, bounded request attempts, timeouts, and other runtime behavior through a custom <code>BaseCore</code>.</p>
     <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and properly integrate it with this API.</p>
 
     <div class="code-window">
@@ -238,8 +238,8 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     <span class="section-anchor" id="client"></span>
     <h2><span class="section-icon">🔌</span> Client</h2>
 
-    <h3>URL handling in 2.4.3</h3>
-    <p>This version requires <code>eaf-base-api&gt;=4.2.2</code>. Profile tab/page suffixes are removed before listing requests while preserving the host and profile slug. Profile AJAX responses are parsed as JSON; canonical video links use the returned <code>eid</code> and slug rather than tracking IDs. <code>videos(pages=0)</code> iterates all known pages. View-count extraction supports localized labels.</p>
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile tab/page suffixes are removed before listing requests while preserving the host and profile slug. Profile AJAX responses are parsed as JSON; canonical video links use the returned <code>eid</code> and slug rather than tracking IDs. <code>videos(pages=0)</code> iterates all known pages. View-count extraction supports localized labels.</p>
     <p>The <code>Client</code> class is the entry point for all API requests. It initializes and manages sessions to retrieve videos, fetch user data, and execute paginated search queries.</p>
 
     <div class="code-window">
@@ -322,18 +322,21 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         <div class="method-desc">Searches for videos matching the query text. Supports filtering by search mode, duration range, upload date, and resolution quality. Yields results paginated. See <a href="#searching">Search &amp; Filtering</a>.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.search_videos(
     query: <span class="token-builtin">str</span>,
-    pages: <span class="token-builtin">int</span> = 0,
+    pages: int | Literal[&quot;all&quot;] = 1,
     mode: Mode | <span class="token-builtin">str</span> = '',
     upload_time: UploadTime | <span class="token-builtin">str</span> = '',
     length: Length | <span class="token-builtin">str</span> = '',
     searching_quality: SearchingQuality | <span class="token-builtin">str</span> = '',
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
             <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search keywords</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of pages to iterate</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">mode</span> <span class="param-type">Mode | str</span> <span class="param-desc">— Sort mode (e.g. <code>Mode.hits</code>, <code>Mode.random</code>)</span></li>
             <li class="param-item"><span class="param-name">upload_time</span> <span class="param-type">UploadTime | str</span> <span class="param-desc">— Upload age filter (e.g. <code>UploadTime.month</code>)</span></li>
             <li class="param-item"><span class="param-name">length</span> <span class="param-type">Length | str</span> <span class="param-desc">— Video duration category (e.g. <code>Length.X_10min_plus</code>)</span></li>
@@ -355,6 +358,7 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
 <div class="section" id="video-section">
     <span class="section-anchor" id="video"></span>
     <h2><span class="section-icon">🎬</span> Video</h2>
+    <p><code>publish_date</code> uses the structured <code>uploadDate</code> when present. <code>publish_date_source</code> identifies that field. Page comments do not supply a publication date.</p>
     <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a single video with parsed metadata and HLS download streams.</p>
 
     <h3>Attributes</h3>
@@ -449,13 +453,16 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         </div>
         <div class="method-desc">Asynchronously iterates over videos uploaded by the user, navigating page-by-page.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> user.videos(
-    pages: <span class="token-builtin">int</span> = 0,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Max pages to fetch (will automatically cap to <code>total_pages_count</code>)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
 
@@ -607,7 +614,7 @@ success = <span class="token-keyword">await</span> video.download(configuration=
     </div>
 
     <h3>IteratorConfig, bounded retries, and custom handlers</h3>
-    <p>All iterator-only controls now live in one <code>IteratorConfig</code>. XNXX's package default uses <code>ErrorMode.SKIP</code> for terminal page failures; a supplied config replaces that behavior, and a bare <code>IteratorConfig</code> instead defaults to <code>ErrorMode.YIELD</code>. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Results need the <code>html</code> source for eager population.</p>
+    <p>A paginated stream raises or yields a failed page or item according to <code>IteratorConfig</code>. On these streams, <code>ErrorMode.SKIP</code> yields the error so callers can see that the scan is incomplete. Call <code>result.unwrap()</code> to get the item or raise the stored error. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Results need the <code>html</code> source for eager population.</p>
     <p>Leave <code>page_retry</code> or <code>item_retry</code> as <code>None</code> to derive that stage's bounded policy from the active <code>RuntimeConfig</code> request-attempt and backoff settings; an explicit <code>RetryPolicy</code> overrides it per stage.</p>
 
     <div class="code-window">
@@ -739,7 +746,17 @@ xnxx_api --file file_list.txt --quality best --output ./downloads --no-title Fal
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📝</span> Changelog</h2>
-<h3>2.4.4 — 2026-10-27 (current)</h3>
+    <h3>3.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use one-based offsets for search and profile videos. Use the profile feed's page size and count to find the last page.</li>
+    </ul>
+
+    <h3>2.4.5 — 2026-11-14</h3>
+    <ul>
+        <li>Use structured upload dates when present and leave the date empty when the page only supplies a comment timestamp.</li>
+    </ul>
+
+<h3>2.4.4 — 2026-10-27</h3>
 <ul>
 <li>Encode search terms as one path segment, including literal slashes and hashes.</li>
 <li>Read video metadata from JSON-LD arrays and graph objects.</li>

@@ -28,18 +28,25 @@ Iterates over videos on the model's profile. Inherited from `UserHelper`.
 
 ```python
 async for result in model.get_videos(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of profile pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default constructs results without eager source loading.
 
 ### Returns
 
 → AsyncGenerator[ScrapeResult[Video], None]
+
+## Uploads and GIFs
+
+Models also inherit `get_uploads()` and `get_gifs()`. Use `get_uploads(pages="all")` for the upload tab. The SDK follows the main video tab when the site confirms it belongs to the same profile and uses it for uploads. [Shared profile methods](pornstar.md)
 
 ## Related MCP documents
 

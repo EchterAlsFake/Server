@@ -25,13 +25,16 @@ Yields videos marked as liked inside the user account.
 
 ```python
 async for result in account.get_liked_videos(
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Pages to load
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Complete iterator policy. The package default loads the `html` source.
 
 ### Returns
@@ -45,14 +48,17 @@ Yields videos from a specific playlist URL.
 ```python
 async for result in account.get_account_playlist(
     url: str,
-    pages: int = 2,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - url str — xHamster playlist URL (e.g. `https://xhamster.com/my/playlists/...`)
-- pages int — Pages to load
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Complete iterator policy. The package default loads the `html` source.
 
 ### Returns

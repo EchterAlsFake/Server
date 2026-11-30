@@ -12,8 +12,8 @@ keywords:
 
 # Pornhat API getting started
 
-Version **0.1.0**. Distribution: `unofficial-api-for-pornhat`. Import: `pornhat_api`.
-Requires Python 3.12+ and `eaf-base-api>=4.2.6`, `selectolax`, and `m3u8`.
+Version **0.2.0**. Distribution: `unofficial-api-for-pornhat`. Import: `pornhat_api`.
+Requires Python 3.12+ and `eaf-base-api>=4.3.0`, `selectolax`, and `m3u8`.
 
 Install from PyPI:
 

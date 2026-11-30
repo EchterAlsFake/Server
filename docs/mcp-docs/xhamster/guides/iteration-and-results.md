@@ -22,7 +22,7 @@ keywords:
 
 Documents Iteration and ScrapeResult behavior, signatures, fields, constraints, and examples for the xHamster API.
 
-Iterators accept one `IteratorConfig` policy and yield immutable `ScrapeResult[Video]` or `ScrapeResult[Short]` values. The package default loads `html`, skips terminal page failures, and resolves its unset retry policies from the active `RuntimeConfig.request_*` settings. A supplied configuration replaces that default, so preserve the HTML source and page error mode explicitly; the example in this document deliberately opts into yielding page failures.
+Iterators accept one `IteratorConfig` policy and yield immutable `ScrapeResult[Video]` or `ScrapeResult[Short]` values. The package default loads `html` and resolves its unset retry policies from the active `RuntimeConfig.request_*` settings. A supplied configuration replaces that default, so preserve the HTML source and page error mode explicitly; the example in this document deliberately opts into yielding page failures.
 
 ```python
 from base_api import ErrorAction, ErrorMode, ResultOrder, RetryPolicy, ScrapeErrorContext
@@ -55,6 +55,14 @@ async for result in client.search_videos(
     else:
         print(result.stage, result.url, result.attempts, result.error)
 ```
+
+## Pagination
+
+Paginated listings start at page one and fetch one source page by default. Use `pages="all"` for the remaining listing or `pages=2, start_page=3` to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for `pages` is `"all"`.
+
+A paginated stream raises or yields a failed page or item according to `IteratorConfig`. On these streams, `ErrorMode.SKIP` yields the error so callers can see that the scan is incomplete. Call `result.unwrap()` to get the item or raise the stored error.
+
+[PaginatedStream and its summary](../../eaf-base-api/reference/scrape-stream-and-result.md#paginatedstream)
 
 ## ScrapeResult Attributes
 

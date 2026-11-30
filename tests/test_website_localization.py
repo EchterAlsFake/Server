@@ -9,7 +9,6 @@ from unittest.mock import patch
 
 from _support import ServerTestCase, main
 from pf_server.contracts import AGE_TERMS, IMMEDIATE_EN, REFUND_EN, TEST_NOTICE, localized_agreement
-from pf_server.docs_locale import DocumentationHTML, docs_catalog
 from pf_server.invoice_service import build_simulated_invoice, render_invoice_pdf
 from pf_server.models import CheckoutAgreement
 from pf_server.website_locale import LANGUAGES, browser_message_keys, catalog_for, language_tag, use_language
@@ -180,20 +179,23 @@ class LocalizedWebsiteTests(ServerTestCase):
                     self.assertTrue(localized.startswith(b"%PDF"))
         self.assertEqual(invoice["Base Price in EUR"], "29.99 EUR")
 
-    def test_localized_docs_preserve_code_and_use_the_catalog(self):
-        english = self.client.get("/docs/").text
-        for locale in NON_ENGLISH:
-            translated = self.client.get(f"/{locale}/docs/")
-            self.assertEqual(translated.status_code, 200)
-            self.assertIn(f'lang="{language_tag(locale)}"', translated.text)
-            self.assertIn('class="docs-languages"', translated.text)
-            self.assertEqual(re.findall(r"<code>(.*?)</code>", translated.text),
-                             re.findall(r"<code>(.*?)</code>", english))
-        keys = set()
-        for page in Path("docs/dist").rglob("*.html"):
-            parser = DocumentationHTML(lambda key: keys.add(key) or key, "de")
-            parser.feed(page.read_text())
-            parser.close()
-        keys = {key for key in keys if any(char.isalpha() for char in key)} - {"Johannes Habel"}
-        for locale in NON_ENGLISH:
-            self.assertEqual(keys - docs_catalog(locale).keys(), set(), locale)
+    def test_docs_are_served_in_english_and_old_locale_urls_redirect(self):
+        for base_url, prefix in (
+            (None, "/docs/"),
+            ("https://docs.echteralsfake.me", "/"),
+        ):
+            path = prefix + "eporner/"
+            with self.client.get(path, base_url=base_url) as english:
+                self.assertEqual(english.status_code, 200)
+                self.assertEqual(english.data, Path("docs/dist/eporner/index.html").read_bytes())
+                self.assertIn('lang="en"', english.text)
+
+            for locale in NON_ENGLISH:
+                with self.subTest(locale=locale, host=base_url):
+                    with self.client.get(f"/{locale}{path}?section=search", base_url=base_url) as response:
+                        self.assertEqual(response.status_code, 301)
+                        self.assertEqual(response.location, path + "?section=search")
+
+        with self.client.get("/de/transparency") as response:
+            self.assertEqual(response.status_code, 301)
+            self.assertEqual(response.location, "https://docs.echteralsfake.me/transparency/")

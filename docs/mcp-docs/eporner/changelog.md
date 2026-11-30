@@ -13,7 +13,26 @@ keywords:
 
 Records the versions and documented changes for the Eporner API.
 
-## 2.5.3 — 2026-10-27 (current)
+## 3.0.1 — 2026-11-30
+
+- Follow the canonical URL when a profile alias redirects, including when starting on a later page.
+- Read channel videos from the channel listing and follow its numbered pages.
+- Reject sign-in pages and other HTML responses before writing an MP4.
+- Require eaf-base-api 4.3.1 for offsets on aliased profiles.
+
+[PyPI 3.0.1](https://pypi.org/project/unofficial-api-for-eporner/3.0.1/)
+
+## 3.0.0 — 2026-11-15
+
+- Use "all" for a full scan. Profile listings follow numbered navigation as the link window moves, and API search uses the page metadata in its JSON response.
+
+[PyPI 3.0.0](https://pypi.org/project/unofficial-api-for-eporner/3.0.0/)
+
+## 2.5.4 — 2026-11-14
+
+- Keep performer names and URLs together for metadata export.
+
+## 2.5.3 — 2026-10-27
 - Fix search pagination so later pages no longer repeat page one. Search queries now preserve reserved characters and Unicode.
 - Correct IDs, embed links, keywords, thumbnails and duration types returned by listing parsers.
 - Choose a download quality from the requested codec, and handle absolute download URLs correctly.

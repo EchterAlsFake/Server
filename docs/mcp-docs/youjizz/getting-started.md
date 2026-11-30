@@ -8,7 +8,7 @@ keywords: ["YouJizz", "youjizz_api", "getting-started"]
 
 # YouJizz API getting started
 
-Version **0.1.0**. Requires Python 3.12+, `eaf-base-api[hls]>=4.2.6` and `selectolax`.
+Version **0.2.0**. Requires Python 3.12+, `eaf-base-api[hls]>=4.3.0` and `selectolax`.
 
 ```sh
 pip install unofficial-api-for-youjizz

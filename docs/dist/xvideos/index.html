@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">XVideos API</span>
                 </a>
-                <span class="sidebar-version">v2.5.3</span>
+                <span class="sidebar-version">v3.0.0</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -119,7 +119,7 @@
                             <span aria-hidden="true">/</span>
                             <span>XVideos API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v2.5.3</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v3.0.0</div>
                         <h1>XVideos API</h1>
                         <p>A fully asynchronous Python API wrapper and scraper for XVideos. Fetch videos, metadata, pornstar profiles, channels, playlists, and download content — all powered by the eaf_base_api networking engine.</p>
                         <div class="hero-actions">
@@ -194,10 +194,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. <code>eaf_base_api ≥ 4.2.5</code> is installed automatically as a dependency.
+        Requires <strong>Python ≥ 3.12</strong>. <code>eaf-base-api&gt;=4.3.0</code> is installed automatically as a dependency.
     </div>
 
-<p>Release <strong>2.5.3</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>3.0.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -235,7 +235,7 @@ asyncio.run(main())</code></pre>
     <span class="section-anchor" id="configuration"></span>
     <h2><span class="section-icon">⚙️</span> Configuration</h2>
 
-    <p>The API uses <code>eaf_base_api ≥ 4.2.2</code>. Pass a custom <code>BaseCore</code> to configure its singular proxy, bounded request attempts, timeouts, and other networking behavior.</p>
+    <p>The API uses <code>eaf-base-api&gt;=4.3.0</code>. Pass a custom <code>BaseCore</code> to configure its singular proxy, bounded request attempts, timeouts, and other networking behavior.</p>
     <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and properly integrate it with this API.</p>
 
     <div class="code-window">
@@ -259,8 +259,8 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     <span class="section-anchor" id="client"></span>
     <h2><span class="section-icon">🔌</span> Client</h2>
 
-    <h3>URL handling in 2.5.2</h3>
-    <p>This version requires <code>eaf-base-api&gt;=4.2.2</code>. Profile AJAX responses are parsed as JSON. Model aliases normalize only the leading path component to <code>/pornstars/</code>; profile tab/page suffixes are removed without changing the slug or mirror host. Relative video links retain the listing origin. Quickies are not supported by the video profile iterator.</p>
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile AJAX responses are parsed as JSON. Model aliases normalize only the leading path component to <code>/pornstars/</code>; profile tab/page suffixes are removed without changing the slug or mirror host. Relative video links retain the listing origin. Quickies are not supported by the video profile iterator.</p>
     <p>The <code>Client</code> class is your <strong>entry point</strong> for all interactions. It manages the session and provides methods to fetch videos, search, and access channels/pornstars.</p>
 
     <h3>Methods</h3>
@@ -306,14 +306,17 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     sorting_date: <span class="token-builtin">str</span> | SortDate = SortDate.Sort_all,
     sorting_time: <span class="token-builtin">str</span> | SortVideoTime = SortVideoTime.Sort_all,
     sort_quality: <span class="token-builtin">str</span> | SortQuality = SortQuality.Sort_all,
-    pages: <span class="token-builtin">int</span> | <span class="token-builtin">str</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
             <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search terms</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— Number of result pages (default 2), a digit string, or <code>"all"</code> for ten pages</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads <code>html</code>.</span></li>
         </ul>
 
@@ -333,14 +336,17 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
         <div class="method-desc">Fetches videos from a playlist page by page.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> client.get_playlist(
     url: <span class="token-builtin">str</span>,
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
             <li class="param-item"><span class="param-name">url</span> <span class="param-type">str</span> <span class="param-desc">— The playlist URL</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of pages to scrape</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
 
@@ -405,12 +411,13 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     </div>
 
 <h3>Behavior and edge cases</h3>
-<p>Search defaults to two pages. Positive integers, digit strings and <code>all</code> are accepted; <code>all</code> currently requests ten pages. Spaces are encoded once. Both <code>Channel</code> and <code>Account</code> are available from the package exports.</p>
+<p>Search starts at page one and fetches one page by default. Use <code>pages="all"</code> for the full listing. Spaces are encoded once. Both <code>Channel</code> and <code>Account</code> are available from the package exports.</p>
 </div>
 
 <div class="section" id="video-section">
     <span class="section-anchor" id="video"></span>
     <h2><span class="section-icon">🎬</span> Video</h2>
+    <p><code>performers</code> pairs HTML profile labels with their URLs. <code>publish_date_source</code> identifies <code>uploadDate</code> when the structured date is present.</p>
     <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a single video with all its metadata.</p>
 
     <h3>Attributes</h3>
@@ -551,15 +558,18 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
                 <span class="tag tag-async">async</span>
             </div>
         </div>
-        <div class="method-desc">Iterates over the channel's uploaded videos. Set <code>pages=0</code> (default) to fetch <em>all</em> pages.</div>
+        <div class="method-desc">Iterates over the channel's uploaded videos. Set <code>pages="all"</code> for a full scan.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> channel.videos(
-    pages: <span class="token-builtin">int</span> = 0,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Maximum pages; <code>0</code> uses the profile's full page count.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
 
@@ -617,15 +627,18 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
                 <span class="tag tag-async">async</span>
             </div>
         </div>
-        <div class="method-desc">Iterates over the pornstar's uploaded videos. Set <code>pages=0</code> (default) to fetch <em>all</em> pages.</div>
+        <div class="method-desc">Iterates over the pornstar's uploaded videos. Set <code>pages="all"</code> for a full scan.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> pornstar.videos(
-    pages: <span class="token-builtin">int</span> = 0,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Maximum pages; <code>0</code> uses the profile's full page count.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
 
@@ -689,13 +702,16 @@ account = client.get_account(cookies=my_cookies)
         </div>
         <div class="method-desc">Fetches your liked videos page by page; the required account-page <code>POST</code> request is handled internally.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_liked_videos(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of authenticated listing pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional public v4 iterator policy; account transport details remain internal.</span></li>
         </ul>
 
@@ -714,13 +730,16 @@ account = client.get_account(cookies=my_cookies)
         </div>
         <div class="method-desc">Fetches your recommended feed videos page by page; the required account-page <code>POST</code> request is handled internally.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_recommended_videos(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of authenticated listing pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional public v4 iterator policy; account transport details remain internal.</span></li>
         </ul>
 
@@ -739,13 +758,16 @@ account = client.get_account(cookies=my_cookies)
         </div>
         <div class="method-desc">Fetches your watch later videos page by page; the required account-page <code>POST</code> request is handled internally.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_watch_later_videos(
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of authenticated listing pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional public v4 iterator policy; account transport details remain internal.</span></li>
         </ul>
 
@@ -924,7 +946,7 @@ report = <span class="token-keyword">await</span> video.download(configuration=c
     </div>
 
     <h3>IteratorConfig, bounded retries, and custom handlers</h3>
-    <p>All iterator-only controls now live in one <code>IteratorConfig</code>. XVideos' package default uses <code>ErrorMode.SKIP</code> for terminal page failures; a supplied config replaces that behavior, and a bare <code>IteratorConfig</code> instead defaults to <code>ErrorMode.YIELD</code>. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Fully populated results require the <code>html</code> source.</p>
+    <p>A paginated stream raises or yields a failed page or item according to <code>IteratorConfig</code>. On these streams, <code>ErrorMode.SKIP</code> yields the error so callers can see that the scan is incomplete. Call <code>result.unwrap()</code> to get the item or raise the stored error. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Fully populated results require the <code>html</code> source.</p>
     <p>Leave <code>page_retry</code> or <code>item_retry</code> as <code>None</code> to derive that stage's bounded policy from the active <code>RuntimeConfig</code> request-attempt and backoff settings; an explicit <code>RetryPolicy</code> overrides it per stage.</p>
 
     <div class="code-window">
@@ -1021,7 +1043,17 @@ iterator_config = <span class="token-class">IteratorConfig</span>(
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📝</span> Changelog</h2>
-<h3>2.5.3 — 2026-10-27 (current)</h3>
+    <h3>3.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use the profile feed's page totals for full scans. Search, playlists, and supported account libraries accept one-based offsets and a page count.</li>
+    </ul>
+
+    <h3>2.5.4 — 2026-11-14</h3>
+    <ul>
+        <li>Retain cast names and URLs and use the structured upload date when the page supplies one.</li>
+    </ul>
+
+<h3>2.5.3 — 2026-10-27</h3>
 <ul>
 <li>Fix default search pagination and avoid double-encoding spaces in search terms.</li>
 <li>Return real thumbnails and clean titles from listings, and skip profile cards that are not videos.</li>

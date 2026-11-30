@@ -16,9 +16,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the XNXX API.
 
-## URL handling in 2.4.3
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile tab/page suffixes are removed before listing requests while preserving the host and profile slug. Profile AJAX responses are parsed as JSON; canonical video links use the returned `eid` and slug rather than tracking IDs. `videos(pages=0)` iterates all known pages. View-count extraction supports localized labels.
+This version requires `eaf-base-api>=4.3.0`. Profile tab/page suffixes are removed before listing requests while preserving the host and profile slug. Profile AJAX responses are parsed as JSON; canonical video links use the returned `eid` and slug rather than tracking IDs. `videos(pages=0)` iterates all known pages. View-count extraction supports localized labels.
 
 The `Client` class is the entry point for all API requests. It initializes and manages sessions to retrieve videos, fetch user data, and execute paginated search queries.
 
@@ -82,18 +82,21 @@ Searches for videos matching the query text. Supports filtering by search mode, 
 ```python
 async for result in client.search_videos(
     query: str,
-    pages: int = 0,
+    pages: int | Literal["all"] = 1,
     mode: Mode | str = '',
     upload_time: UploadTime | str = '',
     length: Length | str = '',
     searching_quality: SearchingQuality | str = '',
-    iterator_config: IteratorConfig | None = None
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - query str — Search keywords
-- pages int — Number of pages to iterate
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - mode Mode | str — Sort mode (e.g. `Mode.hits`, `Mode.random`)
 - upload_time UploadTime | str — Upload age filter (e.g. `UploadTime.month`)
 - length Length | str — Video duration category (e.g. `Length.X_10min_plus`)

@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">PornHub API</span>
                 </a>
-                <span class="sidebar-version">v5.4.6</span>
+                <span class="sidebar-version">v6.0.3</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -178,7 +178,7 @@
                             <span aria-hidden="true">/</span>
                             <span>PornHub API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v5.4.6</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v6.0.3</div>
                         <h1>PornHub API</h1>
                         <p>A fully asynchronous Python API wrapper and scraper for Pornhub. Fetch videos, GIFs, shorts, albums, playlists, pornstars, models, channels, and user profiles — with full account login support. Powered by the eaf_base_api networking engine.</p>
                         <div class="hero-actions">
@@ -252,10 +252,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. <code>eaf_base_api ≥ 4.2.5</code> is installed automatically as a dependency.
+        Requires <strong>Python ≥ 3.12</strong>. <code>eaf-base-api&gt;=4.3.0</code> is installed automatically as a dependency.
     </div>
 
-<p>Release <strong>5.4.6</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>6.0.3</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -292,8 +292,9 @@ asyncio.run(main())</code></pre>
 <div class="section" id="configuration-section">
     <span class="section-anchor" id="configuration"></span>
     <h2><span class="section-icon">⚙️</span> Configuration</h2>
+    <p>Fresh sessions use the site's normal access flow. Supply your own authorized session when the site requires sign-in.</p>
 
-    <p>The API uses <code>eaf_base_api ≥ 4.2.2</code> for networking. Configure its singular <code>proxy</code>, bounded request attempts, timeouts, and other runtime behavior through a custom <code>BaseCore</code>.</p>
+    <p>The API uses <code>eaf-base-api&gt;=4.3.0</code> for networking. Configure its singular <code>proxy</code>, bounded request attempts, timeouts, and other runtime behavior through a custom <code>BaseCore</code>.</p>
     <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and properly integrate it with this API.</p>
 
     <div class="code-window">
@@ -320,8 +321,8 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     <span class="section-anchor" id="client"></span>
     <h2><span class="section-icon">🔌</span> Client</h2>
 
-    <h3>URL handling in 5.4.5</h3>
-    <p>This version requires <code>eaf-base-api&gt;=4.2.2</code>. Profile and channel tab URLs are normalized before pagination. For models, pornstars, and users, use <code>get_uploads()</code> for uploaded videos and <code>get_videos()</code> for featured videos. Embed URLs are normalized to watch URLs. Listing requests and relative video links retain the resolved site host; a configured <code>Accept-Language</code> header is preserved.</p>
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile and channel tab URLs are normalized before pagination. For models, pornstars, and users, use <code>get_uploads()</code> for uploaded videos and <code>get_videos()</code> for featured videos. Embed URLs are normalized to watch URLs. Listing requests and relative video links retain the resolved site host; a configured <code>Accept-Language</code> header is preserved.</p>
     <p>The <code>Client</code> class is your <strong>entry point</strong> for all interactions. It manages the session, headers, cookies, and authentication — providing methods to fetch individual resources, search, and access account features.</p>
 
     <div class="code-window">
@@ -601,8 +602,10 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
     sort_by: Literal['mr', 'mv', 'tr'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
     duration_min: Literal['10', '20', '30'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
     duration_max: Literal['10', '20', '30'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
@@ -612,7 +615,8 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
             <li class="param-item"><span class="param-name">sort_by</span> <span class="param-type">str | None</span> <span class="param-desc">— <code>"mr"</code> (Most Recent), <code>"mv"</code> (Most Viewed), <code>"tr"</code> (Top Rated)</span></li>
             <li class="param-item"><span class="param-name">duration_min</span> <span class="param-type">str | None</span> <span class="param-desc">— Minimum duration in minutes: <code>"10"</code>, <code>"20"</code>, or <code>"30"</code></span></li>
             <li class="param-item"><span class="param-name">duration_max</span> <span class="param-type">str | None</span> <span class="param-desc">— Maximum duration in minutes: <code>"10"</code>, <code>"20"</code>, or <code>"30"</code></span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of result pages to iterate (default: <code>5</code>)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. By default, no media source is loaded eagerly.</span></li>
         </ul>
 
@@ -634,8 +638,10 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
     query: <span class="token-builtin">str</span>,
     category: Literal['gay', 'transgender'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
     search_filter: Literal['mr', 'mv', 'tr'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[GIF], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
@@ -643,7 +649,8 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
             <li class="param-item"><span class="param-name">query</span> <span class="param-type">str</span> <span class="param-desc">— Search keywords</span></li>
             <li class="param-item"><span class="param-name">category</span> <span class="param-type">str | None</span> <span class="param-desc">— Category filter: <code>"gay"</code> or <code>"transgender"</code> (default: straight)</span></li>
             <li class="param-item"><span class="param-name">search_filter</span> <span class="param-type">str | None</span> <span class="param-desc">— <code>"mr"</code> (Most Recent), <code>"mv"</code> (Most Viewed), <code>"tr"</code> (Top Rated)</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of result pages (default: <code>5</code>)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. By default, no media source is loaded eagerly.</span></li>
         </ul>
 
@@ -666,8 +673,10 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
     category: <span class="token-builtin">str</span> | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
     sort_by: Literal['newest', 'mostviewed', 'rating'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
     period: Literal['weekly', 'monthly', 'alltime'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
@@ -676,7 +685,8 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
             <li class="param-item"><span class="param-name">category</span> <span class="param-type">str | None</span> <span class="param-desc">— Category filter string</span></li>
             <li class="param-item"><span class="param-name">sort_by</span> <span class="param-type">str | None</span> <span class="param-desc">— <code>"newest"</code>, <code>"mostviewed"</code>, or <code>"rating"</code></span></li>
             <li class="param-item"><span class="param-name">period</span> <span class="param-type">str | None</span> <span class="param-desc">— Time period: <code>"weekly"</code>, <code>"monthly"</code>, or <code>"alltime"</code></span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of result pages (default: <code>5</code>)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default uses higher page/item concurrency for HubTraffic but still performs no eager media-source load.</span></li>
         </ul>
 
@@ -786,7 +796,7 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
 
     <div class="info-box note">
         <div class="info-box-title">Important</div>
-        To download a video, you <strong>must</strong> load the HTML source (either via <code>client.get_video(url, load_html=True)</code> or by calling <code>await video.load_sources("html")</code> afterward). The m3u8 streaming URLs are only available from that source.
+        Load the HTML source before reading <code>m3u8_base_url</code> directly. The download method fetches playback metadata as needed.
     </div>
 
     <h3>Methods &amp; Properties</h3>
@@ -800,14 +810,19 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
                 <span class="tag tag-async">async</span>
             </div>
         </div>
-        <div class="method-desc">Downloads the video via HLS streaming. Auto-appends the video title to the output path unless <code>no_title=True</code> is set on the config.</div>
+        <div class="method-desc">Downloads HLS with MP4 fallback, or requests MP4 directly with a primary RAW configuration. The title is appended to the output directory unless <code>no_title=True</code>.</div>
         <div class="method-signature"><span class="token-keyword">await</span> video.download(
-    configuration: DownloadConfigHLS
+    configuration: DownloadConfigHLS | DownloadConfigRAW,
+    backup_configuration: DownloadConfigRAW | None = None,
+    *,
+    on_raw=None
 ) -&gt; <span class="token-builtin">bool</span> | DownloadReport</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">configuration</span> <span class="param-type">DownloadConfigHLS</span> <span class="param-desc">— HLS download settings. See <a href="#downloading">Downloading</a>.</span></li>
+            <li class="param-item"><span class="param-name">configuration</span> <span class="param-type">DownloadConfigHLS | DownloadConfigRAW</span> <span class="param-desc">— Primary download settings.</span></li>
+            <li class="param-item"><span class="param-name">backup_configuration</span> <span class="param-type">DownloadConfigRAW | None</span> <span class="param-desc">— Optional settings for RAW fallback from HLS.</span></li>
+            <li class="param-item"><span class="param-name">on_raw</span> <span class="param-desc">— Optional callback when the downloader starts MP4.</span></li>
         </ul>
 
         <h4 class="method-section-title">Returns</h4>
@@ -876,13 +891,16 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over videos featured on the pornstar's profile.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> pornstar.get_videos(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of profile pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default does not eagerly load <code>html</code> or <code>api</code>.</span></li>
         </ul>
 
@@ -901,13 +919,16 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over videos directly uploaded by the pornstar (as opposed to featured videos).</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> pornstar.get_uploads(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of upload pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default constructs results without eager source loading.</span></li>
         </ul>
 
@@ -926,13 +947,16 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over GIFs associated with the pornstar's profile.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> pornstar.get_gifs(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[GIF], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of GIF pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default constructs results without eager source loading.</span></li>
         </ul>
 
@@ -964,13 +988,16 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over videos on the model's profile. Inherited from <code>UserHelper</code>.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> model.get_videos(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of profile pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default constructs results without eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1001,13 +1028,16 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over videos on the user's profile. Inherited from <code>UserHelper</code>.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> user.get_videos(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of profile pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default constructs results without eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1021,6 +1051,7 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
 <div class="section" id="channel-section">
     <span class="section-anchor" id="channel"></span>
     <h2><span class="section-icon">📺</span> Channel</h2>
+    <p>The channel URL can include the site sort. Use <code>?o=mv</code> for most viewed and omit <code>o</code> for most recent. The SDK normalizes <code>?o=mr</code> and keeps the resolved language host for later pages.</p>
     <p><span class="tag tag-dataclass">dataclass</span> Inherits from <code>BaseMedia</code>. Represents a production channel with studio-level metadata.</p>
 
     <h3>Attributes</h3>
@@ -1057,13 +1088,16 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over videos published by the channel.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> channel.get_videos(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of channel pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default constructs results without eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1131,13 +1165,16 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over videos in the playlist. Uses the internal chunked API for paginated fetching.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> playlist.get_videos(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of chunked playlist pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default constructs results without eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1200,12 +1237,15 @@ client = <span class="token-keyword">await</span> <span class="token-class">Clie
         </div>
         <div class="method-desc">Iterates over photos in the album. Each result is a dictionary containing <code>url</code>, <code>download_url</code>, <code>rating</code>, and <code>views</code>.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> album.get_photos(
-    pages: <span class="token-builtin">int</span> = 1
+    pages: int | Literal[&quot;all&quot;] = 1,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[<span class="token-builtin">dict</span>[<span class="token-builtin">str</span>, Any], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of album pages to fetch (default: <code>1</code>)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
         </ul>
 
         <h4 class="method-section-title">Returns</h4>
@@ -1488,13 +1528,16 @@ client = <span class="token-class">Client</span>(email=<span class="token-string
         </div>
         <div class="method-desc">Gets recommended videos for the logged-in account. Automatically fixes recommendation cookies before fetching.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_recommended(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of recommendation pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default performs no eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1512,13 +1555,16 @@ client = <span class="token-class">Client</span>(email=<span class="token-string
         </div>
         <div class="method-desc">Gets the watch history for the logged-in account. Requires authentication.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_history(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of history pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default performs no eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1536,13 +1582,16 @@ client = <span class="token-class">Client</span>(email=<span class="token-string
         </div>
         <div class="method-desc">Gets favorite/liked videos for the logged-in account. Requires authentication.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_favorites(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of favorites pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default performs no eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1561,14 +1610,17 @@ client = <span class="token-class">Client</span>(email=<span class="token-string
         <div class="method-desc">Gets the subscription feed for the logged-in account. Filterable by section type.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_feed(
     section: <span class="token-builtin">str</span> = 'videos',
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
             <li class="param-item"><span class="param-name">section</span> <span class="param-type">str</span> <span class="param-desc">— Section to filter: <code>"videos"</code>, <code>"photos"</code>, <code>"posts"</code>, etc.</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of feed pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default performs no eager source loading.</span></li>
         </ul>
 
@@ -1587,13 +1639,16 @@ client = <span class="token-class">Client</span>(email=<span class="token-string
         </div>
         <div class="method-desc">Gets all subscribed users/creators for the logged-in account.</div>
         <div class="method-signature"><span class="token-keyword">async</span> <span class="token-keyword">for</span> result <span class="token-keyword">in</span> account.get_subscriptions(
-    pages: <span class="token-builtin">int</span> = 5,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[User], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of subscription pages.</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy; the default performs no eager source loading.</span></li>
         </ul>
         <h4 class="method-section-title">Returns</h4>
@@ -1684,7 +1739,7 @@ client = <span class="token-class">Client</span>(email=<span class="token-string
     <p>The PornHub API uses <strong>two download modes</strong> depending on the content type:</p>
     <ul class="param-list" style="margin-bottom: 24px;">
         <li class="param-item"><strong>HLS</strong> (<code>DownloadConfigHLS</code>) — For <strong>Videos</strong> and <strong>Shorts</strong>. Downloads HLS streams with quality selection, threaded segment downloading, resume support, and optional TS→MP4 remuxing.</li>
-        <li class="param-item"><strong>RAW</strong> (<code>DownloadConfigRAW</code>) — For <strong>GIFs</strong> and <strong>Album photos</strong>. Direct file downloads with multi-threaded range request support.</li>
+        <li class="param-item"><strong>RAW</strong> (<code>DownloadConfigRAW</code>) — For <strong>Videos</strong>, <strong>GIFs</strong>, and <strong>Album photos</strong>. Direct file downloads support range requests.</li>
     </ul>
 
     <h3>HLS Download (Videos &amp; Shorts)</h3>
@@ -1698,12 +1753,13 @@ config = <span class="token-class">DownloadConfigHLS</span>(
     no_title=<span class="token-keyword">False</span>,           <span class="token-comment"># Auto-append video.title + ".mp4" if False</span>
 )
 
-<span class="token-comment"># Must have HTML loaded for m3u8 URLs</span>
-video = <span class="token-keyword">await</span> client.get_video(url, load_html=<span class="token-keyword">True</span>)
+video = <span class="token-keyword">await</span> client.get_video(url)
 success = <span class="token-keyword">await</span> video.download(configuration=config)</code></pre>
     </div>
 
-    <h3>RAW Download (GIFs &amp; Photos)</h3>
+    <p>If the HLS source expires, video downloads can refresh the playback page and fall back to MP4 when the site offers one. In 6.0.3, refreshes keep the caller's session routing and honor the site's playback restrictions.</p>
+
+    <h3>RAW Download (Videos, GIFs &amp; Photos)</h3>
     <div class="code-window">
         <div class="code-header"><span>python</span><button class="code-copy-btn" onclick="copyCode(this)">Copy</button></div>
 <pre><code><span class="token-keyword">from</span> base_api <span class="token-keyword">import</span> DownloadConfigRAW
@@ -1761,7 +1817,7 @@ success = <span class="token-keyword">await</span> gif.download(configuration=co
     </div>
 
     <h3>IteratorConfig, bounded retries, and custom handlers</h3>
-    <p>All iterator-only controls now live in one <code>IteratorConfig</code>. Pornhub's package default uses <code>ErrorMode.SKIP</code> for terminal page failures; a supplied config replaces that behavior, and a bare <code>IteratorConfig</code> instead defaults to <code>ErrorMode.YIELD</code>. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>.</p>
+    <p>A paginated stream raises or yields a failed page or item according to <code>IteratorConfig</code>. On these streams, <code>ErrorMode.SKIP</code> yields the error so callers can see that the scan is incomplete. Call <code>result.unwrap()</code> to get the item or raise the stored error. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>.</p>
     <p>Leave <code>page_retry</code> or <code>item_retry</code> as <code>None</code> to derive that stage's bounded policy from the active <code>RuntimeConfig</code> request-attempt and backoff settings; an explicit <code>RetryPolicy</code> overrides it per stage.</p>
 
     <div class="info-box note">
@@ -1926,7 +1982,38 @@ phub --download "https://www.pornhub.com/view_video.php?viewkey=..." --quality b
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📝</span> Changelog</h2>
-<h3>5.4.6 — 2026-10-27 (current)</h3>
+    <h3>6.0.3 — 2026-11-27</h3>
+    <ul>
+        <li>Keep the channel's selected sort and language host when following its own video list.</li>
+        <li>Preserve the caller's routing and playback restrictions when a download refreshes its sources.</li>
+    </ul>
+
+    <h3>6.0.2 — 2026-11-25</h3>
+    <ul>
+        <li>New sessions no longer set cookies that assert age or access status.</li>
+    </ul>
+
+    <h3>6.0.1 — 2026-11-17</h3>
+    <ul>
+        <li>Follow pagination when an uploads tab resolves to the same profile's main videos tab.</li>
+    </ul>
+
+    <h3>6.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use "all" for full listings and start_page for one-based offsets across search, profiles, and supported account feeds.</li>
+    </ul>
+
+    <h3>5.4.8 — 2026-11-14</h3>
+    <ul>
+        <li>Reject a Short page that omits the requested Short instead of returning another item from the page.</li>
+    </ul>
+
+    <h3>5.4.7 — 2026-11-12</h3>
+    <ul>
+        <li>Refresh expired HLS sources when playback requests fail.</li>
+    </ul>
+
+<h3>5.4.6 — 2026-10-27</h3>
 <ul>
 <li>Parse HubTraffic search results as JSON instead of treating them as HTML.</li>
 <li>Use the correct upload and GIF routes for regular users, with more resilient profile listing extraction.</li>

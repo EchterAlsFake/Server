@@ -165,6 +165,10 @@ All objects inherit from `BaseMedia`. Accessing an unresolved attribute raises `
 
 Author and performer helpers support both compatibility styles: `await video.get_author` or `await video.get_author(load_html=False)`; `async for star in video.get_pornstars` or `async for star in video.get_pornstars(load_html=False)`. Lazy-loaded thumbnails replace blank image placeholders, and listing titles exclude duration badges.
 
+## Credits and publication metadata
+
+`performers` pairs HTML profile labels with their URLs. `publish_date_source` identifies `uploadDate` when the structured date is present.
+
 ## Related MCP documents
 
 - [XVideos API getting started](../getting-started.md)

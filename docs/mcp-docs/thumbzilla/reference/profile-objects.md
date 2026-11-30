@@ -56,14 +56,17 @@ Yields videos uploaded by or featuring this profile.
 
 ```python
 async for result in profile.get_videos(
-    pages: int = 2,
-    iterator_configuration: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Pages to load
-- iterator_configuration IteratorConfig | None — Complete iterator policy. The package default loads the `html` source.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
+- iterator_config IteratorConfig | None — Complete iterator policy. The package default loads the `html` source.
 
 ### Returns
 

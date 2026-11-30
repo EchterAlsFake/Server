@@ -41,7 +41,7 @@ Install from PyPI:
 pip install unofficial-api-for-youjizz
 ```
 
-Python 3.12+ and `eaf-base-api[hls]>=4.2.6` are required. FFmpeg is needed for HLS remuxing and ffprobe for live download tests. The local shared backend is authoritative; see [live validation](../guides/live-validation.md) for the development environment setup.
+Python 3.12+ and `eaf-base-api[hls]>=4.3.0` are required. FFmpeg is needed for HLS remuxing and ffprobe for live download tests. The local shared backend is authoritative; see [live validation](../guides/live-validation.md) for the development environment setup.
 
 # Quickstart
 

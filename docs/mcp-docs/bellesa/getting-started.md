@@ -8,8 +8,8 @@ keywords: ["Bellesa", "bellesa_api", "installation", "quickstart", "BaseCore", "
 
 # Bellesa API getting started
 
-Version **1.0.0**. Distribution: `unofficial-api-for-bellesa`; import: `bellesa_api`.
-Requires Python 3.12+, `eaf-base-api[hls]>=4.2.6`, and `selectolax`.
+Version **1.1.0**. Distribution: `unofficial-api-for-bellesa`; import: `bellesa_api`.
+Requires Python 3.12+, `eaf-base-api[hls]>=4.3.0`, and `selectolax`.
 
 ```sh
 pip install unofficial-api-for-bellesa

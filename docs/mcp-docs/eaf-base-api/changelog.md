@@ -15,7 +15,24 @@ keywords:
 
 Records the versions and documented changes for the eaf_base_api API.
 
-## 4.2.5 — 2026-10-27 (current)
+## 4.3.1 — 2026-11-30
+
+- Build the starting page URL after first-page validation so providers can use the canonical listing URL.
+
+[PyPI 4.3.1](https://pypi.org/project/eaf-base-api/4.3.1/)
+
+## 4.3.0 — 2026-11-15
+
+- Add lazy listing pagination with one-based offsets, explicit page limits, and a stream summary.
+- Keep page and item failures visible on paginated streams. Reuse each listing response for navigation and extraction.
+
+[PyPI 4.3.0](https://pypi.org/project/eaf-base-api/4.3.0/)
+
+## 4.2.6 — 2026-11-05
+
+- Run FFmpeg without an inherited console input handle during Windows GUI downloads and metadata writes.
+
+## 4.2.5 — 2026-10-27
 - Keep URLs containing percent escapes from breaking contextual log formatting.
 - Sanitize automatic download filenames and use a safe fallback when a title is missing.
 - Include the resumable RAW downloader updates previously present only in the source checkout.

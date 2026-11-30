@@ -3,12 +3,10 @@
 import os
 from pathlib import Path
 
-from flask import Blueprint, Response, redirect, request, send_file
+from flask import Blueprint, redirect, request, send_file
 from werkzeug.utils import safe_join
 
-from .docs_locale import localized_docs
 from .http import normalized_hostname
-from .website_locale import language, path_in_language, translate
 
 docs_bp = Blueprint("docs", __name__)
 DOCS_DIST = Path(__file__).resolve().parents[1] / "docs" / "dist"
@@ -45,28 +43,25 @@ def handle_docs_subdomain():
     if not normalized_hostname(request.host).startswith("docs."):
         return None
 
-    path = request.path.lstrip("/")
+    return serve_docs(request.path.lstrip("/"), "/")
+
+
+def serve_docs(path, prefix):
     target_file, status = serve_docs_file(path)
-    if status == "redirect":
-        return redirect(path_in_language(f"/{path}/", language()), code=301)
     if status == "404":
-        return translate("Documentation File Not Found"), 404
-    return docs_response(target_file)
-
-
-def docs_response(filename):
-    if not filename.endswith(".html"):
-        return send_file(filename)
-    return Response(localized_docs(filename, language(), request.path), mimetype="text/html")
+        return "Documentation File Not Found", 404
+    if status == "redirect" or request.environ.get("pf.docs_language_alias"):
+        location = prefix + path
+        if status == "redirect":
+            location += "/"
+        if request.query_string:
+            location += "?" + request.query_string.decode("latin-1")
+        return redirect(location, code=301)
+    return send_file(target_file)
 
 
 @docs_bp.route("/docs/", defaults={"path": ""}, methods=["GET"])
 @docs_bp.route("/docs/<path:path>", methods=["GET"])
 def serve_docs_subpath(path):
-    target_file, status = serve_docs_file(path)
-    if status == "redirect":
-        return redirect(f"/docs/{path}/", code=301)
-    if status == "404":
-        return translate("Documentation File Not Found"), 404
-    return docs_response(target_file)
+    return serve_docs(path, "/docs/")
 

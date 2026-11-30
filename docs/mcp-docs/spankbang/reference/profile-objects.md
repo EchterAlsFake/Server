@@ -71,13 +71,16 @@ Asynchronously yields video items listed on this profile, navigating page-by-pag
 
 ```python
 async for result in profile.videos(
-    pages: int = 0,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Total number of pages to fetch (0 keeps the first-page-only default)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy. The default eagerly loads each video's `html` source.
 
 ### Returns

@@ -18,9 +18,9 @@ keywords:
 
 Documents Client behavior, signatures, fields, constraints, and examples for the YouPorn API.
 
-## URL handling in 1.8.2
+## URL handling
 
-This version requires `eaf-base-api>=4.2.2`. Profile and collection pagination updates the page query key while retaining other filters and removing fragments. Known embed links are normalized to watch links; individual profile URLs are required by profile constructors.
+This version requires `eaf-base-api>=4.3.0`. Profile and collection pagination updates the page query key while retaining other filters and removing fragments. Known embed links are normalized to watch links; individual profile URLs are required by profile constructors.
 
 Main class serving as the core interface wrapper.
 
@@ -120,18 +120,21 @@ Queries search endpoints and streams video results via async generator.
 ```python
 async for result in client.search_videos(
     query: str,
-    pages: int = 0,
+    pages: int | Literal["all"] = 1,
     filter_relevance: Literal['views', 'rating', 'date', 'duration'] | None = None,
     filter_duration_minimum: Literal['10', '20', '30', '40', '50', '60'] | None = None,
     filter_duration_maximum: Literal['10', '20', '30', '40', '50', '60'] | None = None,
     filter_resolution: Literal['VR', 'HD'] | None = None,
-    iterator_config: IteratorConfig | None = None
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
 - query str — Search query words
-- pages int — Pages to fetch
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - filter_relevance str — Sort criteria (e.g. `"views"`, `"rating"`)
 - filter_duration_minimum str — Min minutes duration
 - filter_duration_maximum str — Max minutes duration

@@ -8,6 +8,16 @@ keywords: ["Bellesa", "bellesa_api", "1.0.0", "changelog", "version"]
 
 # Changelog — Bellesa API
 
+## 1.1.0 — 2026-11-15
+
+- Use the shared paginator for video, profile, search, and related-video listings. Follow the page totals returned in Bellesa's HTTP headers.
+
+[PyPI 1.1.0](https://pypi.org/project/unofficial-api-for-bellesa/1.1.0/)
+
+## 1.0.1 — 2026-11-14
+
+- Preserve structured credits and roles for metadata export.
+
 ## 1.0.0 — current source
 
 The current checkout declares version 1.0.0. This entry describes its public interface.

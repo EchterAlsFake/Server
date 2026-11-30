@@ -63,12 +63,15 @@ Iterates over photos in the album. Each result is a dictionary containing `url`,
 
 ```python
 async for result in album.get_photos(
-    pages: int = 1
+    pages: int | Literal["all"] = 1,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[dict[str, Any], None]
 ```
 
 ### Parameters
-- pages int — Number of album pages to fetch (default: `1`)
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 
 ### Returns
 

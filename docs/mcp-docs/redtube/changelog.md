@@ -13,7 +13,17 @@ keywords:
 
 Records the versions and documented changes for the Redtube API.
 
-## 1.4.4 — 2026-10-27 (current)
+## 2.0.1 — 2026-11-25
+
+- New sessions no longer set cookies that assert age or access status.
+
+[PyPI 2.0.1](https://pypi.org/project/unofficial-api-for-redtube/2.0.1/)
+
+## 2.0.0 — 2026-11-15
+
+- Use the shared paginator for search, profiles, and playlists. User video tabs use the site's JSON feed and can require a signed-in session.
+
+## 1.4.4 — 2026-10-27
 - Accept bare video and playlist IDs and normalize profile routes to the paths the site supports.
 - Return real thumbnail URLs instead of lazy-loading placeholders or raw srcset strings.
 - Handle German, French, Spanish and Italian statistics and playlist counts more reliably.

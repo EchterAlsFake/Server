@@ -17,6 +17,9 @@ keywords:
   - "error"
   - "succeeded"
   - "unwrap"
+  - "PaginatedStream"
+  - "PaginationSummary"
+  - "start_page"
 ---
 
 # ScrapeStream and ScrapeResult — eaf_base_api
@@ -89,6 +92,36 @@ Description: True exactly when the result contains an item
 ## unwrap
 
 Description: Return the item or raise the stored typed scrape error
+
+## PaginatedStream
+
+Since 4.3.0, provider listings can use `paginated_stream()` to discover pages
+from the actual responses. The provider supplies a page URL builder, an item
+extractor, and a navigation callback that returns `PageInfo`. Requests advance
+one source page at a time and item processing respects `IteratorConfig`.
+
+`pages=1` and `start_page=1` request the first source page. A positive
+`pages` limits the number of pages from the one-based `start_page`.
+`pages="all"` follows the exposed listing until it ends. Page and item failures
+configured as `ErrorMode.SKIP` are yielded on paginated streams. An advertised
+next page that fails is a scan error. A provider may treat a failure on a
+speculative boundary request as the end of the listing.
+
+Use `async with` or call `aclose()` when you stop early. When a method directly
+returns a `PaginatedStream`, inspect `stream.summary` after iteration.
+Some providers wrap the stream in their own iterator and expose only the results.
+
+| `summary.status` | Meaning |
+| --- | --- |
+| `exhausted` | The exposed listing ended and the scan recorded no errors. |
+| `limit_reached` | The requested page count ended the scan. |
+| `incomplete` | A page or item failure left a gap in the results. |
+| `failed` | An error stopped iteration. |
+| `cancelled` | The stream closed before completion. |
+
+`summary.pages` counts processed source pages. `summary.last_page` is the
+last processed one-based page number. `ScrapeResult.page_index` is zero-based
+relative to the requested start.
 
 ## Related MCP documents
 

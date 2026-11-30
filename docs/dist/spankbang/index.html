@@ -30,7 +30,7 @@
                     <span class="sidebar-logo-icon" aria-hidden="true">E/</span>
                     <span class="sidebar-logo-text">SpankBang API</span>
                 </a>
-                <span class="sidebar-version">v2.4.4</span>
+                <span class="sidebar-version">v3.0.0</span>
             </div>
 
             <nav class="sidebar-nav" id="sidebarNav">
@@ -98,7 +98,7 @@
                             <span aria-hidden="true">/</span>
                             <span>SpankBang API</span>
                         </nav>
-                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v2.4.4</div>
+                        <div class="hero-eyebrow">Python <span aria-hidden="true">·</span> Async <span aria-hidden="true">·</span> v3.0.0</div>
                         <h1>SpankBang API</h1>
                         <p>A fully asynchronous Python API wrapper and scraper for SpankBang. Fetch videos, metadata, search, and iterate over channels, creators, or pornstars. Download content using HLS or direct RAW MP4 downloads. Powered by the eaf_base_api networking engine.</p>
                         <div class="hero-actions">
@@ -172,10 +172,10 @@
 
     <div class="info-box note">
         <div class="info-box-title">Note</div>
-        Requires <strong>Python ≥ 3.12</strong>. <code>eaf_base_api ≥ 4.2.5</code> is installed automatically as a dependency.
+        Requires <strong>Python ≥ 3.12</strong>. <code>eaf-base-api&gt;=4.3.0</code> is installed automatically as a dependency.
     </div>
 
-<p>Release <strong>2.4.4</strong> requires <code>eaf-base-api&gt;=4.2.5</code> from PyPI. A local base-API checkout is not required.</p>
+<p>Release <strong>3.0.0</strong> requires <code>eaf-base-api&gt;=4.3.0</code> from PyPI. A local base-API checkout is not required.</p>
 </div>
 
 <div class="section" id="quickstart-section">
@@ -213,7 +213,7 @@ asyncio.run(main())</code></pre>
     <span class="section-anchor" id="configuration"></span>
     <h2><span class="section-icon">⚙️</span> Configuration</h2>
 
-    <p>The API uses <code>eaf_base_api ≥ 4.2.2</code>. Configure its singular proxy, bounded request attempts, timeouts, and other runtime behavior through the <code>BaseCore</code> passed to <code>Client</code>.</p>
+    <p>The API uses <code>eaf-base-api&gt;=4.3.0</code>. Configure its singular proxy, bounded request attempts, timeouts, and other runtime behavior through the <code>BaseCore</code> passed to <code>Client</code>.</p>
     <p>Please refer to the <a href="../eaf_base_api/index.html" style="font-weight: 600;">eaf_base_api Documentation</a> for the complete reference on how to set up <code>RuntimeConfig</code> and properly integrate it with this API.</p>
     <p>The current client sets <code>RuntimeConfig.http_version</code> to <code>"v3"</code> before initializing its session and installs SpankBang's required Origin/Referer headers. Pass a core whose session has not already been initialized so the HTTP/3 setting takes effect.</p>
 
@@ -241,8 +241,8 @@ client = <span class="token-class">Client</span>(core=core)</code></pre>
     <span class="section-anchor" id="client"></span>
     <h2><span class="section-icon">🔌</span> Client</h2>
 
-    <h3>URL handling in 2.4.3</h3>
-    <p>This version requires <code>eaf-base-api&gt;=4.2.2</code>. Profile pagination preserves filters and removes stale page query keys without adding duplicate slashes. <code>pages</code> is the total number of pages to fetch; <code>0</code> retains the first-page-only default. Embed and play links normalize to video links. A configured <code>Accept-Language</code> header is preserved.</p>
+    <h3>URL handling</h3>
+    <p>This version requires <code>eaf-base-api&gt;=4.3.0</code>. Profile pagination preserves filters and removes stale page query keys without adding duplicate slashes. Paginated listings start at page one and fetch one source page by default. Use <code>pages="all"</code> for the remaining listing or <code>pages=2, start_page=3</code> to request pages three and four. Page counts and offsets must be positive integers. The only string accepted for <code>pages</code> is <code>"all"</code>. Embed and play links normalize to video links. A configured <code>Accept-Language</code> header is preserved.</p>
     <p>The <code>Client</code> class manages the network session, cookies, and HTTP headers to interact with SpankBang. It serves as the primary entry point to retrieve video details, explore profile channels/pornstars/creators, and run search queries.</p>
 
     <div class="code-window">
@@ -379,8 +379,10 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
     quality: Literal['hd', 'fhd', 'uhd'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
     duration: Literal['10', '20', '40'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
     date: Literal['d', 'w', 'm', 'y'] | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
-    pages: <span class="token-builtin">int</span> = 2,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
@@ -390,7 +392,8 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
             <li class="param-item"><span class="param-name">quality</span> <span class="param-type">str | None</span> <span class="param-desc">— Quality filter: <code>"hd"</code> (720p), <code>"fhd"</code> (1080p), <code>"uhd"</code> (4k)</span></li>
             <li class="param-item"><span class="param-name">duration</span> <span class="param-type">str | None</span> <span class="param-desc">— Duration limits: <code>"10"</code> (10+ min), <code>"20"</code> (20+ min), <code>"40"</code> (40+ min)</span></li>
             <li class="param-item"><span class="param-name">date</span> <span class="param-type">str | None</span> <span class="param-desc">— Upload date range: <code>"d"</code> (day), <code>"w"</code> (week), <code>"m"</code> (month), <code>"y"</code> (year)</span></li>
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Number of pages to iterate (default: <code>2</code>)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 concurrency, ordering, eager-source, retry, and error-handling policy. The package default eagerly loads <code>html</code>.</span></li>
         </ul>
 
@@ -509,13 +512,16 @@ client_custom = <span class="token-class">Client</span>(core=<span class="token-
         </div>
         <div class="method-desc">Asynchronously yields video items listed on this profile, navigating page-by-page.</div>
         <div class="method-signature"><span class="token-keyword">async for</span> result <span class="token-keyword">in</span> profile.videos(
-    pages: <span class="token-builtin">int</span> = <span class="token-number">0</span>,
-    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>
+    pages: int | Literal[&quot;all&quot;] = 1,
+    iterator_config: IteratorConfig | <span class="token-keyword">None</span> = <span class="token-keyword">None</span>,
+    *,
+    start_page: int = 1
 ) -&gt; AsyncGenerator[ScrapeResult[Video], <span class="token-keyword">None</span>]</div>
 
         <h4 class="method-section-title">Parameters</h4>
         <ul class="param-list">
-            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int</span> <span class="param-desc">— Total number of pages to fetch (0 keeps the first-page-only default)</span></li>
+            <li class="param-item"><span class="param-name">pages</span> <span class="param-type">int | "all"</span> <span class="param-desc">— A positive page count or <code>"all"</code> (default <code>1</code>).</span></li>
+            <li class="param-item"><span class="param-name">start_page</span> <span class="param-type">int</span> <span class="param-desc">— One-based starting page (default <code>1</code>).</span></li>
             <li class="param-item"><span class="param-name">iterator_config</span> <span class="param-type">IteratorConfig | None</span> <span class="param-desc">— Optional v4 iterator policy. The default eagerly loads each video's <code>html</code> source.</span></li>
         </ul>
 
@@ -678,7 +684,7 @@ success = <span class="token-keyword">await</span> video.download(configuration_
     </div>
 
     <h3>IteratorConfig, bounded retries, and custom handlers</h3>
-    <p>All iterator-only controls now live in one <code>IteratorConfig</code>. SpankBang's package default uses <code>ErrorMode.SKIP</code> for terminal page failures; a supplied config replaces that behavior, and a bare <code>IteratorConfig</code> instead defaults to <code>ErrorMode.YIELD</code>. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Fully populated results require the <code>html</code> source.</p>
+    <p>A paginated stream raises or yields a failed page or item according to <code>IteratorConfig</code>. On these streams, <code>ErrorMode.SKIP</code> yields the error so callers can see that the scan is incomplete. Call <code>result.unwrap()</code> to get the item or raise the stored error. A retry policy's <code>max_attempts</code> includes the initial attempt, so this example makes at most three stage attempts per failed page or item. Each stage attempt may itself perform the request retries configured on <code>BaseCore</code>. Fully populated results require the <code>html</code> source.</p>
     <p>Leave <code>page_retry</code> or <code>item_retry</code> as <code>None</code> to derive that stage's bounded policy from the active <code>RuntimeConfig</code> request-attempt and backoff settings; an explicit <code>RetryPolicy</code> overrides it per stage.</p>
 
     <div class="code-window">
@@ -775,7 +781,12 @@ iterator_config = <span class="token-class">IteratorConfig</span>(
 <div class="section" id="changelog-section">
     <span class="section-anchor" id="changelog"></span>
     <h2><span class="section-icon">📝</span> Changelog</h2>
-<h3>2.4.4 — 2026-10-27 (current)</h3>
+    <h3>3.0.0 — 2026-11-15</h3>
+    <ul>
+        <li>Use positive one-based offsets for search and profile videos. Follow the listing's own navigation for a full scan.</li>
+    </ul>
+
+<h3>2.4.4 — 2026-10-27</h3>
 <ul>
 <li>Build independent search page URLs and preserve special characters in search terms.</li>
 <li>Use conservative default listing concurrency and standard navigation headers.</li>

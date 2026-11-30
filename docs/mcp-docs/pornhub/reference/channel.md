@@ -80,15 +80,23 @@ Type: str | None; Description: Associated user profile URL
 
 Iterates over videos published by the channel.
 
+The channel URL can include the site's sort query, such as `?o=mv` for most
+viewed. Omit `o` for most recent. The SDK also accepts `?o=mr` and removes that
+parameter from channel requests. Pages retain the resolved language host and
+the selected sort.
+
 ```python
 async for result in channel.get_videos(
-    pages: int = 5,
-    iterator_config: IteratorConfig | None = None
+    pages: int | Literal["all"] = 1,
+    iterator_config: IteratorConfig | None = None,
+    *,
+    start_page: int = 1
 ) -> AsyncGenerator[ScrapeResult[Video], None]
 ```
 
 ### Parameters
-- pages int — Number of channel pages.
+- `pages` — A positive page count or `"all"` (default `1`).
+- `start_page` — One-based starting page (default `1`).
 - iterator_config IteratorConfig | None — Optional v4 iterator policy; the default constructs results without eager source loading.
 
 ### Returns

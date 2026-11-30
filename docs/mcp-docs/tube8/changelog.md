@@ -13,7 +13,17 @@ keywords:
 
 Records the versions and documented changes for the Tube8 API.
 
-## 1.3.3 — 2026-10-27 (current)
+## 2.0.1 — 2026-11-25
+
+- New sessions no longer set cookies that assert age or access status.
+
+[PyPI 2.0.1](https://pypi.org/project/unofficial-api-for-tube8/2.0.1/)
+
+## 2.0.0 — 2026-11-15
+
+- Use the shared paginator for search and profiles. User videos use the site's JSON feed when the website exposes it.
+
+## 1.3.3 — 2026-10-27
 - Stop mistaking subscriber totals for video counts, including on French channel pages.
 - Reject empty User pages instead of accepting generic session metadata as a profile identity.
 - Encode search queries correctly and preserve their literal special characters.

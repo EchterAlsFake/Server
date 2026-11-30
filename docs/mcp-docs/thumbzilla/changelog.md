@@ -13,7 +13,13 @@ keywords:
 
 Records the versions and documented changes for the Thumbzilla API.
 
-## 1.4.3 — 2026-10-27 (current)
+## 2.0.0 — 2026-11-15
+
+- Use the shared paginator for search and video listings. An advertised next page that returns 404 leaves the scan incomplete.
+
+[PyPI 2.0.0](https://pypi.org/project/unofficial-api-for-thumbzilla/2.0.0/)
+
+## 1.4.3 — 2026-10-27
 - Handle playlists with missing optional metadata or fewer statistics fields without crashing.
 - Encode search terms correctly, including reserved characters and Unicode.
 - Close CLI sessions reliably and report unsuccessful downloads as errors.

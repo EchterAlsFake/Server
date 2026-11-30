@@ -116,6 +116,10 @@ await video.download(
 
 JSON-LD video metadata can be an object, an array or part of an `@graph`. The extractor searches for the video object rather than assuming the first value is a dictionary.
 
+## Credits and publication metadata
+
+`publish_date` uses the structured `uploadDate` when present. `publish_date_source` identifies that field. Page comments do not supply a publication date.
+
 ## Related MCP documents
 
 - [XNXX API getting started](../getting-started.md)

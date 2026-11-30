@@ -14,8 +14,8 @@ keywords:
 
 # RedGIFs API getting started
 
-Version **1.0.0**. Distribution: `unofficial-api-for-redgifs`. Import: `redgifs_api`.
-Requires Python 3.12+, `eaf-base-api>=4.2.6`, and `selectolax`.
+Version **1.1.0**. Distribution: `unofficial-api-for-redgifs`. Import: `redgifs_api`.
+Requires Python 3.12+, `eaf-base-api>=4.3.0`, and `selectolax`.
 
 Install from PyPI:
 

@@ -86,3 +86,7 @@ the shared behavior described in [errors](../troubleshooting/errors.md).
 Video with fresh API and media sources. It leaves the original object's metadata and
 the core's session headers unchanged. HTML-only fields remain deferred on the new object.
 Shared `to_dict()` omits unresolved fields and the core by default, without fetching.
+
+## Credits and publication metadata
+
+`content_providers` retains the structured provider credits supplied by the API or HTML source.

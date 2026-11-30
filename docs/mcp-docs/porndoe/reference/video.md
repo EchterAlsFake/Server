@@ -89,3 +89,7 @@ expire and can depend on the IP; use a freshly fetched Video for a later downloa
 The HTML view total is retained because the service's view counter differs.
 
 See [downloading](../guides/downloading.md) and [errors](../troubleshooting/errors.md).
+
+## Credits and publication metadata
+
+`producers` and `publishers` retain the separate credits supplied by the HTML page.
