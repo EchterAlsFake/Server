@@ -8,7 +8,7 @@ keywords: ["Porn.com", "porn_api", "unofficial-api-for-porn", "installation", "C
 
 # Porn.com API getting started
 
-Version **0.2.0**. Distribution: `unofficial-api-for-porn`. Import: `porn_api`.
+Version **0.2.1**. Distribution: `unofficial-api-for-porn`. Import: `porn_api`.
 Requires Python **3.12+**, `eaf-base-api[hls]>=4.3.0`, and `selectolax`.
 
 Install from PyPI:
@@ -17,32 +17,20 @@ Install from PyPI:
 pip install unofficial-api-for-porn
 ```
 
-FFmpeg is required when requesting MP4 remuxing or export metadata; ffprobe is used
-by the live download checks. No account or browser cookies are required for the
-verified public scenes.
-
 ```python
 import asyncio
-from contextlib import aclosing
-from base_api import BaseCore
-from base_api.modules.config import RuntimeConfig
-from porn_api import Client, DownloadConfigHLS
+
+from porn_api import Client
+
 
 async def main():
-    runtime = RuntimeConfig()
-    runtime.request_delay = 1
-    runtime.videos_concurrency = 2
-    async with BaseCore(runtime) as core, Client(core) as client:
-        video = await client.get_video("https://www.porn.com/scene/208974141")
-        print(video.title, video.duration)
-        print([(r.width, r.height) for r in await video.get_qualities()])
-        await video.download(DownloadConfigHLS(
-            quality="worst", path="./", remux=True, return_report=True,
-        ))
-        async with aclosing(client.search("yoga", pages=1)) as stream:
-            async for result in stream:
-                summary = result.unwrap()
-                print(summary.video_id, summary.title)
+    async with Client() as client:
+        category = await client.get_category("https://www.porn.com/yoga-porn")
+        async with category.videos(pages=2) as results:
+            async for result in results:
+                video = result.unwrap()
+                print(video.video_id, video.title)
+
 
 if __name__ == "__main__":
     asyncio.run(main())
@@ -53,10 +41,10 @@ or `await client.close()`. An injected core remains owned by the caller. Every
 request and download uses that same backend; response caches, retries, proxy,
 locale, timeouts, and cancellation remain configurable per core.
 
-Porn.com includes native HLS scenes and external referrals. Both have usable
-scene metadata; only native public unencrypted HLS is downloadable here.
-Check `video.is_playable` after loading scene HTML. Referral summaries do not
-mean that media is available on Porn.com.
+Porn.com listing cards can link to other sites. All three previously playable
+test scenes redirected off-site on the English and German hosts on November 30,
+2026. Listings still returned video summaries. Downloads require a scene that
+currently serves a public HLS stream on Porn.com.
 
 See [Client](reference/client.md), [source loading](guides/source-loading.md),
 [downloads](guides/downloading.md), and [supported hosts](supported-platforms.md).

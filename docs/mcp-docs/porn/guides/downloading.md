@@ -16,9 +16,9 @@ outbound link to implement another site's downloader.
 ```python
 from porn_api import Client, DownloadConfigHLS
 
-async def download_video():
+async def download_video(scene_url: str):
     async with Client() as client:
-        video = await client.get_video("https://www.porn.com/scene/208974141")
+        video = await client.get_video(scene_url)
         config = DownloadConfigHLS(
             quality="worst", path="./", remux=True, return_report=True,
             metadata={"title": video.title},

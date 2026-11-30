@@ -17,10 +17,10 @@ loader. `get_qualities()` explicitly requests the real HLS master when needed.
 ```python
 from porn_api import Client
 
-async def inspect_sources():
+async def inspect_sources(scene_url: str):
     async with Client() as client:
         video = await client.get_video(
-            "https://www.porn.com/scene/208974141", load_html=False,
+            scene_url, load_html=False,
         )
         print(video.loaded_sources, video.to_dict())
         await video.load_fields("title", "duration")

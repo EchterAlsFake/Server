@@ -32,9 +32,7 @@ pip install unofficial-api-for-eporner[cli]
 ```
 
 **Note**
-Requires **Python ≥ 3.12**. Version 3.0.1 depends on `eaf-base-api>=4.3.1`, which is installed automatically.
-
-Release **3.0.1** requires `eaf-base-api>=4.3.1` from PyPI. A local base-API checkout is not required.
+Version **3.0.1** requires **Python ≥ 3.12** and installs `eaf-base-api>=4.3.1` from PyPI.
 
 ## Quick Start
 

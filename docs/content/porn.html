@@ -31,35 +31,24 @@
 <!-- BEGIN:MAIN_CONTENT -->
 <section class="section" id="getting-started">
 <h2>Porn.com API getting started</h2>
-<p>Version <strong>0.1.0</strong>. Distribution: <code>unofficial-api-for-porn</code>. Import: <code>porn_api</code>.
+<p>Version <strong>0.2.1</strong>. Distribution: <code>unofficial-api-for-porn</code>. Import: <code>porn_api</code>.
 Requires Python <strong>3.12+</strong>, <code>eaf-base-api[hls]&gt;=4.3.0</code>, and <code>selectolax</code>.</p>
 <p>Install from PyPI:</p>
 <pre><code class="language-sh">pip install unofficial-api-for-porn
 </code></pre>
-<p>FFmpeg is required when requesting MP4 remuxing or export metadata; ffprobe is used
-by the live download checks. No account or browser cookies are required for the
-verified public scenes.</p>
 <pre><code class="language-python">import asyncio
-from contextlib import aclosing
-from base_api import BaseCore
-from base_api.modules.config import RuntimeConfig
-from porn_api import Client, DownloadConfigHLS
+
+from porn_api import Client
+
 
 async def main():
-    runtime = RuntimeConfig()
-    runtime.request_delay = 1
-    runtime.videos_concurrency = 2
-    async with BaseCore(runtime) as core, Client(core) as client:
-        video = await client.get_video(&quot;https://www.porn.com/scene/208974141&quot;)
-        print(video.title, video.duration)
-        print([(r.width, r.height) for r in await video.get_qualities()])
-        await video.download(DownloadConfigHLS(
-            quality=&quot;worst&quot;, path=&quot;./&quot;, remux=True, return_report=True,
-        ))
-        async with aclosing(client.search(&quot;yoga&quot;, pages=1)) as stream:
-            async for result in stream:
-                summary = result.unwrap()
-                print(summary.video_id, summary.title)
+    async with Client() as client:
+        category = await client.get_category(&quot;https://www.porn.com/yoga-porn&quot;)
+        async with category.videos(pages=2) as results:
+            async for result in results:
+                video = result.unwrap()
+                print(video.video_id, video.title)
+
 
 if __name__ == &quot;__main__&quot;:
     asyncio.run(main())
@@ -68,10 +57,10 @@ if __name__ == &quot;__main__&quot;:
 or <code>await client.close()</code>. An injected core remains owned by the caller. Every
 request and download uses that same backend; response caches, retries, proxy,
 locale, timeouts, and cancellation remain configurable per core.</p>
-<p>Porn.com includes native HLS scenes and external referrals. Both have usable
-scene metadata; only native public unencrypted HLS is downloadable here.
-Check <code>video.is_playable</code> after loading scene HTML. Referral summaries do not
-mean that media is available on Porn.com.</p>
+<p>Porn.com listing cards can link to other sites. All three previously playable
+test scenes redirected off-site on the English and German hosts on November 30,
+2026. Listings still returned video summaries. Downloads require a scene that
+currently serves a public HLS stream on Porn.com.</p>
 <p>See <a href="#reference-client">Client</a>, <a href="#guides-source-loading">source loading</a>,
 <a href="#guides-downloading">downloads</a>, and <a href="#supported-platforms">supported hosts</a>.</p>
 </section>
@@ -633,9 +622,10 @@ cards that can fall outside a requested filter.</p>
 <p>Both <code>porn_api</code> and <code>python -m porn_api</code> invoke the same entry point. The scene
 URL is a required positional argument; <code>--download</code> is a boolean flag, not the
 argument that takes the URL.</p>
+<p>Set <code>SCENE_URL</code> to a Porn.com scene URL that currently plays on the site.</p>
 <pre><code class="language-sh">porn_api -h
-porn_api https://www.porn.com/scene/208974141
-python -m porn_api https://www.porn.com/scene/208974141 --download --quality worst --output ./
+porn_api &quot;$SCENE_URL&quot;
+python -m porn_api &quot;$SCENE_URL&quot; --download --quality worst --output ./
 </code></pre>
 <table>
 <thead>
@@ -690,10 +680,10 @@ describes the generic <code>/scene</code> page. There are no <code>load_api</cod
 loader. <code>get_qualities()</code> explicitly requests the real HLS master when needed.</p>
 <pre><code class="language-python">from porn_api import Client
 
-async def inspect_sources():
+async def inspect_sources(scene_url: str):
     async with Client() as client:
         video = await client.get_video(
-            &quot;https://www.porn.com/scene/208974141&quot;, load_html=False,
+            scene_url, load_html=False,
         )
         print(video.loaded_sources, video.to_dict())
         await video.load_fields(&quot;title&quot;, &quot;duration&quot;)
@@ -818,9 +808,9 @@ without native media raises <code>VideoUnavailable</code>; this wrapper does not
 outbound link to implement another site's downloader.</p>
 <pre><code class="language-python">from porn_api import Client, DownloadConfigHLS
 
-async def download_video():
+async def download_video(scene_url: str):
     async with Client() as client:
-        video = await client.get_video(&quot;https://www.porn.com/scene/208974141&quot;)
+        video = await client.get_video(scene_url)
         config = DownloadConfigHLS(
             quality=&quot;worst&quot;, path=&quot;./&quot;, remux=True, return_report=True,
             metadata={&quot;title&quot;: video.title},

@@ -12,10 +12,12 @@ Both `porn_api` and `python -m porn_api` invoke the same entry point. The scene
 URL is a required positional argument; `--download` is a boolean flag, not the
 argument that takes the URL.
 
+Set `SCENE_URL` to a Porn.com scene URL that currently plays on the site.
+
 ```sh
 porn_api -h
-porn_api https://www.porn.com/scene/208974141
-python -m porn_api https://www.porn.com/scene/208974141 --download --quality worst --output ./
+porn_api "$SCENE_URL"
+python -m porn_api "$SCENE_URL" --download --quality worst --output ./
 ```
 
 | Option | Default | Meaning |
