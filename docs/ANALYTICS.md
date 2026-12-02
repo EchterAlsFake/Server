@@ -75,3 +75,9 @@ counts, release annotations, and coverage limits.
 The optional `pf-website-analytics-weekly.timer` writes the latest private bundle
 to the website container data volume. Enable it after the privacy review and
 configure Google reporting separately if credentials are available.
+
+## Origin aggregates shown in Grafana
+
+A separate origin collector labels eligible HTML referrals as direct/unavailable, first-party, selected search engines, GitHub, Reddit or other. The full referring URL is discarded. For selected Download, Premium and installer links, the first-party script adds a fixed `pf_action` code to the normal navigation on activation, including keyboard activation. There is no separate analytics request or browser storage. DNT and GPC suppress both decoration and origin counting. Redirects to GitHub can count a button activation separately from the eventual asset transfer. Copied tagged URLs and automated requests can affect these totals. Local-only controls, forms and untagged links are outside this metric.
+
+Artifact counts are grouped by package OS and architecture. A successful full request or an initial byte-range transfer contributes once per request. Resume ranges, HEAD probes, redirects and failed requests do not count as new downloads. GitHub supplies separate public cumulative asset counts. None of these measurements identifies a visitor or proves an installation.

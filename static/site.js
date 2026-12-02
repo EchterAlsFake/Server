@@ -144,3 +144,39 @@ const websitePath = path => websiteLocale === 'en' ? path : `/${websiteLocale}${
     if (!desktop.matches) menu.open = false;
   }));
 })();
+
+/* Label only an already requested button navigation. No beacon or browser storage. */
+(() => {
+  function markNavigation(event) {
+    if (!event.isTrusted || event.defaultPrevented || navigator.globalPrivacyControl ||
+        navigator.doNotTrack === '1' || (event.type === 'auxclick' && event.button !== 1)) return;
+    const link = event.target.closest?.('a.btn, a[data-metric="download_click"]');
+    if (!link || !link.href) return;
+    const destination = new URL(link.href);
+    const local = destination.origin === location.origin;
+    const path = destination.pathname.replace(/^\/(en|de|es|hi|zh-hans)(?=\/)/, '');
+    let code;
+    if (local && /^\/download\/?$/.test(path)) code = 'download-page';
+    else if (local && /^\/porn_fetch\/?$/.test(path)) code = 'premium-page';
+    else if ((local || destination.origin === 'https://downloads.pornfetch.to') &&
+             /^\/(downloads|standalone)\//.test(path)) code = 'installer';
+    else return;
+    const original = link.getAttribute('href');
+    const originalFallback = link.dataset.vpsUrl;
+    destination.searchParams.set('pf_action', code);
+    link.href = destination.href;
+    if (originalFallback) {
+      const fallback = new URL(originalFallback, location.href);
+      if (fallback.origin === location.origin || fallback.origin === 'https://downloads.pornfetch.to') {
+        fallback.searchParams.set('pf_action', code);
+        link.dataset.vpsUrl = fallback.href;
+      }
+    }
+    setTimeout(() => {
+      link.setAttribute('href', original);
+      if (originalFallback) link.dataset.vpsUrl = originalFallback;
+    }, 0);
+  }
+  document.addEventListener('click', markNavigation, true);
+  document.addEventListener('auxclick', markNavigation, true);
+})();
