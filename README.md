@@ -46,13 +46,14 @@ Run the automated checks with:
 
 | User action | Public implementation |
 |---|---|
-| Send a diagnostic report | [HTTP handler](deploy/pocketbase/pb_hooks/error_log.pb.js), [database migrations](deploy/pocketbase/pb_migrations), [report format](deploy/pocketbase/README.md) |
+| Send a report or timing from a GlitchTip-enabled build | [Consent, payload and transport](https://github.com/EchterAlsFake/Porn_Fetch/blob/master/src/shared/error_reporting.py) |
+| Send a diagnostic report from an older build | [HTTP handler](deploy/pocketbase/pb_hooks/error_log.pb.js), [database migrations](deploy/pocketbase/pb_migrations), [report format](deploy/pocketbase/README.md) |
 | Visit the website or request a download | [Request analytics](pf_server/aggregate_analytics.py), [report export](pf_server/website_analytics_bundle.py), [retention and aggregation](docs/ANALYTICS.md) |
 | Buy or activate a license | [Payment routes](pf_server/payment_routes.py), [license handling](pf_server/keygen_service.py), [database models](pf_server/models.py), [schema migrations](migrations/versions) |
 | Check for an update | [Update routes](pf_server/update_routes.py) and [release catalog](pf_server/website_releases.py) |
 | Look up how requests are logged | [Application logging](pf_server/logging_config.py) and [country lookup middleware](pf_server/country_service.py) |
 
-A detailed Porn Fetch error report can contain a traceback and the full failing video URL. The deployed PocketBase handler stores the submitted message verbatim. On 2 December 2026 its hook and migration hashes matched the public files linked above. That handler contains no automatic expiry job. The central GlitchTip integration is still pending.
+A detailed Porn Fetch error report can contain a traceback and the full failing video URL. The deployed PocketBase handler stores the submitted message verbatim. On 2 December 2026 its hook and migration hashes matched the public files linked above. That handler contains no automatic expiry job. GlitchTip-enabled builds send directly to the self-hosted project after a fresh opt-in. Error events and transactions are configured for 90 days of retention.
 
 The [release intake service](release_service/release_intake.py) validates CI publications, and the [commercial licensing ledger](deploy/keygen/commercial.rb) shows which identifiers the licensing database retains.
 
