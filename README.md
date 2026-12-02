@@ -5,7 +5,7 @@
 > I would probably run out of time in my life before publishing my first app. Going to school, writing the final exams,
 > while running a commercial site and doing fun side projects isn't possible without AI.
 
-This repository contains the Flask service behind Porn Fetch and several related project pages. It serves release metadata and documentation, handles license purchases and signed license files, receives NOWPayments webhooks and verifies Patreon Shop purchases, exposes a small CI status API, and maintains a public development checklist.
+This repository contains the Flask service behind Porn Fetch and its product website. It serves release metadata, handles license purchases and signed license files, receives NOWPayments webhooks and verifies Patreon Shop purchases, exposes a small CI status API, and maintains a public development checklist.
 
 For a human-readable explanation of the refactor, its design decisions, and the new request flows, see [REFACTORING_GUIDE.md](REFACTORING_GUIDE.md). The provider-document audit, hardened retry rules, and privacy-safe logging design are documented in [docs/WEBHOOK_AND_LOGGING_HARDENING.md](docs/WEBHOOK_AND_LOGGING_HARDENING.md); canonical provider snapshots are in [docs/provider_api/](docs/provider_api/). The tax-country evidence design, sanctions-policy limitations, and official legal sources are collected in [docs/CHECKOUT_COUNTRY_COMPLIANCE.md](docs/CHECKOUT_COUNTRY_COMPLIANCE.md).
 
@@ -39,16 +39,24 @@ Run the automated checks with:
 
 ```bash
 .venv/bin/python -m unittest discover -s tests -v
-.venv/bin/python -m compileall -q main.py pf_server docs/build.py api_tests.py
+.venv/bin/python -m compileall -q main.py pf_server api_tests.py
 ```
 
-Rebuild the generated API documentation with:
+## Where user data goes
 
-```bash
-.venv/bin/python docs/build.py
-```
+| User action | Public implementation |
+|---|---|
+| Send a diagnostic report | [HTTP handler](deploy/pocketbase/pb_hooks/error_log.pb.js), [database migrations](deploy/pocketbase/pb_migrations), [report format](deploy/pocketbase/README.md) |
+| Visit the website or request a download | [Request analytics](pf_server/aggregate_analytics.py), [report export](pf_server/website_analytics_bundle.py), [retention and aggregation](docs/ANALYTICS.md) |
+| Buy or activate a license | [Payment routes](pf_server/payment_routes.py), [license handling](pf_server/keygen_service.py), [database models](pf_server/models.py), [schema migrations](migrations/versions) |
+| Check for an update | [Update routes](pf_server/update_routes.py) and [release catalog](pf_server/website_releases.py) |
+| Look up how requests are logged | [Application logging](pf_server/logging_config.py) and [country lookup middleware](pf_server/country_service.py) |
 
-The documentation builder replaces `docs/dist/`; edit `docs/content/`, `docs/template.html`, or `docs/index_template.html`, not generated pages directly.
+A detailed Porn Fetch error report can contain a traceback and the full failing video URL. The deployed PocketBase handler stores the submitted message verbatim. On 2 December 2026 its hook and migration hashes matched the public files linked above. That handler contains no automatic expiry job. The central GlitchTip integration is still pending.
+
+The [release intake service](release_service/release_intake.py) validates CI publications, and the [commercial licensing ledger](deploy/keygen/commercial.rb) shows which identifiers the licensing database retains.
+
+The public documentation site and MCP service are maintained in [API_Docs](https://github.com/EchterAlsFake/API_Docs). Flask also serves a generated snapshot for existing documentation URLs. The source revision for that snapshot is recorded in [docs/site-source.txt](docs/site-source.txt).
 
 ## Repository layout
 
@@ -78,9 +86,7 @@ migrations/                 Versioned Alembic database migrations
 templates/                  Jinja pages
 static/                     Website styles and static files
 i18n/                       License-delivery email catalogs
-docs/content/               API documentation source fragments
 docs/dist/                  Generated documentation served by Flask
-docs/build.py               Static documentation builder
 tests/_support.py           Shared isolated application and database fixture
 tests/test_application.py   Public pages, CI, updates, and operations tests
 tests/test_config.py        Environment parsing and fail-fast validation tests
@@ -186,37 +192,11 @@ the requested feed and the immutable website catalog entry. Each channel keeps
 its own TUF versions and current snapshot under `android-updates/{channel}`.
 Legacy Android routes and storage remain available for older applications.
 
-Deploy the updated `deploy/pornfetch-site.caddy` and `deploy/pornfetch-onion.caddy`
-snippets with the application: channel APKs should bypass Flask, and the onion
-routes must resolve locally before the generic `/repo/*` upstream route.
-Desktop/CLI channel routing and Stable bridge publication are handled by the
-adjacent infrastructure repository's `ops/release_intake.py`.
-
-## Public MCP documentation
-
-The generated Markdown corpus in `docs/mcp-docs/` is published without authentication at
-`https://mcp.echteralsfake.me/mcp` using stateless MCP Streamable HTTP. The separate,
-read-only service exposes every Markdown document as an `eaf-docs:///...` resource and provides
-three bounded tools: `list_documentation`, `read_documentation`, and `search_documentation`.
-It cannot modify packages, application data, or external systems. Its implementation and tests
-live in `mcp_service/`; deployment commands are documented in `deploy/OPERATIONS.md`.
-
-`POST /simulate-payment-success` exists only while `NOWPAYMENTS_SANDBOX=true`; production returns 404.
-
-Both payment-creation endpoints require a JSON `country` containing an ISO
-alpha-2 code from the checkout list. The customer selection must agree with
-the local IP-country evidence before a provider transaction is created.
-
-The NOWPayments webhook route requires the hostname configured by `API_DOMAIN`. Configure the tunnel/DNS route for that host to reach this Flask service, then use:
-
-- NOWPayments IPN: `https://api.echteralsfake.me/nowpayments-ipn`
-
-Patreon membership webhooks are retired. Shop activation verifies the creator sales records and sends licenses by email.
+The hosting repository owns Caddy routing and deployment units for direct downloads and the onion service.
 
 ## Production deployment
 
-The installed systemd deployment, current-dependency updates without uv lockfiles,
-private configuration, backups and rollback are described in [deploy/OPERATIONS.md](deploy/OPERATIONS.md).
+Production systemd units, host configuration, backups and rollback procedures live in the private infrastructure repository.
 
 A minimal Gunicorn launch is:
 
@@ -452,7 +432,7 @@ resend an already-sent consumer receipt. SMTP failure never withdraws the receiv
 
 Before serving this version, run `uv run flask --app main db upgrade` to revision
 `c482e16d09a2`, keep the existing encryption key available, configure Proton Mail SMTP,
-and install/enable `deploy/eaf-withdrawals.service` and `deploy/eaf-withdrawals.timer`.
+and enable the withdrawal worker and timer through the hosting configuration.
 The timer runs `retry-withdrawal-deliveries` every minute, independently of payment timers.
 No emails are sent by the migration. Monitor pending/failed deliveries and bounced emails;
 a successful SMTP handover does not prove receipt, and SMTP retries may duplicate a message
