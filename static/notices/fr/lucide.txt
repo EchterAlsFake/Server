@@ -1,0 +1,25 @@
+Traduction. Texte original en anglais : /static/notices/lucide.txt
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+L’autorisation d’utiliser, de copier, de modifier et/ou de distribuer ce logiciel à quelque fin que ce soit, avec ou sans frais, est accordée par la présente, à condition que la mention de droit d’auteur ci-dessus et la présente mention d’autorisation figurent dans toutes les copies.
+
+LE LOGICIEL EST FOURNI « EN L’ÉTAT » ET L’AUTEUR DÉCLINE TOUTE GARANTIE CONCERNANT CE LOGICIEL, Y COMPRIS TOUTES LES GARANTIES IMPLICITES DE QUALITÉ MARCHANDE ET D’ADÉQUATION À UN USAGE PARTICULIER. EN AUCUN CAS L’AUTEUR NE POURRA ÊTRE TENU RESPONSABLE DE TOUT DOMMAGE SPÉCIAL, DIRECT, INDIRECT OU CONSÉCUTIF, NI DE TOUT DOMMAGE QUEL QU’IL SOIT RÉSULTANT D’UNE PERTE D’UTILISATION, DE DONNÉES OU DE BÉNÉFICES, QUE CE SOIT DANS LE CADRE D’UNE ACTION CONTRACTUELLE, D’UNE NÉGLIGENCE OU D’UNE AUTRE ACTION DÉLICTUELLE, DÉCOULANT DE OU EN RELATION AVEC L’UTILISATION OU LES PERFORMANCES DE CE LOGICIEL.
+
+---
+
+Les icônes Lucide suivantes sont dérivées du projet Feather :
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (pour les icônes listées ci-dessus)
+
+Copyright (c) 2013-present Cole Bemis
+
+L’autorisation est accordée par la présente, gratuitement, à toute personne obtenant une copie de ce logiciel et des fichiers de documentation associés (le « Logiciel »), d’exploiter le Logiciel sans restriction, y compris, sans limitation, les droits d’utiliser, de copier, de modifier, de fusionner, de publier, de distribuer, de concéder des sous-licences et/ou de vendre des copies du Logiciel, et de permettre aux personnes auxquelles le Logiciel est fourni de faire de même, sous réserve des conditions suivantes :
+
+La mention de droit d’auteur ci-dessus et la présente mention d’autorisation doivent être incluses dans toutes les copies ou parties substantielles du Logiciel.
+
+LE LOGICIEL EST FOURNI « EN L’ÉTAT », SANS GARANTIE D’AUCUNE SORTE, EXPRESSE OU IMPLICITE, Y COMPRIS, SANS S’Y LIMITER, LES GARANTIES DE QUALITÉ MARCHANDE, D’ADÉQUATION À UN USAGE PARTICULIER ET D’ABSENCE DE CONTREFAÇON. EN AUCUN CAS LES AUTEURS OU TITULAIRES DES DROITS D’AUTEUR NE POURRONT ÊTRE TENUS RESPONSABLES DE TOUTE RÉCLAMATION, DE TOUT DOMMAGE OU DE TOUTE AUTRE RESPONSABILITÉ, QUE CE SOIT DANS LE CADRE D’UNE ACTION CONTRACTUELLE, DÉLICTUELLE OU AUTRE, DÉCOULANT DE, HORS DE OU EN RELATION AVEC LE LOGICIEL OU L’UTILISATION OU AUTRES OPÉRATIONS LIÉES AU LOGICIEL.

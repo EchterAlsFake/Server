@@ -1,0 +1,54 @@
+Tradução. Texto original em inglês: /static/notices/platform-icons.txt
+
+Artes de plataformas e referências de marcas registradas
+Fontes e diretrizes de uso revisadas em: 24 de outubro de 2026
+
+Windows: ilustração app-window do Lucide (não é o logotipo do Windows).
+macOS: ilustração laptop do Lucide (não é um logotipo da Apple nem uma renderização de produto).
+iOS: ilustração smartphone do Lucide (não é um logotipo da Apple nem uma renderização de produto).
+CLI: ilustração terminal do Lucide.
+Fonte: https://github.com/lucide-icons/lucide
+Revisão fixada: 7faf87628a1ad6175975bc595344337ce14a7db4
+Arquivos de origem: icons/app-window.svg, icons/laptop.svg, icons/smartphone.svg,
+icons/terminal.svg. Traço alterado de currentColor para #f1efeb para renderização
+local de imagens SVG. ISC License; os ícones derivados do Feather também trazem a MIT License.
+Avisos completos: /static/notices/lucide.txt
+
+Linux: Tux, arte original de Larry Ewing, reilustrada em vetor por
+Garrett LeSage, refinada e limpa por IFo Hancroft. Usada sem modificações.
+Fonte: https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/logo.svg
+Permissão: https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/COPYING-logo
+Aviso de permissão local: /static/notices/tux.txt
+Repositório do artista: https://github.com/garrett/Tux
+
+Android: cabeça verde do robô sem modificações, retirada das diretrizes de marca do Android.
+Fonte: https://developer.android.com/static/images/brand/android-head_flat.svg
+O robô do Android é reproduzido ou modificado a partir de um trabalho criado e compartilhado pelo
+Google e usado de acordo com os termos descritos na Creative Commons 3.0
+Attribution License: https://creativecommons.org/licenses/by/3.0/
+Diretrizes: https://developer.android.com/distribute/marketing-tools/brand-guidelines
+https://partnermarketinghub.withgoogle.com/brands/android/legal-and-trademarks/
+A permissão Creative Commons do robô é distinta da permissão para outros
+logotipos, marcas nominais, selos de loja e recursos de marca do Google.
+
+Referências de marcas registradas
+---------------------------------
+Windows é uma marca registrada do grupo de empresas Microsoft.
+Apple, macOS e iPhone são marcas registradas da Apple Inc., registradas nos EUA
+e em outros países e regiões. IOS é uma marca comercial ou marca registrada da
+Cisco nos EUA e em outros países; a Apple a utiliza sob licença.
+Android é uma marca registrada da Google LLC.
+Linux é marca registrada de Linus Torvalds nos EUA e em outros países.
+
+Os nomes das plataformas identificam compatibilidade. Estas ilustrações não indicam
+certificação, patrocínio ou endosso ao Porn Fetch por nenhum fornecedor de plataforma.
+Os elementos gráficos das marcas Apple e Microsoft exigem autorização conforme suas respectivas
+diretrizes, portanto os cartões de plataforma utilizam ilustrações neutras do Lucide.
+Nenhum logotipo da Apple, Finder, iOS ou Windows é fornecido por este conjunto de ícones de plataforma.
+As artes existentes de aceitação de pagamentos possuem avisos separados em payment-brands.txt.
+
+Orientações oficiais:
+https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html
+https://www.apple.com/legal/intellectual-property/trademark/appletmlist.html
+https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+https://www.linuxfoundation.org/legal/the-linux-mark

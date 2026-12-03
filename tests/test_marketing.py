@@ -83,7 +83,7 @@ class MarketingTests(ServerTestCase):
         self.assertIn('the same five videos per subscription at up to 720p', home)
         self.assertIn('after the first successful full scan', home)
         self.assertIn('Android TV and Android Automotive OS', home)
-        for prefix in ('', '/de', '/es', '/hi', '/zh-hans'):
+        for prefix in ('', '/de', '/es', '/fr', '/nl', '/pt-br', '/hi', '/bn', '/zh-hans'):
             with self.subTest(locale=prefix or 'en'):
                 android = self.client.get(prefix + '/download/android').text
                 self.assertIn('Android TV', android)

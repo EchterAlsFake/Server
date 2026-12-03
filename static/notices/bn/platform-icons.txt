@@ -1,0 +1,46 @@
+অনুবাদ। মূল ইংরেজি পাঠ্য: /static/notices/platform-icons.txt
+
+প্ল্যাটফর্ম আর্টওয়ার্ক এবং ট্রেডমার্ক উল্লেখ
+উৎস ও ব্যবহারবিধি পর্যালোচিত: ২৪ অক্টোবর ২০২৬
+
+Windows: Lucide-এর app-window অলংকরণ (Windows লোগো নয়)।
+macOS: Lucide-এর laptop অলংকরণ (কোনো Apple লোগো বা পণ্যের ছবি নয়)।
+iOS: Lucide-এর smartphone অলংকরণ (কোনো Apple লোগো বা পণ্যের ছবি নয়)।
+CLI: Lucide-এর terminal অলংকরণ।
+উৎস: https://github.com/lucide-icons/lucide
+নির্দিষ্ট রিভিশন: 7faf87628a1ad6175975bc595344337ce14a7db4
+উৎস ফাইলসমূহ: icons/app-window.svg, icons/laptop.svg, icons/smartphone.svg,
+icons/terminal.svg। স্থানীয় SVG চিত্র রেন্ডারিংয়ের জন্য স্ট্রোক currentColor থেকে #f1efeb-এ পরিবর্তন করা হয়েছে। ISC লাইসেন্স; Feather থেকে উদ্ভূত আইকনগুলোতে MIT লাইসেন্সও প্রযোজ্য।
+পূর্ণ বিজ্ঞপ্তিসমূহ: /static/notices/lucide.txt
+
+Linux: Tux, মূল আর্টওয়ার্ক Larry Ewing-এর, ভেক্টরে পুনরায় অলংকরণ করেছেন
+Garrett LeSage, এবং পরিমার্জন ও পরিচ্ছন্ন করেছেন IFo Hancroft। অপরিবর্তিতভাবে ব্যবহৃত।
+উৎস: https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/logo.svg
+অনুমতি: https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/COPYING-logo
+স্থানীয় অনুমতি বিজ্ঞপ্তি: /static/notices/tux.txt
+শিল্পীর রিপোজিটরি: https://github.com/garrett/Tux
+
+Android: Android ব্র্যান্ড নির্দেশিকা থেকে প্রাপ্ত অপরিবর্তিত সবুজ রোবটের মাথা।
+উৎস: https://developer.android.com/static/images/brand/android-head_flat.svg
+Android রোবটটি Google কর্তৃক তৈরি ও শেয়ারকৃত কাজ থেকে পুনরুৎপাদন বা পরিমার্জন করা হয়েছে এবং Creative Commons 3.0 Attribution License-এ বর্ণিত শর্তাবলি অনুযায়ী ব্যবহৃত হয়েছে: https://creativecommons.org/licenses/by/3.0/
+নির্দেশিকা: https://developer.android.com/distribute/marketing-tools/brand-guidelines
+https://partnermarketinghub.withgoogle.com/brands/android/legal-and-trademarks/
+রোবটটির Creative Commons অনুমতি অন্যান্য Google লোগো, ওয়ার্ডমার্ক, স্টোর ব্যাজ এবং ব্র্যান্ড অ্যাসেটের অনুমতি থেকে পৃথক।
+
+ট্রেডমার্ক উল্লেখ
+--------------------
+Windows হলো Microsoft গ্রুপ অব কোম্পানিজের একটি ট্রেডমার্ক।
+Apple, macOS এবং iPhone হলো Apple Inc.-এর ট্রেডমার্ক, যা যুক্তরাষ্ট্র এবং অন্যান্য দেশ ও অঞ্চলে নিবন্ধিত। IOS হলো যুক্তরাষ্ট্র এবং অন্যান্য দেশে Cisco-এর একটি ট্রেডমার্ক বা নিবন্ধিত ট্রেডমার্ক; Apple এটি লাইসেন্সের অধীনে ব্যবহার করে।
+Android হলো Google LLC-এর একটি ট্রেডমার্ক।
+Linux হলো যুক্তরাষ্ট্র এবং অন্যান্য দেশে Linus Torvalds-এর নিবন্ধিত ট্রেডমার্ক।
+
+প্ল্যাটফর্মের নামগুলো সামঞ্জস্যতা নির্দেশ করে। এই অলংকরণগুলো কোনো প্ল্যাটফর্ম নির্মাতার পক্ষ থেকে Porn Fetch-এর প্রত্যয়ন, পৃষ্ঠপোষকতা বা অনুমোদন নির্দেশ করে না।
+Apple এবং Microsoft-এর ব্র্যান্ড গ্রাফিক্স ব্যবহারের জন্য তাদের নিজ নিজ নির্দেশিকা অনুযায়ী অনুমোদনের প্রয়োজন হয়, তাই প্ল্যাটফর্ম কার্ডগুলোতে এর পরিবর্তে নিরপেক্ষ Lucide অলংকরণ ব্যবহার করা হয়েছে।
+এই প্ল্যাটফর্ম আইকন সেটে কোনো Apple, Finder, iOS বা Windows লোগো সরবরাহ করা হয়নি।
+বিদ্যমান পেমেন্ট গ্রহণযোগ্যতা আর্টওয়ার্কের জন্য payment-brands.txt ফাইলে পৃথক বিজ্ঞপ্তি রয়েছে।
+
+অফিশিয়াল নির্দেশিকা:
+https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html
+https://www.apple.com/legal/intellectual-property/trademark/appletmlist.html
+https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+https://www.linuxfoundation.org/legal/the-linux-mark

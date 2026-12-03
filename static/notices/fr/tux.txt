@@ -1,0 +1,23 @@
+Traduction. Texte original en anglais : /static/notices/tux.txt
+
+Voici la version en couleur du logo actuellement non officiel de Linux
+(« actuellement non officiel » signifie simplement qu’aucune démarche officielle
+n’a été effectuée et que je ne l’ai pas encore vraiment annoncé). Il a été créé par
+Larry Ewing et peut être utilisé librement à condition de créditer Larry comme artiste
+original.
+
+Notez qu’il existe des versions en noir et blanc qui supportent mieux la réduction
+à de petites tailles et conviennent mieux aux en-têtes de lettres ou à tout autre
+usage souhaité : pour découvrir la gamme complète des logos, consultez la page web
+de Larry :
+
+	https://www.isc.tamu.edu/~lewing/linux/
+
+La version SVG a été vectorisée par Garrett LeSage, puis affinée et nettoyée par
+IFo Hancroft. Elle est également librement utilisable à condition de créditer Larry,
+Garrett et IFo comme indiqué ci-dessus.
+
+Des versions vectorielles en noir et blanc et inversées sont également disponibles sur
+le dépôt de Garrett :
+
+	https://github.com/garrett/Tux

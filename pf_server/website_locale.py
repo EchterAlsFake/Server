@@ -15,8 +15,20 @@ from werkzeug.routing import RequestRedirect
 
 from .http import normalized_hostname
 
-LANGUAGES = {"en": "English", "de": "Deutsch", "es": "Español", "hi": "हिन्दी", "zh-hans": "简体中文"}
-LANGUAGE_TAGS = {"zh-hans": "zh-Hans"}
+LANGUAGES = {
+    "en": "English",
+    "de": "Deutsch",
+    "es": "Español",
+    "fr": "Français",
+    "nl": "Nederlands",
+    "pt-br": "Português (Brasil)",
+    "hi": "हिन्दी",
+    "bn": "বাংলা",
+    "zh-hans": "简体中文",
+}
+LANGUAGE_TAGS = {"zh-hans": "zh-Hans", "pt-br": "pt-BR"}
+LEGACY_LEGAL_ROUTES = {"/impress", "/privacy_policy", "/terms"}
+LEGACY_LEGAL_LOCALES = {"de", "es", "hi", "zh-hans"}
 CATALOG_DIR = Path(__file__).resolve().parents[1] / "i18n" / "website"
 # Reuse the GET views so localized pages share release and guide data with English.
 LOCALIZED_ROUTES = {
@@ -274,6 +286,8 @@ def init_website_locale(app):
             continue
         catalog_for(locale)
         for path, endpoint in LOCALIZED_ROUTES.items():
+            if path in LEGACY_LEGAL_ROUTES and locale not in LEGACY_LEGAL_LOCALES:
+                continue
             localized_endpoint = f"localized_website_{locale}_{endpoint.replace('.', '_')}"
             app.add_url_rule(
                 path_in_language(path, locale), localized_endpoint, app.view_functions[endpoint],

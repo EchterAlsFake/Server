@@ -216,8 +216,11 @@ def render_pdf(body):
     pdf.set_auto_page_break(auto=True, margin=15)
     fonts = Path(__file__).resolve().parents[1] / "i18n" / "fonts"
     unicode_fonts = []
-    if re.search(r"[\u0900-\u097f]", body):
+    if re.search(r"[\u0900-\u0963\u0966-\u097f]", body):
         unicode_fonts.append(("Noto Devanagari", "NotoSansDevanagari.ttf"))
+    if re.search(r"[\u0980-\u09ff]", body):
+        unicode_fonts.append(("Noto Bengali", "NotoSansBengali.ttf"))
+        unicode_fonts.append(("Noto Sans", "NotoSans.ttf"))
     if re.search(r"[\u2e80-\u9fff\uff00-\uffef]", body):
         unicode_fonts.append(("Noto SC", "NotoSansSC.ttf"))
     for family, filename in unicode_fonts:

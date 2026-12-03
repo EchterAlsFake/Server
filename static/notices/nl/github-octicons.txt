@@ -1,0 +1,29 @@
+Vertaling. Originele Engelse tekst: /static/notices/github-octicons.txt
+
+GitHub-beeldmerk uit Primer Octicons
+Bron: https://raw.githubusercontent.com/primer/octicons/main/icons/mark-github-16.svg
+Gebruik van het GitHub-logo: https://brand.github.com/foundations/logo
+
+MIT License
+
+Copyright (c) 2026 GitHub Inc.
+
+Hierbij wordt kosteloos toestemming verleend aan eenieder die een kopie
+verkrijgt van deze software en bijbehorende documentatiebestanden (de "Software"),
+om zonder beperking over de Software te beschikken, met inbegrip van, maar niet
+beperkt tot, de rechten om kopieën van de Software te gebruiken, te kopiëren, te
+wijzigen, samen te voegen, te publiceren, te verspreiden, in sublicentie te geven
+en/of te verkopen, en om personen aan wie de Software wordt verstrekt toe te staan
+dit eveneens te doen, onder de volgende voorwaarden:
+
+De bovenstaande auteursrechtvermelding en deze toestemmingsvermelding moeten
+worden opgenomen in alle kopieën of wezenlijke delen van de Software.
+
+DE SOFTWARE WORDT GELEVERD "ZOALS DEZE IS" ("AS IS"), ZONDER ENIGE GARANTIE,
+UITDRUKKELIJK NOCH IMPLICIET, MET INBEGRIP VAN, MAAR NIET BEPERKT TOT, DE
+GARANTIES VAN VERKOOPBAARHEID, GESCHIKTHEID VOOR EEN BEPAALD DOEL EN HET NIET
+MAKEN VAN INBREUK. IN GEEN GEVAL ZIJN DE AUTEURS OF AUTEURSRECHTHEBBENDEN
+AANSPRAKELIJK VOOR ENIGE CLAIM, SCHADE OF ANDERE AANSPRAKELIJKHEID, HETZIJ UIT
+HOOFDE VAN EEN OVEREENKOMST, ONRECHTMATIGE DAAD OF ANDERSZINS, VOORTVLOEIEND
+UIT OF IN VERBAND MET DE SOFTWARE OF HET GEBRUIK OF ANDERE HANDELINGEN MET DE
+SOFTWARE.

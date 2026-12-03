@@ -1,0 +1,92 @@
+Vertaling. Originele Engelse tekst: /static/notices/payment-brands.txt
+
+BEELDMATERIAAL VAN BETAALMERKEN EN GEBRUIKSAANWIJZINGEN
+Gecontroleerd aan de hand van de openbare richtlijnen van de merkhouders op 24 oktober 2026.
+
+Het onderstaande beeldmateriaal wordt lokaal aangeboden, zonder afbeeldingsverzoeken
+naar derden. Origineel beeldmateriaal, kleuren en beeldverhoudingen blijven behouden.
+Merken identificeren de genoemde betaalprovider of cryptovaluta; ze impliceren geen
+sponsoring, aanbeveling, verbondenheid, gegarandeerde acceptatie of een werkende
+productie-checkout. De Patreon- en kaartroutes op de website zijn testvoorbeelden.
+Externe diensten kunnen alsnog geld afschrijven.
+
+Deze aantekeningen dienen als naamsvermelding en herkomstinformatie, niet als een
+algemene merklicentie. De actuele merkrichtlijnen van elke merkhouder en de
+toepasselijke overeenkomst met de provider zijn bepalend.
+
+Google Pay
+Eigenaar: Google LLC. Google Pay is een handelsmerk van Google LLC.
+Officieel bestand: Google Pay Acceptance mark (geen API-betaalknop).
+https://developers.google.com/static/pay/api/download-assets/Google-Pay-Acceptance.zip
+Gebruik: https://developers.google.com/pay/api/web/guides/brand-guidelines
+Gebruikt als statische aanduiding voor een mogelijke betaalmethode via een externe
+provider, niet als een knop die pretendeert de Google Pay API aan te roepen.
+
+Apple Pay
+Eigenaar: Apple Inc. Apple en Apple Pay zijn handelsmerken van Apple Inc.
+Officieel beeldmateriaal: Apple Pay Mark, SVG geleverd door Apple.
+https://developer.apple.com/apple-pay/marketing/Apple-Pay-Mark.zip
+Gebruik: https://developer.apple.com/apple-pay/marketing/
+Laat het geleverde beeldmerk ongewijzigd en behoud de vrije ruimte eromheen. Dit is
+geen native Apple Pay-betaalknop. De daadwerkelijke beschikbaarheid wordt bepaald
+door de provider.
+
+Patreon
+Eigenaar: Patreon, Inc.
+Officieel beeldmateriaal: Patreon Symbol.
+https://c14.patreon.com/thumbnail_Patreon_Symbol_6fff9723d3.png
+Gebruik: https://www.patreon.com/brand
+https://support.patreon.com/hc/en-gb/articles/216539323-Use-Patreon-s-logo-to-promote-my-Patreon
+Gebruikt om de Patreon Shop van het project te identificeren en ernaar te verwijzen.
+De doorverwijzing vanaf de website is een testvoorbeeld; doe geen aankoop en maak
+geen geld over tijdens het testen.
+
+NOWPayments
+Eigenaar: NOWPayments / de toepasselijke rechthebbende van NOWPayments.
+Officieel beeldmateriaal: https://nowpayments.io/images/logo/logo.svg
+Dienst en ondersteunde valuta's: https://nowpayments.io/
+https://nowpayments.io/supported-coins
+De dienst adverteert momenteel met ondersteuning voor meer dan 350 cryptovaluta's.
+Dit betreft de algemene catalogus van de provider, geen garantie dat elke munt bij
+elke checkout beschikbaar is. Het beeldmerk identificeert de betaalprovider en vormt
+geen aanbeveling van Porn Fetch.
+
+Bitcoin
+Beeldmateriaal: https://bitcoin.design/assets/images/guide/getting-started/visual-language/bitcoin-symbol.svg
+Het Bitcoin-symbool heeft geen centrale merkautoriteit. Achtergrond over herkomst en hergebruik:
+https://bitcoin.design/guide/getting-started/visual-language/
+Het bronbestand wordt ongewijzigd gebruikt om Bitcoin te identificeren.
+
+Ethereum
+Officieel beeldmateriaal: https://ethereum.org/images/assets/svgs/eth-diamond-purple.svg
+Bron en merkbestanden: https://ethereum.org/assets/
+Ongewijzigd gebruikt om Ethereum te identificeren. Rechten op merken van derden blijven voorbehouden.
+
+Solana
+Eigenaar: Solana Foundation.
+Officieel beeldmateriaal: https://solana.com/src/img/branding/solanaLogoMark.svg
+Gebruik: https://solana.com/branding
+Het ongewijzigde beeldmerk identificeert Solana. Er wordt geen band met of aanbeveling
+door de Foundation geclaimd; het logo wordt niet opgenomen in de identiteit of
+merchandise van de site.
+
+Litecoin
+Officieel beeldmateriaal: https://download.litecoin.org/branding/v2/Litecoin-Logo-v2.svg
+Bron: https://download.litecoin.org/branding/v2/
+Bronnen: https://litecoin.com/resources
+Ongewijzigd gebruikt om Litecoin te identificeren. Rechten op merken van derden blijven voorbehouden.
+
+Visa en Mastercard
+Alleen tekstvermeldingen; hun logo's zijn niet opgenomen in deze testconfiguratie.
+Openbare logoregels beperken het gebruik tot goedgekeurde partners/winkeliers en
+toepasselijke geaccepteerde betaalmerken. Een naamsvermelding is geen bewijs van
+dergelijke goedkeuring. Controleer de acceptatie-/merktoestemming voor winkeliers en
+gebruik goedgekeurd beeldmateriaal voordat acceptatiemerken worden toegevoegd.
+Visa: https://brand.visa.com/
+Mastercard: https://www.mastercard.com/brandcenter/us/en/faq.html
+Mastercard: https://www.mastercard.com/brandcenter/us/en/brand-requirements/mastercard.html
+
+Generiek creditcardpictogram: Lucide, ISC License.
+Bron: https://github.com/lucide-icons/lucide/blob/main/icons/credit-card.svg
+Licentie: /static/notices/lucide.txt (inclusief auteursrecht- en toestemmingsvermelding).
+Lijnkleur en viewport aangepast aan de acceptatietegel. Dit pictogram identificeert geen enkel kaartnetwerk.

@@ -1,0 +1,56 @@
+Vertaling. Originele Engelse tekst: /static/notices/platform-icons.txt
+
+Platformbeeldmateriaal en merkvermeldingen
+Bronnen en gebruiksrichtlijnen gecontroleerd op: 24 oktober 2026
+
+Windows: Lucide-illustratie app-window (niet het Windows-logo).
+macOS: Lucide-illustratie laptop (geen Apple-logo of productweergave).
+iOS: Lucide-illustratie smartphone (geen Apple-logo of productweergave).
+CLI: Lucide-illustratie terminal.
+Bron: https://github.com/lucide-icons/lucide
+Vastgelegde revisie: 7faf87628a1ad6175975bc595344337ce14a7db4
+Bronbestanden: icons/app-window.svg, icons/laptop.svg, icons/smartphone.svg,
+icons/terminal.svg. Lijnkleur (stroke) gewijzigd van currentColor naar #f1efeb voor
+lokale SVG-weergave. ISC License; van Feather afgeleide pictogrammen vallen ook onder
+de MIT License.
+Volledige kennisgevingen: /static/notices/lucide.txt
+
+Linux: Tux, origineel beeldmateriaal door Larry Ewing, opnieuw in vector geïllustreerd
+door Garrett LeSage, verfijnd en opgeschoond door IFo Hancroft. Ongewijzigd gebruikt.
+Bron: https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/logo.svg
+Toestemming: https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/COPYING-logo
+Lokale toestemmingsvermelding: /static/notices/tux.txt
+Repository van de maker: https://github.com/garrett/Tux
+
+Android: ongewijzigd groen robotkopje uit de Android-merkrichtlijnen.
+Bron: https://developer.android.com/static/images/brand/android-head_flat.svg
+De Android-robot is gereproduceerd of aangepast op basis van werk dat door Google is
+gemaakt en gedeeld, en wordt gebruikt volgens de voorwaarden van de Creative Commons
+3.0 Attribution License: https://creativecommons.org/licenses/by/3.0/
+Richtlijnen: https://developer.android.com/distribute/marketing-tools/brand-guidelines
+https://partnermarketinghub.withgoogle.com/brands/android/legal-and-trademarks/
+De Creative Commons-toestemming voor de robot staat los van toestemming voor andere
+logo's, woordmerken, winkelbadges en merkbestanden van Google.
+
+Merkvermeldingen
+----------------
+Windows is een handelsmerk van de Microsoft-bedrijvengroep.
+Apple, macOS en iPhone zijn handelsmerken van Apple Inc., geregistreerd in de VS
+en andere landen en regio's. IOS is een handelsmerk of geregistreerd handelsmerk van
+Cisco in de VS en andere landen; Apple gebruikt het onder licentie.
+Android is een handelsmerk van Google LLC.
+Linux is het geregistreerde handelsmerk van Linus Torvalds in de VS en andere landen.
+
+Platformnamen geven compatibiliteit aan. Deze illustraties duiden niet op certificering,
+sponsoring of aanbeveling van Porn Fetch door een platformleverancier.
+Voor merkafbeeldingen van Apple en Microsoft is toestemming vereist op grond van hun
+respectieve richtlijnen, daarom gebruiken de platformkaarten neutrale Lucide-illustraties.
+Deze platformpictogrammenset bevat geen Apple-, Finder-, iOS- of Windows-logo.
+Voor bestaand beeldmateriaal voor betaalacceptatie gelden afzonderlijke vermeldingen in
+payment-brands.txt.
+
+Officiële richtlijnen:
+https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html
+https://www.apple.com/legal/intellectual-property/trademark/appletmlist.html
+https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+https://www.linuxfoundation.org/legal/the-linux-mark

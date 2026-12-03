@@ -1,0 +1,22 @@
+Vertaling. Originele Engelse tekst: /static/notices/tux.txt
+
+Dit is de kleurenversie van het momenteel onofficiële Linux-logo
+("momenteel onofficieel" betekent enkel dat er geen papierwerk is geweest
+en dat ik het nog niet echt heb aangekondigd). Het is gemaakt door Larry Ewing
+en is vrij te gebruiken, zolang je Larry als de oorspronkelijke maker vermeldt.
+
+Merk op dat er zwart-witversies beschikbaar zijn die beter naar kleinere
+formaten schalen en geschikter zijn voor briefhoofden of waar je het ook
+voor wilt gebruiken: bekijk voor het volledige overzicht van logo's
+Larry's webpagina:
+
+	https://www.isc.tamu.edu/~lewing/linux/
+
+De SVG-versie is opnieuw in vector geïllustreerd door Garrett LeSage en
+verfijnd en opgeschoond door IFo Hancroft. Deze is ook vrij te gebruiken,
+zolang je Larry, Garrett en IFo zoals hierboven vermeldt.
+
+Er zijn ook zwart-wit- en geïnverteerde vectorversies beschikbaar in
+Garretts repository:
+
+	https://github.com/garrett/Tux

@@ -138,8 +138,13 @@ class SEOTests(ServerTestCase):
         locations = [item.text for item in root.findall("s:url/s:loc", namespace)]
         self.assertEqual(len(locations), len(set(locations)))
         for provider in GUIDES:
-            for prefix in ("", "/de", "/es", "/hi", "/zh-hans"):
+            for prefix in ("", "/de", "/es", "/fr", "/nl", "/pt-br", "/hi", "/bn", "/zh-hans"):
                 self.assertIn(self.origin + prefix + guide_path(provider), locations)
+        for legal_path in ("/impress", "/privacy_policy", "/terms"):
+            for prefix in ("", "/de", "/es", "/hi", "/zh-hans"):
+                self.assertIn(self.origin + prefix + legal_path, locations)
+            for prefix in ("/nl", "/bn", "/fr", "/pt-br"):
+                self.assertNotIn(self.origin + prefix + legal_path, locations)
         page_titles = {}
         page_descriptions = {}
         for url in locations:
@@ -198,7 +203,7 @@ class SEOTests(ServerTestCase):
             "/download/cli": ("CLI", "terminal"),
         }
         hub = Page(self.get("/download").text)
-        for prefix in ("", "/es"):
+        for prefix in ("", "/es", "/nl", "/bn", "/fr", "/pt-br"):
             for path, (heading, detail) in expectations.items():
                 with self.subTest(path=prefix + path):
                     page = Page(self.get(prefix + path + "?channel=beta").text)
@@ -207,18 +212,25 @@ class SEOTests(ServerTestCase):
                     self.assertIn(path, hub.links)
                     if not prefix:
                         self.assertIn(heading, page.h1s[0])
-                    self.assertIn(detail.lower(), page.meta["description"].lower())
+                        self.assertIn(detail.lower(), page.meta["description"].lower())
+                    else:
+                        self.assertTrue(page.meta["description"].strip())
+                        if detail != "terminal" or prefix != "/bn":
+                            self.assertIn(detail.lower(), page.meta["description"].lower())
 
     def test_every_localized_guide_has_translated_content_and_reciprocal_seo(self):
         from pf_server.website_locale import catalog_for
 
-        locales = {"de": "de", "es": "es", "hi": "hi", "zh-hans": "zh-Hans"}
+        locales = {
+            "de": "de", "es": "es", "fr": "fr", "nl": "nl",
+            "pt-br": "pt-BR", "hi": "hi", "bn": "bn", "zh-hans": "zh-Hans",
+        }
         hub_html = {code: self.get(f"/{code}/guides").text for code in locales}
         hubs = {code: Page(html) for code, html in hub_html.items()}
         homes = {code: Page(self.get(f"/{code}/").text) for code in locales}
         for provider, guide in GUIDES.items():
             path = guide_path(provider)
-            english = Page(self.get(path, headers={"Accept-Language": "de,es,hi,zh-Hans"}).text)
+            english = Page(self.get(path, headers={"Accept-Language": "de,es,fr,nl,pt-BR,hi,bn,zh-Hans"}).text)
             self.assertEqual(english.language, "en")
             self.assertEqual(english.alternates, {
                 "en": self.origin + path, "x-default": self.origin + path,
@@ -414,6 +426,27 @@ class SEOTests(ServerTestCase):
             html = self.get(guide_path("xvideos")).text
             self.assertIn("No Android APK is currently listed", html)
             self.assertIn("No iPhone IPA is currently listed", html)
+
+    def test_excluded_legal_pages_omit_new_locales_and_use_fallback_links(self):
+        excluded_paths = ("/impress", "/privacy_policy", "/terms")
+        new_locales = ("nl", "bn", "fr", "pt-br")
+        new_tags = {"nl", "bn", "fr", "pt-BR"}
+        expected_tags = {"en", "de", "es", "hi", "zh-Hans", "x-default"}
+        for path in excluded_paths:
+            for locale in new_locales:
+                with self.subTest(path=path, locale=locale):
+                    self.assertEqual(self.get(f"/{locale}{path}").status_code, 404)
+            page = Page(self.get(path).text)
+            self.assertEqual(set(page.alternates), expected_tags)
+            self.assertFalse(new_tags & set(page.alternates))
+            for locale in new_locales:
+                self.assertNotIn(f"/{locale}{path}", page.links)
+        for locale in new_locales:
+            home_html = self.get(f"/{locale}/").text
+            for path in excluded_paths:
+                with self.subTest(locale=locale, fallback_link=path):
+                    self.assertIn(f'href="{path}" hreflang="en" data-language-fallback', home_html)
+                    self.assertNotIn(f'href="/{locale}{path}"', home_html)
 
     def test_legal_pages_have_one_heading_and_transparency_redirect_works(self):
         for path in ("/privacy_policy", "/terms"):

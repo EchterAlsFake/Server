@@ -1,0 +1,71 @@
+Traduction. Texte original en anglais : /static/notices/payment-brands.txt
+
+ÉLÉMENTS GRAPHIQUES DES MARQUES DE PAIEMENT ET NOTES D’UTILISATION
+Vérifié par rapport aux directives publiques des titulaires le 24 octobre 2026.
+
+Les éléments graphiques ci-dessous sont servis localement, sans requêtes d’images tierces. Les visuels, couleurs et proportions d’origine sont conservés. Les marques identifient le prestataire de paiement ou la cryptomonnaie référencés ; elles n’impliquent aucun parrainage, aucune approbation, aucune affiliation, aucune garantie d’acceptation ni un tunnel de paiement fonctionnel en production. Les parcours Patreon et carte bancaire du site sont des aperçus de test. Les services externes peuvent néanmoins encaisser des fonds.
+
+Les présentes notes constituent une attribution et une mention de provenance, et non une licence générale de marque. Les exigences de marque en vigueur de chaque titulaire et le contrat de prestataire applicable prévalent.
+
+Google Pay
+Titulaire : Google LLC. Google Pay est une marque de Google LLC.
+Ressource officielle : marque d’acceptation Google Pay (et non un bouton de paiement API).
+https://developers.google.com/static/pay/api/download-assets/Google-Pay-Acceptance.zip
+Utilisation : https://developers.google.com/pay/api/web/guides/brand-guidelines
+Utilisée comme identifiant statique d’un éventuel moyen de paiement via un prestataire tiers, et non comme un bouton prétendant invoquer l’API Google Pay.
+
+Apple Pay
+Titulaire : Apple Inc. Apple et Apple Pay sont des marques d’Apple Inc.
+Visuel officiel : Apple Pay Mark, SVG fourni par Apple.
+https://developer.apple.com/apple-pay/marketing/Apple-Pay-Mark.zip
+Utilisation : https://developer.apple.com/apple-pay/marketing/
+Conserver la marque fournie sans modification et préserver la zone de protection. Il ne s’agit pas d’un bouton de paiement natif Apple Pay. La disponibilité effective est déterminée par le prestataire.
+
+Patreon
+Titulaire : Patreon, Inc.
+Visuel officiel : Patreon Symbol.
+https://c14.patreon.com/thumbnail_Patreon_Symbol_6fff9723d3.png
+Utilisation : https://www.patreon.com/brand
+https://support.patreon.com/hc/en-gb/articles/216539323-Use-Patreon-s-logo-to-promote-my-Patreon
+Utilisé pour identifier la boutique Patreon du projet et y renvoyer. La redirection depuis le site est un aperçu de test ; n’effectuez aucun achat et n’envoyez pas d’argent pendant les tests.
+
+NOWPayments
+Titulaire : NOWPayments / le titulaire des droits NOWPayments applicable.
+Visuel officiel : https://nowpayments.io/images/logo/logo.svg
+Service et devises prises en charge : https://nowpayments.io/
+https://nowpayments.io/supported-coins
+Le service annonce actuellement la prise en charge de plus de 350 cryptomonnaies. Il s’agit du catalogue global du prestataire, et non d’une garantie que chaque devise est disponible lors de chaque paiement. La marque identifie le prestataire de paiement, et non une approbation de Porn Fetch.
+
+Bitcoin
+Visuel : https://bitcoin.design/assets/images/guide/getting-started/visual-language/bitcoin-symbol.svg
+Le symbole Bitcoin ne dépend d’aucune autorité de marque centrale. Origine et contexte de réutilisation :
+https://bitcoin.design/guide/getting-started/visual-language/
+Le visuel source est utilisé sans modification pour identifier Bitcoin.
+
+Ethereum
+Visuel officiel : https://ethereum.org/images/assets/svgs/eth-diamond-purple.svg
+Source et ressources de marque : https://ethereum.org/assets/
+Utilisé sans modification pour identifier Ethereum. Les droits relatifs aux marques tierces sont conservés.
+
+Solana
+Titulaire : Solana Foundation.
+Visuel officiel : https://solana.com/src/img/branding/solanaLogoMark.svg
+Utilisation : https://solana.com/branding
+La marque non modifiée identifie Solana. Aucun lien ni aucune approbation de la Foundation n’est revendiqué ; le logo n’est pas intégré à l’identité du site ni à des produits dérivés.
+
+Litecoin
+Visuel officiel : https://download.litecoin.org/branding/v2/Litecoin-Logo-v2.svg
+Source : https://download.litecoin.org/branding/v2/
+Ressources : https://litecoin.com/resources
+Utilisé sans modification pour identifier Litecoin. Les droits relatifs aux marques tierces sont conservés.
+
+Visa et Mastercard
+Références textuelles uniquement ; leurs logos ne sont pas inclus dans cette configuration de test. Les règles publiques d’utilisation des logos limitent leur usage aux partenaires/commerçants agréés et aux marques de paiement effectivement acceptées. Une attribution ne constitue pas une preuve d’un tel agrément. Vérifiez l’acceptation commerçant / l’autorisation de marque et utilisez les visuels approuvés avant d’ajouter des marques d’acceptation.
+Visa : https://brand.visa.com/
+Mastercard : https://www.mastercard.com/brandcenter/us/en/faq.html
+Mastercard : https://www.mastercard.com/brandcenter/us/en/brand-requirements/mastercard.html
+
+Icône générique de carte bancaire : Lucide, licence ISC.
+Source : https://github.com/lucide-icons/lucide/blob/main/icons/credit-card.svg
+Licence : /static/notices/lucide.txt (mentions de droit d’auteur et d’autorisation incluses).
+La couleur du trait et le cadre d’affichage ont été adaptés à la vignette d’acceptation. Cette icône n’identifie aucun réseau de cartes.

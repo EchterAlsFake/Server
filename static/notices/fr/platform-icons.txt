@@ -1,0 +1,54 @@
+Traduction. Texte original en anglais : /static/notices/platform-icons.txt
+
+Visuels des plateformes et mentions de marques
+Sources et directives d’utilisation vérifiées le : 24 octobre 2026
+
+Windows : illustration app-window de Lucide (et non le logo Windows).
+macOS : illustration laptop de Lucide (et non un logo ou un rendu de produit Apple).
+iOS : illustration smartphone de Lucide (et non un logo ou un rendu de produit Apple).
+CLI : illustration terminal de Lucide.
+Source : https://github.com/lucide-icons/lucide
+Révision épinglée : 7faf87628a1ad6175975bc595344337ce14a7db4
+Fichiers sources : icons/app-window.svg, icons/laptop.svg, icons/smartphone.svg,
+icons/terminal.svg. Couleur de trait modifiée de currentColor à #f1efeb pour le rendu
+local des images SVG. Licence ISC ; les icônes dérivées de Feather portent également la licence MIT.
+Mentions complètes : /static/notices/lucide.txt
+
+Linux : Tux, illustration originale de Larry Ewing, vectorisée par
+Garrett LeSage, affinée et nettoyée par IFo Hancroft. Utilisée sans modification.
+Source : https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/logo.svg
+Autorisation : https://github.com/torvalds/linux/blob/5b0764a53235d3c77e1ed674e836e1b3fe1a4b1f/Documentation/images/COPYING-logo
+Mention d’autorisation locale : /static/notices/tux.txt
+Dépôt de l’artiste : https://github.com/garrett/Tux
+
+Android : tête de robot verte non modifiée issue des directives de marque Android.
+Source : https://developer.android.com/static/images/brand/android-head_flat.svg
+Le robot Android est reproduit ou modifié à partir d’une œuvre créée et partagée par
+Google et utilisé selon les conditions décrites dans la licence Creative Commons 3.0
+Attribution : https://creativecommons.org/licenses/by/3.0/
+Directives : https://developer.android.com/distribute/marketing-tools/brand-guidelines
+https://partnermarketinghub.withgoogle.com/brands/android/legal-and-trademarks/
+L’autorisation Creative Commons du robot est distincte de toute autorisation relative aux autres
+logos, logotypes, badges de boutique et éléments de marque de Google.
+
+Mentions de marques
+-------------------
+Windows est une marque du groupe de sociétés Microsoft.
+Apple, macOS et iPhone sont des marques d’Apple Inc., déposées aux États-Unis
+et dans d’autres pays et régions. IOS est une marque ou une marque déposée de
+Cisco aux États-Unis et dans d’autres pays ; Apple l’utilise sous licence.
+Android est une marque de Google LLC.
+Linux est la marque déposée de Linus Torvalds aux États-Unis et dans d’autres pays.
+
+Les noms de plateformes indiquent la compatibilité. Ces illustrations ne signifient pas
+une certification, un parrainage ou une approbation de Porn Fetch par un éditeur de plateforme.
+Les visuels de marque d’Apple et de Microsoft nécessitent une autorisation selon leurs directives
+respectives ; les cartes de plateformes utilisent donc des illustrations neutres de Lucide à la place.
+Aucun logo Apple, Finder, iOS ou Windows n’est fourni par ce jeu d’icônes de plateformes.
+Les visuels d’acceptation de paiement existants font l’objet de mentions distinctes dans payment-brands.txt.
+
+Directives officielles :
+https://www.apple.com/legal/intellectual-property/guidelinesfor3rdparties.html
+https://www.apple.com/legal/intellectual-property/trademark/appletmlist.html
+https://www.microsoft.com/en-us/legal/intellectualproperty/trademarks
+https://www.linuxfoundation.org/legal/the-linux-mark

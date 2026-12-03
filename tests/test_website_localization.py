@@ -97,47 +97,52 @@ class LocalizedWebsiteTests(ServerTestCase):
     def test_paywarp_preserves_locale_through_form_and_provider_return(self):
         from pf_server import paywarp_service
 
-        self.client.post("/hi/confirm-age", data={"adult_confirmed": "yes"})
-        select = self.client.post("/hi/checkout/start", json={
-            "payment_method": "paywarp", "age_terms_accepted": True,
-            "refund_method_accepted": True, "test_acknowledged": True,
-            "offer_digest": self.offer_digest(),
-        })
-        self.assertEqual(select.json["next"], "/hi/buy_paywarp")
-        page = self.client.get(select.json["next"])
-        self.assertIn(catalog_for("hi")[IMMEDIATE_EN], unescape(page.text))
-        form = {"delivery_email": "buyer@example.com", "withdrawal_accepted": "yes"}
+        for locale in ("hi", "nl", "bn", "fr", "pt-br"):
+            with self.subTest(locale=locale):
+                prefix = "/" + locale
+                self.client.post(prefix + "/confirm-age", data={"adult_confirmed": "yes"})
+                select = self.client.post(prefix + "/checkout/start", json={
+                    "payment_method": "paywarp", "age_terms_accepted": True,
+                    "refund_method_accepted": True, "test_acknowledged": True,
+                    "offer_digest": self.offer_digest(),
+                })
+                self.assertEqual(select.json["next"], prefix + "/buy_paywarp")
+                page = self.client.get(select.json["next"])
+                self.assertIn(catalog_for(locale)[IMMEDIATE_EN], unescape(page.text))
+                form = {"delivery_email": "buyer@example.com", "withdrawal_accepted": "yes"}
 
-        def fake_provider(_method, _path, *, json, **_kwargs):
-            self.assertIn("/hi/buy_success?", json["return_url"])
-            return dict(id="pl_payment_test", checkout_url="https://paywarp.app/pay/test",
-                        amount=json["amount_minor"], currency=json["currency"],
-                        reference=json["reference"], status="pending")
+                def fake_provider(_method, _path, *, json, _prefix=prefix, **_kwargs):
+                    self.assertIn(_prefix + "/buy_success?", json["return_url"])
+                    return dict(id="pl_payment_test", checkout_url="https://paywarp.app/pay/test",
+                                amount=json["amount_minor"], currency=json["currency"],
+                                reference=json["reference"], status="pending")
 
-        with patch("pf_server.keygen_service.verify_lifetime_policy"), patch.object(
-            paywarp_service, "api", side_effect=fake_provider,
-        ) as api:
-            missing = self.client.post("/hi/create-paywarp-payment", data=form | {"withdrawal_accepted": ""})
-            self.assertEqual(missing.status_code, 400)
-            api.assert_not_called()
-            redirect = self.client.post("/hi/create-paywarp-payment", data=form)
-        self.assertEqual(redirect.status_code, 303)
-        self.assertTrue(redirect.location.startswith("/hi/buy_success?"))
+                with patch("pf_server.keygen_service.verify_lifetime_policy"), patch.object(
+                    paywarp_service, "api", side_effect=fake_provider,
+                ) as api:
+                    missing = self.client.post(prefix + "/create-paywarp-payment", data=form | {"withdrawal_accepted": ""})
+                    self.assertEqual(missing.status_code, 400)
+                    api.assert_not_called()
+                    redirect = self.client.post(prefix + "/create-paywarp-payment", data=form)
+                self.assertEqual(redirect.status_code, 303)
+                self.assertTrue(redirect.location.startswith(prefix + "/buy_success?"))
 
     def test_withdrawal_receipt_contains_the_declaration_shown_in_preview(self):
-        prefix = "/zh-hans/withdrawal"
-        catalog = catalog_for("zh-hans")
-        preview = self.client.post(prefix + "/preview", data={
-            "name": "Example buyer", "email": "buyer@example.com", "contract": "Order 123",
-        })
-        self.assertEqual(preview.status_code, 200)
-        self.assertIn(catalog[STATEMENT], preview.text)
-        draft = re.search(r'name="draft" value="([^"]+)"', preview.text).group(1)
-        with patch("pf_server.withdrawal_service.deliver_received"):
-            confirmation = self.client.post(prefix + "/confirm", data={"draft": draft, "confirm": "withdraw"})
-        self.assertEqual(confirmation.status_code, 200)
-        receipt = self.client.post(prefix + "/receipt", data={"draft": draft})
-        self.assertIn(catalog[STATEMENT], receipt.get_data(as_text=True))
+        for locale in ("zh-hans", "nl", "bn", "fr", "pt-br"):
+            with self.subTest(locale=locale):
+                prefix = f"/{locale}/withdrawal"
+                catalog = catalog_for(locale)
+                preview = self.client.post(prefix + "/preview", data={
+                    "name": "Example buyer", "email": "buyer@example.com", "contract": "Order 123",
+                })
+                self.assertEqual(preview.status_code, 200)
+                self.assertIn(catalog[STATEMENT], preview.text)
+                draft = re.search(r'name="draft" value="([^"]+)"', preview.text).group(1)
+                with patch("pf_server.withdrawal_service.deliver_received"):
+                    confirmation = self.client.post(prefix + "/confirm", data={"draft": draft, "confirm": "withdraw"})
+                self.assertEqual(confirmation.status_code, 200)
+                receipt = self.client.post(prefix + "/receipt", data={"draft": draft})
+                self.assertIn(catalog[STATEMENT], receipt.get_data(as_text=True))
 
     def test_localized_checkout_uses_existing_tor_guard(self):
         self.mock_tor_lookup.return_value = "tor"
@@ -199,3 +204,22 @@ class LocalizedWebsiteTests(ServerTestCase):
         with self.client.get("/de/transparency") as response:
             self.assertEqual(response.status_code, 301)
             self.assertEqual(response.location, "https://docs.echteralsfake.me/transparency/")
+
+    def test_bengali_pdf_embeds_bengali_and_latin_fonts(self):
+        invoice = build_simulated_invoice()
+        with main.app.app_context(), use_language("bn"):
+            pdf_bytes = render_invoice_pdf(invoice)
+        self.assertTrue(pdf_bytes.startswith(b"%PDF"))
+        self.assertIn(b"NotoSansBengali", pdf_bytes)
+        self.assertIn(b"NotoSans", pdf_bytes)
+
+    def test_caption_tracks_and_static_notices_exist_for_every_locale(self):
+        notice_files = ("github-octicons.txt", "lucide.txt", "payment-brands.txt", "platform-icons.txt", "tux.txt")
+        for locale in LANGUAGES:
+            vtt = Path("static/media/captions") / f"product-tour-{locale}.vtt"
+            self.assertTrue(vtt.is_file(), f"Missing caption track {vtt}")
+            self.assertTrue(vtt.read_text(encoding="utf-8").startswith("WEBVTT"))
+            prefix = "" if locale == "en" else f"/{locale}"
+            for filename in notice_files:
+                response = self.client.get(f"{prefix}/static/notices/{filename}")
+                self.assertEqual(response.status_code, 200, f"{prefix}/static/notices/{filename}")

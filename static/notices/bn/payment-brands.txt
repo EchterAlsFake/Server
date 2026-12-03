@@ -1,0 +1,73 @@
+অনুবাদ। মূল ইংরেজি পাঠ্য: /static/notices/payment-brands.txt
+
+পেমেন্ট ব্র্যান্ড আর্টওয়ার্ক এবং ব্যবহারবিধি সংক্রান্ত টীকা
+২৪ অক্টোবর ২০২৬ তারিখে সংশ্লিষ্ট স্বত্বাধিকারীদের প্রকাশ্য নির্দেশিকা অনুযায়ী পর্যালোচিত।
+
+নিম্নলিখিত আর্টওয়ার্কগুলো কোনো তৃতীয় পক্ষের ছবির অনুরোধ ছাড়াই স্থানীয়ভাবে পরিবেশন করা হয়। মূল আর্টওয়ার্ক, রং এবং অ্যাসপেক্ট রেশিও অপরিবর্তিত রাখা হয়েছে। চিহ্নগুলো সংশ্লিষ্ট পেমেন্ট সেবাদাতা বা ক্রিপ্টোকারেন্সিকে নির্দেশ করে; এগুলো পৃষ্ঠপোষকতা, অনুমোদন, সংযুক্তি, নিশ্চিত গ্রহণযোগ্যতা বা চালু প্রোডাকশন চেকআউট নির্দেশ করে না। ওয়েবসাইটের Patreon এবং কার্ড রুটগুলো পরীক্ষামূলক পূর্বরূপ (test preview)। বহিরাগত সেবাগুলো তবুও অর্থ গ্রহণ করতে পারে।
+
+এই টীকাগুলো কেবল কৃতিত্বস্বীকার ও উৎস নির্দেশ করে, কোনো সার্বিক ট্রেডমার্ক লাইসেন্স নয়।
+প্রতিটি স্বত্বাধিকারীর বর্তমান ব্র্যান্ড শর্তাবলি এবং প্রযোজ্য সেবাদাতার চুক্তি প্রাধান্য পাবে।
+
+Google Pay
+স্বত্বাধিকারী: Google LLC। Google Pay হলো Google LLC-এর একটি ট্রেডমার্ক।
+অফিশিয়াল অ্যাসেট: Google Pay Acceptance চিহ্ন (কোনো API পেমেন্ট বোতাম নয়)।
+https://developers.google.com/static/pay/api/download-assets/Google-Pay-Acceptance.zip
+ব্যবহারবিধি: https://developers.google.com/pay/api/web/guides/brand-guidelines
+একটি সম্ভাব্য তৃতীয় পক্ষের পেমেন্ট পদ্ধতির স্থির পরিচিতি হিসেবে ব্যবহৃত হয়েছে, Google Pay API চালু করার দাবিকারী কোনো বোতাম হিসেবে নয়।
+
+Apple Pay
+স্বত্বাধিকারী: Apple Inc.। Apple এবং Apple Pay হলো Apple Inc.-এর ট্রেডমার্ক।
+অফিশিয়াল আর্টওয়ার্ক: Apple Pay Mark, Apple কর্তৃক সরবরাহকৃত SVG।
+https://developer.apple.com/apple-pay/marketing/Apple-Pay-Mark.zip
+ব্যবহারবিধি: https://developer.apple.com/apple-pay/marketing/
+সরবরাহকৃত চিহ্নটি অপরিবর্তিত রাখুন এবং চারপাশে পর্যাপ্ত ফাঁকা স্থান বজায় রাখুন। এটি কোনো নেটিভ Apple Pay পেমেন্ট বোতাম নয়। প্রকৃত প্রাপ্যতা সেবাদাতা কর্তৃক নির্ধারিত হয়।
+
+Patreon
+স্বত্বাধিকারী: Patreon, Inc.।
+অফিশিয়াল আর্টওয়ার্ক: Patreon Symbol।
+https://c14.patreon.com/thumbnail_Patreon_Symbol_6fff9723d3.png
+ব্যবহারবিধি: https://www.patreon.com/brand
+https://support.patreon.com/hc/en-gb/articles/216539323-Use-Patreon-s-logo-to-promote-my-Patreon
+প্রকল্পের Patreon Shop চিহ্নিত করতে এবং লিঙ্ক দিতে ব্যবহৃত হয়েছে। ওয়েবসাইটের হ্যান্ডঅফটি একটি পরীক্ষামূলক পূর্বরূপ; পরীক্ষার সময় কোনো ক্রয় করবেন না বা অর্থ পাঠাবেন না।
+
+NOWPayments
+স্বত্বাধিকারী: NOWPayments / প্রযোজ্য NOWPayments স্বত্বাধিকারী।
+অফিশিয়াল আর্টওয়ার্ক: https://nowpayments.io/images/logo/logo.svg
+সেবা ও সমর্থিত মুদ্রাসমূহ: https://nowpayments.io/
+https://nowpayments.io/supported-coins
+সেবাটি বর্তমানে ৩৫০টিরও বেশি ক্রিপ্টোকারেন্সির সমর্থনের বিজ্ঞাপন দেয়। এটি সেবাদাতার সামগ্রিক তালিকা, প্রতিটি চেকআউটে প্রতিটি কয়েন উপলব্ধ থাকার নিশ্চয়তা নয়। এই চিহ্নটি পেমেন্ট সেবাদাতাকে নির্দেশ করে, Porn Fetch-এর কোনো অনুমোদন নয়।
+
+Bitcoin
+আর্টওয়ার্ক: https://bitcoin.design/assets/images/guide/getting-started/visual-language/bitcoin-symbol.svg
+Bitcoin প্রতীকের কোনো কেন্দ্রীয় ব্র্যান্ড কর্তৃপক্ষ নেই। উৎস ও পুনর্ব্যবহারের পটভূমি:
+https://bitcoin.design/guide/getting-started/visual-language/
+Bitcoin চিহ্নিত করতে মূল আর্টওয়ার্কটি অপরিবর্তিতভাবে ব্যবহৃত হয়েছে।
+
+Ethereum
+অফিশিয়াল আর্টওয়ার্ক: https://ethereum.org/images/assets/svgs/eth-diamond-purple.svg
+উৎস ও ব্র্যান্ড অ্যাসেট: https://ethereum.org/assets/
+Ethereum চিহ্নিত করতে অপরিবর্তিতভাবে ব্যবহৃত হয়েছে। তৃতীয় পক্ষের চিহ্নগুলোর অধিকার সংরক্ষিত রয়েছে।
+
+Solana
+স্বত্বাধিকারী: Solana Foundation।
+অফিশিয়াল আর্টওয়ার্ক: https://solana.com/src/img/branding/solanaLogoMark.svg
+ব্যবহারবিধি: https://solana.com/branding
+অপরিবর্তিত চিহ্নটি Solana-কে নির্দেশ করে। Foundation-এর সাথে কোনো সংযোগ বা অনুমোদন দাবি করা হচ্ছে না; লোগোটি সাইটের পরিচিতি বা পণ্যের সাথে একত্রিত করা হয়নি।
+
+Litecoin
+অফিশিয়াল আর্টওয়ার্ক: https://download.litecoin.org/branding/v2/Litecoin-Logo-v2.svg
+উৎস: https://download.litecoin.org/branding/v2/
+রিসোর্স: https://litecoin.com/resources
+Litecoin চিহ্নিত করতে অপরিবর্তিতভাবে ব্যবহৃত হয়েছে। তৃতীয় পক্ষের চিহ্নগুলোর অধিকার সংরক্ষিত রয়েছে।
+
+Visa এবং Mastercard
+কেবল পাঠ্য উল্লেখ; এই পরীক্ষামূলক কনফিগারেশনে তাদের লোগো অন্তর্ভুক্ত নেই।
+প্রকাশ্য লোগো বিধিমালা অনুমোদিত অংশীদার/মার্চেন্ট এবং প্রযোজ্য স্বীকৃত পেমেন্ট ব্র্যান্ডগুলোর জন্য ব্যবহার সীমাবদ্ধ করে। কেবল কৃতিত্বস্বীকার এমন অনুমোদনের প্রমাণ নয়। গ্রহণযোগ্যতার চিহ্ন যুক্ত করার আগে মার্চেন্টের গ্রহণযোগ্যতা বা ব্র্যান্ডের অনুমতি নিশ্চিত করুন এবং অনুমোদিত আর্টওয়ার্ক ব্যবহার করুন।
+Visa: https://brand.visa.com/
+Mastercard: https://www.mastercard.com/brandcenter/us/en/faq.html
+Mastercard: https://www.mastercard.com/brandcenter/us/en/brand-requirements/mastercard.html
+
+সাধারণ ক্রেডিট-কার্ড আইকন: Lucide, ISC লাইসেন্স।
+উৎস: https://github.com/lucide-icons/lucide/blob/main/icons/credit-card.svg
+লাইসেন্স: /static/notices/lucide.txt (কপিরাইট ও অনুমতি বিজ্ঞপ্তি অন্তর্ভুক্ত)।
+গ্রহণযোগ্যতা টাইলটির সাথে সামঞ্জস্য রেখে স্ট্রোকের রং এবং ভিউপোর্ট পরিবর্তন করা হয়েছে। এই আইকনটি কোনো কার্ড নেটওয়ার্ককে নির্দেশ করে না।

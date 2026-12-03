@@ -11,7 +11,17 @@ from .website_locale import language, translate
 from .website_releases import latest_artifacts
 
 guides_bp = Blueprint("guides", __name__)
-GUIDE_DATE_FORMATS = {"en": "%d %B %Y", "de": "%d.%m.%Y", "es": "%d/%m/%Y", "hi": "%d/%m/%Y", "zh-hans": "%Y年%m月%d日"}
+GUIDE_DATE_FORMATS = {
+    "en": "%d %B %Y",
+    "de": "%d.%m.%Y",
+    "es": "%d/%m/%Y",
+    "fr": "%d/%m/%Y",
+    "nl": "%d-%m-%Y",
+    "pt-br": "%d/%m/%Y",
+    "hi": "%d/%m/%Y",
+    "bn": "%d/%m/%Y",
+    "zh-hans": "%Y年%m月%d日",
+}
 
 
 def localized_guides():
