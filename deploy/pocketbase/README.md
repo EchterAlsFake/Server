@@ -1,6 +1,6 @@
 # PocketBase error-log integration
 
-The current source accepts detailed, consented error reports. The updated hook, proxy configuration and `1793750400_full_error_reports.js` migration were deployed together on 8 November 2026. The previous contract accepted only 2,000-character messages in 4 KiB requests and removed URLs. The current public endpoint, `https://api.pornfetch.to/error_log`, was verified with a synthetic traceback above 4 KiB, including unchanged URL and Unicode text; that exact test record was removed afterward. See the [deployment record](../../docs/V39_DEPLOYMENT_2026-11-08.md).
+The current source accepts detailed, consented error reports. The updated hook, proxy configuration and `1793750400_full_error_reports.js` migration were deployed together on 8 November 2026. The previous contract accepted only 2,000-character messages in 4 KiB requests and removed URLs. The current public endpoint, `https://api.pornfetch.to/error_log`, was verified with a synthetic traceback above 4 KiB, including unchanged URL and Unicode text; that exact test record was removed afterward. The deployment record is available in the private MCP reference archive described in [AGENTS.md](../../AGENTS.md).
 
 Current production uses rootless Podman: `pocketbase.service` in the `pornfetch`
 user manager, loopback port 18090, hooks/migrations under that account's Quadlet
@@ -105,7 +105,7 @@ An atomic SQLite insertion trigger caps error_logs at 100,000 records. At capaci
 
 ## Manual diagnostic deletion
 
-Operator policy confirmed on 2026-10-31: remove diagnostic reports manually, preferably with each new published application version. There is no fixed retention period or automatic deletion job. This describes the intended practice, not a guarantee that every release has already triggered deletion. The unresolved retention assessment is recorded in `docs/LEGAL_REVIEW_2026-10-31.md`.
+Operator policy confirmed on 2026-10-31: remove diagnostic reports manually, preferably with each new published application version. There is no fixed retention period or automatic deletion job. This describes the intended practice, not a guarantee that every release has already triggered deletion. The unresolved retention assessment is available in the private MCP reference archive.
 
 Reports are database records in the `error_logs` collection, not individual text files. Use the existing protected PocketBase administration interface to delete the intended records. Do not delete the whole database or runtime directory as a substitute: it also holds the collection schema and administrative/authentication data. Review any exports, backups and restored copies separately so that deletion from the active collection is not mistaken for deletion from every copy. No production deletion was performed as part of this documentation update.
 
