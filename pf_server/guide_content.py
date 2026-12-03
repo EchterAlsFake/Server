@@ -1,6 +1,6 @@
 """Website guides checked against the local Porn Fetch app.
 
-See docs/SEO.md for the source checklist. Dates change only with editorial updates.
+See the private website notes for the source checklist. Dates change only with editorial updates.
 The ordering is editorial priority, not a measured market-share claim.
 """
 

@@ -138,7 +138,8 @@ Existing environments reference installed Python runtimes; preserve those runtim
 while any deployment or rollback environment still uses them.
 
 Optional Banxa lifetime-license checkout setup, token compatibility verification, delivery
-timer installation and rollback: [Onramp checkout operations](../docs/ONRAMP_CHECKOUT.md).
+timer installation and rollback are covered by the private PSP notes. See
+[agent instructions](../AGENTS.md) for the lookup.
 
 
 ### Optional crypto license email
@@ -166,8 +167,8 @@ updated checkout. Provider progress uses the existing NOWPayments API key/IPN
 secret and the existing encrypted Onramp tracking token; no additional provider
 credentials or progress timer are needed. Both crypto and card checkout keep a
 local recovery/progress tab open while the provider runs in another tab.
-See [live customer progress](../docs/ONRAMP_CHECKOUT.md#live-customer-progress) for
-status semantics, polling limits and the receipt-verification boundary.
+See the private PSP notes for status semantics, polling limits and the
+receipt-verification boundary.
 
 
 ## Product website downloads and canonical host
@@ -191,8 +192,8 @@ The webhook now commits authenticated final receipts before responding, and
 fulfillment runs in `flask --app main:app process-nowpayments-receipts`. Schedule
 it every 15 seconds using the same database and credentials as the web service.
 The rootless deployment supplies dedicated systemd user timers in the infrastructure
-repository. Keep both email retry jobs enabled independently. See
-[Onramp operations](../docs/ONRAMP_CHECKOUT.md#durable-receipt-worker-and-deployment).
+repository. Keep both email retry jobs enabled independently. The private PSP
+notes link to the original provider rollout reference.
 
 ### Provider sandbox versus local simulation
 

@@ -30,5 +30,5 @@ After refreshing, review the diff and repeat the webhook audit. Do not assume
 that a checksum change is only presentational: callback fields, statuses,
 signature rules, or retry behavior may have changed.
 
-See `docs/WEBHOOK_AND_LOGGING_HARDENING.md` for the findings and their mapping
-to the implementation.
+The private PSP notes index the webhook audit and its mapping to the
+implementation. See [agent instructions](../../AGENTS.md) for lookup.
