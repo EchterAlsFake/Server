@@ -1,23 +1,26 @@
 """Check that rendered website pages do not initiate analytics in the browser."""
 
 import os
+import sys
+import unittest
 from pathlib import Path
 from urllib.parse import urlsplit
 from tempfile import TemporaryDirectory
 from unittest.mock import patch
-from pf_server.aggregate_analytics import AggregateCounters
+from playwright.sync_api import sync_playwright
+
+root = Path(__file__).resolve().parents[1]
+sys.path[:0] = [str(root / "tests"), str(root)]
 
 from _support import ServerTestCase, main
+from pf_server.aggregate_analytics import AggregateCounters
 
 
 class BrowserAnalyticsTest(ServerTestCase):
     def test_public_navigation_has_no_beacons_or_analytics_storage(self):
-        from playwright.sync_api import sync_playwright
         origin = main.app.config["APP_DOMAIN"]
         with sync_playwright() as playwright:
-            executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE", playwright.chromium.executable_path)
-            if not Path(executable).exists():
-                self.skipTest("Playwright Chromium is not installed")
+            executable = os.environ.get("PLAYWRIGHT_CHROMIUM_EXECUTABLE")
             browser = playwright.chromium.launch(executable_path=executable)
             page = browser.new_page()
             requests = []
@@ -39,3 +42,7 @@ class BrowserAnalyticsTest(ServerTestCase):
             self.assertFalse(any(path.startswith(("/_metrics/", "/__eaf/")) for path in requests))
             self.assertEqual(page.evaluate("sessionStorage.length"), 0)
             self.assertEqual(page.evaluate("Object.keys(localStorage).filter(k => /analytics|visit|track/i.test(k))"), [])
+
+
+if __name__ == "__main__":
+    unittest.main()
