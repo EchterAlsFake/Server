@@ -1,60 +1,44 @@
-{% from "partials/guide_phone_image.html" import phone_image %}
-{% macro control(label) -%}<strong>{{ label }}</strong>{%- endmacro %}
-{% macro guide_link(path, label) -%}<a {{ site_link(path) }}>{{ label }}</a>{%- endmacro %}
-{% macro mobile_steps(platform, name, provider_name) -%}
-<section id="{{ 'iphone' if platform == 'ios' else 'android' }}" class="guide-phone-tutorial" data-guide-platform="{{ platform }}" aria-labelledby="{{ platform }}-title">
-    <header class="guide-section-heading">
-        <p class="eyebrow">{{ _("%(platform)s walkthrough", platform=name) }}</p>
-        <h2 id="{{ platform }}-title">{{ _("Download %(provider)s videos on %(platform)s", platform=name, provider=provider_name) }}</h2>
-        {% if platform == 'ios' %}
-        <p class="guide-requirement"><strong>{{ _("iPhone setup requires a PC for sideloading.") }}</strong> {{ _("Use iOS 15 or later. Install the IPA with your own Apple account and a compatible sideloading tool; renew signing when required. No jailbreak is needed for the native app.") }}</p>
-        {% else %}
-        <p class="guide-requirement">{{ _("Use Android 9 or later and an APK compatible with your phone. Installation happens directly on Android.") }}</p>
-        {% endif %}
-        <a class="text-link" {{ site_link("/download/" ~ platform) }}>{{ _("%(platform)s packages & installation instructions →", platform=name) }}</a>
-    </header>
-    {% set downloads = control(_("Downloads")) %}
-    {% set add_videos = control(_("Add videos")) %}
-    {% set output_folder = control(_("Output folder")) %}
-    {% set choose_folder = control(_("Choose folder")) %}
-    <ol class="guide-mobile-steps guide-steps" role="list">
-        <li>
-            <div><span class="guide-step-number" aria-hidden="true">01</span><h3>{{ _("Install and open the app") }}</h3>
-            {% if platform == 'ios' %}
-                {% set setup = guide_link("/download/ios", _("iPhone installation guide")) %}
-                <p>{{ _("Follow the %(setup)s on your PC to sign and sideload the IPA. Open Porn Fetch on your iPhone, go to %(downloads)s and tap %(add_videos)s.", setup=setup, downloads=downloads, add_videos=add_videos) }}</p>
-            {% else %}
-                {% set apk = guide_link("/download/android", _("Android APK")) %}
-                <p>{{ _("Get the %(apk)s and open it. Allow installation from your browser or file manager if Android asks. Open Porn Fetch, go to %(downloads)s and tap %(add_videos)s.", apk=apk, downloads=downloads, add_videos=add_videos) }}</p>
-            {% endif %}</div>
-            {{ phone_image(platform, 'start', _("Porn Fetch %(platform)s Downloads screen with Add videos", platform=name), _("1 · Open Downloads and tap Add videos.")) }}
-        </li>
-        <li>
-            <div><span class="guide-step-number" aria-hidden="true">02</span><h3>{{ _("Paste the video-page link") }}</h3>
-            <p>{{ _("In your browser, copy the complete page address of a %(provider)s video you are authorized to save. In %(add_videos)s, select %(video_url)s, paste the address, and tap %(get_video)s.", provider=provider_name, add_videos=add_videos, video_url=control(_("Video URL")), get_video=control(_("Get Video"))) }}</p>
-            <p>{{ _("This fetches the video’s details; it does not start downloading. For a supported profile or playlist, use its corresponding URL type.") }} <a href="#site-details">{{ _("Check %(provider)s’s supported links below", provider=provider_name) }}</a>.</p></div>
-            {{ phone_image(platform, 'add', _("%(platform)s Add videos panel with Video URL, Get Video and Output folder", platform=name), _("2 · Paste your link and tap Get Video. The screenshot uses a PornHub example.")) }}
-        </li>
-        <li>
-            <div><span class="guide-step-number" aria-hidden="true">03</span><h3>{{ _("Choose quality and a destination") }}</h3>
-            <p>{{ _("Close the add-video panel if it is still open. Expand the video card with its arrow to see the available qualities. Free use supports available streams up to %(resolution)s. Higher qualities require Premium and a usable source stream.", resolution=control("720p")) }}</p>
-            {% if platform == 'ios' %}
-                <p>{{ _("Check %(output_folder)s in %(add_videos)s before starting. “App storage” means the app’s own storage. Use %(choose_folder)s to select a different folder.", output_folder=output_folder, add_videos=add_videos, choose_folder=choose_folder) }}</p>
-            {% else %}
-                <p>{{ _("In %(add_videos)s, check %(output_folder)s and use %(choose_folder)s to select a destination you can find in your file manager.", add_videos=add_videos, output_folder=output_folder, choose_folder=choose_folder) }}</p>
-            {% endif %}</div>
-            {{ phone_image(platform, 'ready', _("%(platform)s fetched video card showing Ready, 720 and Download", platform=name), _("3 · A fetched video is ready at 720p. This is a PornHub example, not a completed download.")) }}
-        </li>
-        <li>
-            <div><span class="guide-step-number" aria-hidden="true">04</span><h3>{{ _("Download and find your file") }}</h3>
-            <p>{{ _("Tap %(download)s on the video card. Wait for the download to finish. A percentage below 100%% means it is still running. Files are saved to your selected folder automatically.", download=control(_("Download"))) }}</p>
-            {% if platform == 'ios' %}
-                <p>{{ _("For app storage, open the %(files)s app on your iPhone and go to %(files_path)s. Check the %(subfolder)s subfolder too. If you chose another folder, look there instead. A download is not automatically added to Photos.", files=control(_("Files")), files_path=control(_("Browse → On My iPhone → Porn Fetch")), subfolder=control("PornFetch")) }}</p>
-            {% else %}
-                <p>{{ _("Open your phone’s file manager and navigate to the folder you selected. There is no separate per-video Save action.") }}</p>
-            {% endif %}</div>
-            {{ phone_image(platform, 'downloading', _("%(platform)s download in progress with a percentage bar and Stop control", platform=name), _("4 · Download in progress. Wait for completion before opening the saved file.")) }}
-        </li>
-    </ol>
+{% from "partials/guide_phone_image.html" import phone_image, cropped_image %}
+{% macro step(action, result) -%}
+<li><div class="guide-step-body"><h3>{{ action }}</h3><p>{{ result }}</p>{% if caller is defined %}{{ caller() }}{% endif %}</div></li>
+{%- endmacro %}
+
+{% macro android_steps(guide, available, unavailable) -%}
+<section id="android" class="guide-workflow" data-guide-platform="android" aria-labelledby="android-title">
+    <div class="guide-setup">
+        <h2 id="android-title">Android</h2>
+        <h3>{{ _("Before your first download") }}</h3>
+        <ul>
+            <li>{{ _("Android 9+. Install the APK directly on your phone.") }}</li>
+            <li>{{ _("During setup, give Porn Fetch access to a folder for your videos.") }}</li>
+            <li>{{ _("Copy the page address of a %(provider)s video you have permission to save.", provider=guide.name) }}</li>
+        </ul>
+        <a class="btn btn-secondary" {{ site_link("/download/android") }}>{{ _("Android download & setup →") }}</a>
+        {% if not available %}<p class="guide-availability">{{ _("%(status)s Check the downloads page.", status=_('Package availability could not be checked.') if unavailable else _('No Android APK is currently listed.')) }}</p>{% endif %}
+    </div>
+    <div class="guide-method">
+        <h2>{{ _("Save a video") }}</h2>
+        <ol class="guide-sequence" role="list">
+            {% call step(_("Tap Add videos in Downloads"), _("The panel opens with the URL field and your output folder.")) %}
+                {{ phone_image('start', 'start', _("Porn Fetch %(platform)s Downloads screen with Add videos", platform="Android")) }}
+            {% endcall %}
+            {% call step(_("Check the output folder"), _("This is where your file will go. To change it, use Choose folder.")) %}
+                {{ phone_image('add', 'folder', _("%(platform)s Add videos panel with Video URL, Get Video and Output folder", platform="Android")) }}
+            {% endcall %}
+            {% call step(_("Paste the link into Video URL"), _("Your page address appears above Get Video.")) %}
+                {{ phone_image('add', 'add', _("%(platform)s Add videos panel with Video URL, Get Video and Output folder", platform="Android")) }}
+            {% endcall %}
+            {% call step(_("Tap Get Video"), _("The video appears in Downloads with its title and quality. Ready means you can start the download.")) %}
+                {{ phone_image('ready', 'ready', _("%(platform)s fetched video card showing Ready, 720 and Download", platform="Android")) }}
+            {% endcall %}
+            {% call step(_("Tap Download on the video"), _("A progress bar appears. Files are saved to your selected folder automatically when the download finishes.")) %}
+                {{ phone_image('downloading', 'progress', _("%(platform)s download in progress with a percentage bar and Stop control", platform="Android")) }}
+            {% endcall %}
+            {% call step(_("Open the output folder in your file manager"), _("In Files by Google, open Downloads if you saved there. Your video appears among the recent files.")) %}
+                {{ cropped_image(url_for('static', filename='media/web/guide-android-files.webp'), _("Files by Google showing a newly saved video in Downloads"), 'crop-android-files', 900, 751) }}
+            {% endcall %}
+        </ol>
+        <p class="guide-source">{{ _("Screenshots from Porn Fetch 3.9.1 show PornHub as an example. Use a %(provider)s link for this guide.", provider=guide.name) }}</p>
+    </div>
 </section>
 {%- endmacro %}

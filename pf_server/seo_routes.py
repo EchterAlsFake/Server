@@ -69,7 +69,7 @@ def page_metadata():
     guide = guide_for_path(path)
     if guide:
         description = translate(guide["description"]) if "description" in guide else translate(
-            "Porn Fetch guide for %(provider)s on Android, iPhone and desktop. %(summary)s",
+            "Porn Fetch guide for %(provider)s on Android and desktop. %(summary)s",
             provider=guide["name"], summary=translate(guide["summary"]),
         )
         title_description = (
@@ -172,7 +172,7 @@ def page_metadata():
             "mainEntityOfPage": origin + canonical_path,
             "inLanguage": language_tag(locale),
             "datePublished": guide.get("published", GUIDE_PUBLISHED),
-            "image": origin + "/static/media/web/guide-ios-ready-3.9.1-720.webp",
+            "image": origin + "/static/media/web/guide-android-ready-3.9.1-720.webp",
             "dateModified": guide.get("updated", guide.get("published", GUIDE_DATE)),
             "author": {"@id": origin + "/#maintainer"},
             "publisher": {"@id": origin + "/#maintainer"},
@@ -187,11 +187,11 @@ def page_metadata():
         } if len(language_urls) > 1 and commercial_host() and current_app.config["SEO_INDEXING_ENABLED"] else {},
         "breadcrumbs": breadcrumbs,
         "og_type": "article" if guide else "website",
-        "image": origin + ("/static/media/web/guide-ios-ready-3.9.1-720.webp" if guide else "/static/media/promo-poster.jpg"),
-        "image_alt": translate("Porn Fetch native iPhone app with a video ready to download" if guide
+        "image": origin + ("/static/media/web/guide-android-ready-3.9.1-720.webp" if guide else "/static/media/promo-poster.jpg"),
+        "image_alt": translate("Porn Fetch on Android with a video ready to download" if guide
                                else "Porn Fetch video downloader interface"),
         "image_width": 720 if guide else 1920,
-        "image_height": 1281 if guide else 1080,
+        "image_height": 1602 if guide else 1080,
         "structured": {"@context": "https://schema.org", "@graph": graph},
     }
     return g.page_meta

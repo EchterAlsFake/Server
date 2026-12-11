@@ -58,10 +58,7 @@ def provider_guide(provider):
         supports_profiles=website[2] == "Yes", supports_collections=website[3] == "Yes",
         releases_available=bool(releases["releases"]),
         catalog_unavailable=releases["unavailable"],
-        mobile_available={
-            platform: any(not artifact["experimental"] for artifact in latest_artifacts(
-                releases["releases"], platform, {kind},
-            ))
-            for platform, kind in (("android", "apk"), ("ios", "ipa"))
-        },
+        android_available=any(
+            not artifact["experimental"] for artifact in latest_artifacts(releases["releases"], "android", {"apk"})
+        ),
     )

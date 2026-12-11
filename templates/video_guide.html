@@ -1,130 +1,108 @@
 {% extends "guide_base.html" %}
-{% from "partials/screenshot.html" import screenshot %}
-{% from "partials/guide_mobile_steps.html" import mobile_steps %}
-{% from "partials/guide_phone_image.html" import phone_image %}
+{% from "partials/guide_mobile_steps.html" import android_steps, step %}
+{% from "partials/guide_phone_image.html" import cropped_image %}
 {% block content %}
 <article class="product-document video-guide">
     {% include "partials/breadcrumbs.html" %}
     <header class="guide-hero">
-        <div class="page-heading">
-            <p class="eyebrow">{{ _("%(provider)s · Android & iPhone", provider=guide.name) }}</p>
-            <h1>{{ _("How to download %(provider)s videos", provider=guide.name) }}</h1>
-            <p class="guide-lead">{{ guide.intro }}</p>
-            <p class="guide-iphone-note"><strong>{{ _("iPhone requires a PC for sideloading.") }}</strong> {{ _("Android installs directly from an APK.") }}</p>
-            {% if guide.version %}<p class="guide-install-note">{{ _("This website requires Porn Fetch %(version)s or later.", version=guide.version) }}</p>{% endif %}
-            <div class="guide-actions" id="guide-opening-actions" role="group" aria-label="{{ _("Get Porn Fetch") }}">
-                <div class="guide-offer">
-                    <span class="guide-offer-label">{{ _("Free app") }}</span>
-                    <p>{{ _("Available qualities up to 720p.") }}</p>
-                    <a class="btn guide-action" id="guide-free-download" href="#mobile-downloads">{{ _("Download for Free") }} <span aria-hidden="true">↓</span></a>
-                </div>
-                <div class="guide-offer">
-                    <span class="guide-offer-label">{{ _("Lifetime Premium · €%(premium_price)s", premium_price=premium_price) }}</span>
-                    <p>{{ _("Higher qualities & full collections.") }}</p>
-                    <a class="btn guide-action" {{ site_link("/porn_fetch") }}>{{ _("Get Premium (lifetime)") }} <span aria-hidden="true">↗</span></a>
-                </div>
-            </div>
-            <p class="guide-install-note">{{ _("Premium unlocks the same app; installation is still required.") }}</p>
-            <p class="guide-byline">{{ _("By") }} <a {{ site_link("/about") }}>Johannes Habel</a> {{ _("· Porn Fetch %(version)s · Updated", version=guide_version) }} <time datetime="{{ guide_date }}">{{ guide_date_label }}</time></p>
-        </div>
-        <div class="guide-phone-preview" role="group" aria-label="{{ _("The real app on Android and iPhone") }}">
-            <div><span>Android</span>{{ phone_image('android', 'ready', _('Porn Fetch on Android with a video ready to download'), _('Android · Ready to download'), true) }}</div>
-            <div><span>iPhone</span>{{ phone_image('ios', 'ready', _('Porn Fetch on iPhone with a video ready to download'), _('iPhone · Ready to download'), true) }}</div>
-            <p>{{ _("Screenshots from Porn Fetch 3.9.1 show PornHub as an example. Use a %(provider)s link for this guide.", provider=guide.name) }}</p>
-        </div>
+        <h1>{{ _("How to download %(provider)s videos", provider=guide.name) }}</h1>
+        <p>{{ _("Choose your device to save a video and find the downloaded file.") }}</p>
+        {% if guide.version %}<p>{{ _("This website requires Porn Fetch %(version)s or later.", version=guide.version) }}</p>{% endif %}
     </header>
-    <nav class="guide-device-selector" id="all-platforms" aria-label="{{ _("Platform instructions") }}">
-        <span class="guide-device-selector-label">{{ _("Platform instructions:") }}</span>
-        <div class="guide-device-tabs">
-            <a href="#android" class="guide-device-tab" data-platform="android" id="tab-android" aria-controls="android">Android</a>
-            <a href="#iphone" class="guide-device-tab" data-platform="ios" id="tab-ios" aria-controls="iphone">iPhone</a>
-            <a href="#download-steps" class="guide-device-tab" data-platform="desktop" id="tab-desktop" aria-controls="download-steps">{{ _("Desktop (PC / Mac)") }}</a>
-            <a href="#cli" class="guide-device-tab" data-platform="cli" id="tab-cli" aria-controls="cli">{{ _("Command Line") }}</a>
-            <a href="#all-platforms" class="guide-device-tab" data-platform="all" id="tab-all">{{ _("All platforms") }}</a>
-        </div>
+    <nav id="all-platforms" class="guide-device-selector" aria-label="{{ _('Platform instructions') }}">
+        {% for key, target, icon, label in [('android','android','android','Android'), ('ios','iphone','ios','iPhone'), ('desktop','download-steps','macos',_('Desktop')), ('cli','cli','cli','CLI')] %}
+        <a class="guide-device-tab" data-platform="{{ key }}" id="tab-{{ key }}" href="#{{ target }}" aria-controls="{{ target }}">
+            <img src="{{ url_for('static', filename='media/platforms/' ~ icon ~ '.svg') }}" alt="" width="24" height="24">{{ label }}
+        </a>
+        {% endfor %}
+        <a class="guide-device-tab guide-all" data-platform="all" href="#all-platforms">{{ _("All platforms") }}</a>
     </nav>
-    <section class="guide-mobile-downloads guide-platforms" id="mobile-downloads" aria-labelledby="mobile-downloads-title">
-        <h2 id="mobile-downloads-title">{{ _("Choose your phone") }}</h2>
-        <div class="guide-platform-grid">
-            <div class="guide-platform-card" data-platform="android" data-download-label="{{ _('Download for %(platform)s', platform='Android') }}" data-free-label="{{ _('%(platform)s · Free', platform='Android') }}">
-                <h3>Android <span>9+</span></h3>
-                <p>{{ _("Install the APK on your phone.") }}</p>
-                <a class="btn btn-secondary" {{ site_link("/download/android") }}>{{ _("Android download & setup →") }}</a>
-                {% if not mobile_available.android %}<p class="guide-availability">{{ _("%(status)s Check the downloads page.", status=_('Package availability could not be checked.') if catalog_unavailable else _('No Android APK is currently listed.')) }}</p>{% endif %}
-                <a class="guide-jump" href="#android">{{ _("Already installed? Android steps ↓") }}</a>
-            </div>
-            <div class="guide-platform-card" data-platform="ios" data-download-label="{{ _('Download for %(platform)s', platform='iPhone') }}" data-free-label="{{ _('%(platform)s · Free', platform='iPhone') }}">
-                <h3>iPhone <span>iOS 15+</span></h3>
-                <p><strong>{{ _("PC required") }}</strong> {{ _("to sideload the IPA.") }}</p>
-                <a class="btn btn-secondary" {{ site_link("/download/ios") }}>{{ _("iPhone download & setup →") }}</a>
-                {% if not mobile_available.ios %}<p class="guide-availability">{{ _("%(status)s Check the downloads page.", status=_('Package availability could not be checked.') if catalog_unavailable else _('No iPhone IPA is currently listed.')) }}</p>{% endif %}
-                <a class="guide-jump" href="#iphone">{{ _("Already installed? iPhone steps ↓") }}</a>
-            </div>
+    <nav class="guide-shortcuts" aria-label="{{ _('On this page') }}">
+        <a href="#troubleshooting">{{ _("Troubleshooting") }}</a>
+        <a href="#free-premium">{{ _("Free & Premium") }}</a>
+        <a href="#site-details">{{ _("%(provider)s links", provider=guide.name) }}</a>
+    </nav>
+    <div id="mobile-downloads">
+        {{ android_steps(guide, android_available, catalog_unavailable) }}
+        <section id="iphone" data-guide-platform="ios" aria-labelledby="ios-title">
+            <h2 id="ios-title">iPhone</h2>
+            <p>{{ _("Porn Fetch 4.0.1 does not work on iOS. Check the release notes for a fix before installing.") }}</p>
+            <a {{ site_link("/releases") }}>{{ _("Check release notes") }}</a>
+        </section>
+    </div>
+    <section id="download-steps" class="guide-workflow" data-guide-platform="desktop" aria-labelledby="desktop-title">
+        <div class="guide-setup">
+            <h2 id="desktop-title">{{ _("Desktop") }}</h2>
+            <h3>{{ _("Before your first download") }}</h3>
+            <p>{{ _("Install Porn Fetch.") }} <a {{ site_link("/download/windows") }}>Windows</a> · <a {{ site_link("/download/macos") }}>macOS</a> · <a {{ site_link("/download/linux") }}>Linux</a></p>
+            <p>{{ _("Copy the page address of a %(provider)s video you have permission to save.", provider=guide.name) }}</p>
+        </div>
+        <div class="guide-method">
+            <h2>{{ _("Save a video") }}</h2>
+            <ol class="guide-sequence" role="list">
+                {{ step(_("Check Output Path in Settings"), _("This is where your file will go.")) }}
+                {% call step(_("Paste the link into Video URL"), _("Your address appears in the Downloads page.")) %}
+                    {{ cropped_image(url_for('static', filename='media/guide-desktop-3.9.1.png'), _("Porn Fetch 3.9.1 desktop Downloads page with Video URL, Model URL and Playlist URL fields, Get Video and Get Videos buttons, and an empty download list"), 'crop-desktop', 1226, 787) }}
+                {% endcall %}
+                {{ step(_("Select Get Video"), _("The video appears in the list with its available qualities.")) }}
+                {{ step(_("Select Download on the video row"), _("The progress indicator shows the transfer. Wait for it to finish.")) }}
+                {{ step(_("Open your output folder"), _("Your finished video is in the folder you checked before downloading.")) }}
+            </ol>
+        </div>
+    </section>
+    <section id="cli" class="guide-workflow" data-guide-platform="cli" aria-labelledby="cli-title">
+        <div class="guide-setup">
+            <h2 id="cli-title">{{ _("Command line") }}</h2>
+            <h3>{{ _("Before your first download") }}</h3>
+            <p><a {{ site_link("/download/cli") }}>{{ _("CLI installation guide") }}</a></p>
+            <p>{{ _("Use your installed CLI executable in place of porn-fetch-cli if it has a different name or path.") }}</p>
+            <p>{{ _("Copy the page address of a %(provider)s video you have permission to save.", provider=guide.name) }}</p>
+        </div>
+        <div class="guide-method">
+            <h2>{{ _("Save a video") }}</h2>
+            <ol class="guide-sequence" role="list">
+                {% call step(_("Run the CLI with --help"), _("The help lists --url for the video and --output for the destination.")) %}
+                    {{ cropped_image(url_for('static', filename='media/web/guide-cli-help.png'), _("Porn Fetch CLI help showing the URL and output options"), 'crop-cli', 440, 261) }}
+                {% endcall %}
+                {% call step(_("Run the download command"), _("Replace VIDEO_URL with your page address. The CLI writes the video to a PornFetch folder in the current directory.")) %}
+                    <pre><code translate="no">porn-fetch-cli --url "VIDEO_URL" --output "./PornFetch"</code></pre>
+                {% endcall %}
+                {{ step(_("Open your output folder"), _("Your finished video is in the PornFetch folder.")) }}
+            </ol>
+            {% if supports_collections %}<p>{{ _("Use %(flag)s for a supported collection URL.", flag="--collection") }}</p>{% endif %}
         </div>
     </section>
     {% if catalog_unavailable %}<p class="guide-availability" role="status">{{ _("The release catalog is temporarily unavailable.") }} <a {{ site_link("/download") }}>{{ _("Check downloads again shortly") }}</a>.</p>
     {% elif not releases_available %}<p class="guide-availability" role="status">{{ _("No website-hosted packages are available right now.") }} <a {{ site_link("/download") }}>{{ _("Check download availability") }}</a>.</p>{% endif %}
-    <nav class="guide-toc" aria-label="{{ _("On this page") }}">
-        <a href="#android">Android</a><a href="#iphone">iPhone</a><a href="#site-details">{{ _("%(provider)s links", provider=guide.name) }}</a><a href="#troubleshooting">{{ _("Troubleshooting") }}</a><a href="#free-premium">{{ _("Free & Premium") }}</a><a href="#download-steps">{{ _("Desktop") }}</a><a href="#cli">CLI</a>
-    </nav>
-    {{ mobile_steps('android', 'Android', guide.name) }}
-    {{ mobile_steps('ios', 'iPhone', guide.name) }}
+    <section id="troubleshooting" aria-labelledby="troubleshooting-title">
+        <h2 id="troubleshooting-title">{{ _("If the download does not work") }}</h2>
+        <details><summary>{{ _("Where is my saved file?") }}</summary>
+            <p>{{ _("Wait for the download to finish. On Android, check Output folder in Add videos. On a computer, check Output Path in Settings. Open that location in your file manager.") }}</p>
+        </details>
+        <details><summary>{{ guide.question }}</summary><p>{{ guide.answer }}</p></details>
+        <details><summary>{{ _("The video loads, but I cannot choose the quality I want") }}</summary>
+        <p>{{ _("On a phone, expand the video card with its arrow to see the quality options.") }} {{ _("Choose from the streams returned for that video. Qualities above 720p require a valid Porn Fetch license, and the source must expose a usable stream. Premium does not upscale videos or remove website-side restrictions.") }} <a {{ site_link("/help") }}>{{ _("Read the license activation guide") }}</a> {{ _("if your purchased entitlement is not active.") }}</p></details>
+        {% if supports_profiles %}<details><summary>{{ _("A profile or playlist is empty") }}</summary>
+        <p>{{ _("Check the URL type,") }} <strong>{{ _("Max Result Limit") }}</strong> {{ _("in Settings, and any filters in") }} <strong>{{ _("Advanced Configuration") }}</strong>{{ _(". Free use previews the first five videos of a public model, channel, or playlist before filters are applied; a license is needed for the full collection. Account collections are exempt from this preview. Duration, quality, date, and text filters can remove entries. Some pages also depend on region or account access. Only use the profile and playlist workflows supported for %(provider)s.", provider=guide.name) }}</p></details>
+        {% endif %}
+        <details><summary>{{ _("The video still fails") }}</summary>
+        <p>{{ _("Check your app version against the") }} <a {{ site_link("/releases") }}>{{ _("release notes") }}</a>{{ _(", confirm that the page is accessible in your browser, and try fetching it again. Website changes can break support. If it continues,") }} <a {{ site_link("/help") }}>{{ _("contact support") }}</a> {{ _("with the app version, operating system, and exact error. Keep passwords, session tokens, and cookies out of your message.") }}</p></details>
+    </section>
+    <section id="free-premium" data-metric-section="comparison" aria-labelledby="free-premium-title">
+        <h2 id="free-premium-title">{{ _("Free downloads or lifetime Premium") }}</h2>
+        <div class="guide-comparison">
+            <div><h3>{{ _("Free") }}</h3><ul><li>{{ _("Available streams up to 720p") }}</li><li>{{ _("One active download") }}</li>{% if supports_profiles %}<li>{{ _("First five videos of a public profile or playlist") }}</li>{% endif %}<li>{{ _("Free app updates") }}</li></ul><a class="btn btn-secondary" {{ site_link("/download") }}>{{ _("Download for Free") }}</a></div>
+            <div><h3>{{ _("Premium · €%(premium_price)s once", premium_price=premium_price) }}</h3><ul><li>{{ _("1080p, 1440p and 4K when available") }}</li><li>{{ _("Parallel downloads") }}</li>{% if supports_profiles %}<li>{{ _("Full supported public collections") }}</li>{% endif %}<li>{{ _("Up to 10 active installations") }}</li></ul><a class="btn btn-secondary" {{ site_link("/porn_fetch") }}>{{ _("Get Premium (lifetime)") }}</a></div>
+        </div>
+        <p>{{ _("Your Premium license never expires. Every future update and feature I release is included. Future development has no guaranteed duration. Activation and periodic validation apply.") }}</p>
+        {% if provider == 'youporn' %}<p>{{ _("Some YouPorn MP4-only videos require a license because their resolution is unknown.") }}</p>{% endif %}
+    </section>
     <div id="site-details">
+        <p class="guide-lead">{{ guide.intro }}</p>
         {% for heading, paragraphs in guide.sections %}
         <section aria-labelledby="site-section-{{ loop.index }}"><h2 id="site-section-{{ loop.index }}">{{ heading }}</h2>{% for paragraph in paragraphs %}<p>{{ paragraph }}</p>{% endfor %}</section>
         {% endfor %}
     </div>
-    <section id="troubleshooting" aria-labelledby="troubleshooting-title">
-        <h2 id="troubleshooting-title">{{ _("If the download does not work") }}</h2>
-        <h3>{{ guide.question }}</h3><p>{{ guide.answer }}</p>
-        <h3>{{ _("The video loads, but I cannot choose the quality I want") }}</h3>
-        <p>{{ _("Choose from the streams returned for that video. Qualities above 720p require a valid Porn Fetch license, and the source must expose a usable stream. Premium does not upscale videos or remove website-side restrictions.") }} <a {{ site_link("/help") }}>{{ _("Read the license activation guide") }}</a> {{ _("if your purchased entitlement is not active.") }}</p>
-        {% if supports_profiles %}<h3>{{ _("A profile or playlist is empty") }}</h3>
-        <p>{{ _("Check the URL type,") }} <strong>{{ _("Max Result Limit") }}</strong> {{ _("in Settings, and any filters in") }} <strong>{{ _("Advanced Configuration") }}</strong>{{ _(". Free use previews the first five videos of a public model, channel, or playlist before filters are applied; a license is needed for the full collection. Account collections are exempt from this preview. Duration, quality, date, and text filters can remove entries. Some pages also depend on region or account access. Only use the profile and playlist workflows supported for %(provider)s.", provider=guide.name) }}</p>
-        {% endif %}
-        <h3>{{ _("The video still fails") }}</h3>
-        <p>{{ _("Check your app version against the") }} <a {{ site_link("/releases") }}>{{ _("release notes") }}</a>{{ _(", confirm that the page is accessible in your browser, and try fetching it again. Website changes can break support. If it continues,") }} <a {{ site_link("/help") }}>{{ _("contact support") }}</a> {{ _("with the app version, operating system, and exact error. Keep passwords, session tokens, and cookies out of your message.") }}</p>
-    </section>
-    <section id="free-premium" data-metric-section="comparison" aria-labelledby="free-premium-title">
-        <p class="eyebrow">{{ _("One app. Your choice.") }}</p>
-        <h2 id="free-premium-title">{{ _("Free downloads or lifetime Premium") }}</h2>
-        <div class="guide-comparison">
-            <div><h3>{{ _("Free") }}</h3><ul><li>{{ _("Available streams up to 720p") }}</li><li>{{ _("One active download") }}</li><li>{{ _("First five videos of a public profile or playlist") }}</li><li>{{ _("Free app updates") }}</li></ul><a class="btn btn-secondary" href="#mobile-downloads">{{ _("Download for Free") }}</a></div>
-            <div><h3>{{ _("Premium · €%(premium_price)s once", premium_price=premium_price) }}</h3><ul><li>{{ _("1080p, 1440p and 4K when available") }}</li><li>{{ _("Parallel downloads") }}</li><li>{{ _("Full supported public collections") }}</li><li>{{ _("Up to 10 active installations") }}</li></ul><a class="btn btn-secondary" {{ site_link("/porn_fetch") }}>{{ _("Get Premium (lifetime)") }}</a></div>
-        </div>
-        <p>{{ _("Your Premium license never expires. Every future update and feature I release is included. Future development has no guaranteed duration. Activation and periodic validation apply.") }}</p>
-        <p>{{ _("Account collections are exempt from the free five-video preview. Some YouPorn MP4-only videos require a license because their resolution is unknown. Premium does not upscale videos or bypass source restrictions.") }} <a {{ site_link("/porn_fetch") }}>{{ _("Review all product and purchase details") }}</a>.</p>
-    </section>
-    <section id="download-steps" data-guide-platform="desktop" aria-labelledby="steps-title">
-        <h2 id="steps-title">{{ _("Download a %(provider)s video on your computer", provider=guide.name) }}</h2>
-        <div class="guide-desktop-layout">
-            <div class="guide-desktop-copy">
-                <ol class="guide-steps">
-                    <li><strong>{{ _("Install Porn Fetch.") }}</strong> {{ _("Choose your") }} <a {{ site_link("/download/windows") }}>Windows</a>, <a {{ site_link("/download/macos") }}>macOS</a>{{ _(", or") }} <a {{ site_link("/download/linux") }}>Linux</a> {{ _("package. Follow that platform’s installation guide and open the app.") }}</li>
-                    <li><strong>{{ _("Copy the video’s page URL.") }}</strong> {{ _("Open the individual %(provider)s video you are authorized to save in your browser and copy the complete page address.", provider=guide.name) }}</li>
-                    <li><strong>{{ _("Fetch the video.") }}</strong> {{ _("In the app’s Downloads page, paste the address into") }} <strong>{{ _("Video URL") }}</strong> {{ _("and choose") }} <strong>{{ _("Get Video") }}</strong>{{ _(". Wait for its details to appear in the list.") }}</li>
-                    <li><strong>{{ _("Choose a quality and folder.") }}</strong> {{ _("Use the video row’s quality control to select an available stream. Check") }} <strong>{{ _("Output Path") }}</strong> {{ _("in Settings before starting. Free downloads are limited to available qualities up to 720p.") }}</li>
-                    <li><strong>{{ _("Start the download.") }}</strong> {{ _("Choose") }} <strong>{{ _("Download") }}</strong> {{ _("on the video row and wait for completion. Open your configured output folder to find the saved file.") }}</li>
-                </ol>
-                <p>{{ _("Fetching loads the video into the list; it does not start the download. For several entries, review and select the rows first, then use") }} <strong>{{ _("Download Selected") }}</strong>.</p>
-            </div>
-            <figure class="guide-screenshot">
-                <a href="{{ url_for('static', filename='media/guide-desktop-3.9.1.png') }}" aria-label="{{ _("Open full-size desktop download controls") }}">{{ screenshot("guide-desktop-3.9.1", _("Porn Fetch 3.9.1 desktop Downloads page with Video URL, Model URL and Playlist URL fields, Get Video and Get Videos buttons, and an empty download list"), 1226, 787) }}</a>
-                <figcaption>{{ _("Porn Fetch 3.9.1 on desktop. Paste a video page into Video URL and choose Get Video to add it to the download list.") }}</figcaption>
-            </figure>
-        </div>
-    </section>
-    <section id="cli" data-guide-platform="cli" aria-labelledby="cli-title">
-        <h2 id="cli-title">{{ _("Using the command line") }}</h2>
-        {% if guide.version %}
-        <p><a {{ site_link("/download/cli") }}>{{ _("CLI installation guide") }}</a></p>
-        <p>{{ _("Run the Porn Fetch CLI with %(video_flag)s followed by the full video URL, or use %(profile_flag)s for a profile.", video_flag="--url", profile_flag="--model") }}</p>
-        {% if supports_collections %}<p>{{ _("Use %(flag)s for a supported collection URL.", flag="--collection") }}</p>{% endif %}
-        {% else %}
-        <p>{{ _("Set up the") }} <a {{ site_link("/download/cli") }}>{{ _("Porn Fetch CLI") }}</a> {{ _("for your system and open its interactive menu. Choose") }} <strong>{{ _("Download Single URL") }}</strong> {{ _("for an individual video, paste its full address, and follow the prompts. Use") }} <strong>{{ _("Settings & Configuration") }}</strong> {{ _("to check your output folder and preferred quality.") }}</p>
-        {% if supports_profiles %}<p>{{ _("For supported profiles or public playlists, choose") }} <strong>{{ _("Scrape Profile / Playlist") }}</strong> {{ _("instead. Provider-specific restrictions above still apply.") }}</p>{% endif %}<p>{{ _("Android CLI setup uses Termux. These command-line instructions are separate from the") }} <a href="#iphone">{{ _("native iPhone app walkthrough above") }}</a>.</p>
-        {% endif %}
-    </section>
     <section aria-labelledby="use-title">
         <h2 id="use-title">{{ _("Access and responsible use") }}</h2>
         <p>{{ _("For adults 18+. Download only content you are authorized to save and respect the source website’s terms and applicable law. A Porn Fetch license does not grant rights to third-party content or access to a website account.") }}</p>
@@ -135,11 +113,15 @@
         <ul>{% for key, related in related_guides.items() %}<li><a {{ site_link("/guides/download-" ~ key ~ "-videos") }}>{{ _("%(provider)s download guide", provider=related.name) }}</a></li>{% endfor %}</ul>
         <a {{ site_link("/guides") }}>{{ _("See all website guides →") }}</a>
     </aside>
+    <p class="guide-byline">{{ _("By") }} <a {{ site_link("/about") }}>Johannes Habel</a> {{ _("· Porn Fetch %(version)s · Updated", version=guide_version) }} <time datetime="{{ guide_date }}">{{ guide_date_label }}</time></p>
 </article>
-<nav class="guide-bottom-actions" aria-label="{{ _("Get Porn Fetch") }}" hidden>
-    <a class="btn guide-action" data-guide-free href="#mobile-downloads">{{ _("Download free") }}</a>
-    <a class="btn guide-action" {{ site_link("/porn_fetch") }}>{{ _("Premium · €") }}{{ premium_price }}</a>
-</nav>
+<dialog class="guide-viewer" aria-labelledby="viewer-title">
+    <div class="guide-viewer-bar">
+        <strong id="viewer-title">{{ _("Full screenshot") }}</strong>
+        <button type="button" class="guide-zoom" aria-pressed="false">{{ _("Actual size") }}</button>
+        <form method="dialog"><button autofocus>{{ _("Close") }}</button></form>
+    </div>
+    <div class="guide-viewer-image" tabindex="0" role="region" aria-labelledby="viewer-title"><img alt=""></div>
+</dialog>
 {% endblock %}
-
 {% block scripts %}<script src="{{ url_for('static', filename='guides.js') }}" defer></script>{% endblock %}

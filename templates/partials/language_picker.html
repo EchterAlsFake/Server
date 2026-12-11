@@ -1,0 +1,23 @@
+{% macro language_picker(urls, selected_channel=none) -%}
+{% if urls %}
+    {% set flags = {'en':'gb', 'de':'de', 'es':'es', 'fr':'fr', 'nl':'nl', 'pt-br':'br', 'hi':'in', 'bn':'bd', 'zh-hans':'cn'} %}
+    {% macro flag(locale) -%}
+        {% if locale in flags %}<img class="language-flag" src="{{ url_for('static', filename='media/flags/' ~ flags[locale] ~ '.png') }}" alt="" width="24" height="18">{% endif %}
+    {%- endmacro %}
+    <details class="utility-dropdown language-picker">
+        <summary>
+            {{ flag(website_language) }}
+            <span class="visually-hidden">{{ _("Website language") }} · </span>
+            <span class="language-name" lang="{{ language_tag(website_language) }}" translate="no">{{ website_language_names[website_language] }}</span>
+            <span class="language-code" translate="no" aria-hidden="true">{{ website_language.split('-')[0]|upper }}</span>
+        </summary>
+        <nav class="utility-options" aria-label="{{ _('Website language') }}">
+            {% for locale, target in urls.items() %}
+            <a href="{{ target }}{% if selected_channel in ('stable', 'beta') %}?channel={{ selected_channel }}{% endif %}" lang="{{ language_tag(locale) }}" hreflang="{{ language_tag(locale) }}"{% if locale == website_language %} aria-current="page"{% endif %}>
+                {{ flag(locale) }}<span translate="no">{{ website_language_names[locale] }}</span>{% if locale == website_language %}<span class="language-check" aria-hidden="true">✓</span>{% endif %}
+            </a>
+            {% endfor %}
+        </nav>
+    </details>
+{% endif %}
+{%- endmacro %}

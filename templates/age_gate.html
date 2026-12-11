@@ -16,13 +16,7 @@
             <button class="btn btn-primary" type="submit">{{ _("Confirm age & continue") }} <span aria-hidden="true">→</span></button>
         </form>
         <a class="age-exit" href="{{ site_path("/leave") }}">{{ _("Leave this website") }}</a>
-        {% if browser_language_urls %}
-        <nav class="site-languages" aria-label="{{ _('Website language') }}">
-            {% for locale, target in browser_language_urls.items() %}
-            <a href="{{ target }}" lang="{{ language_tag(locale) }}"{% if locale == website_language %} aria-current="page"{% endif %}>{{ website_language_names[locale] }}</a>
-            {% endfor %}
-        </nav>
-        {% endif %}
+        {{ language_picker(browser_language_urls) }}
         <nav class="age-legal" aria-label="{{ _("Legal documents before confirmation") }}"><a href="/impress">{{ _("Impressum") }}</a><a href="/privacy_policy">{{ _("Privacy / Datenschutz") }}</a><a href="/terms">{{ _("ToS / AGB") }}</a><a class="withdrawal-link" href="{{ site_path("/withdrawal") }}">{{ _("Withdraw from contract") }}</a></nav>
         <p class="age-session-note">{{ _("Remembered for this browser session. No tracking cookie.") }}</p>
     </section>

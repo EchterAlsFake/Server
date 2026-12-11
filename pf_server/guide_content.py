@@ -7,9 +7,9 @@ The ordering is editorial priority, not a measured market-share claim.
 from .product_catalog import WEBSITE_SUPPORT_VERSION
 
 GUIDE_PUBLISHED = "2026-10-25"
-GUIDE_DATE = "2026-11-15"
+GUIDE_DATE = "2026-12-07"
 GUIDE_VERSION = "3.9.1"
-NEW_PROVIDER_GUIDE = {"version": WEBSITE_SUPPORT_VERSION, "published": "2026-11-18"}
+NEW_PROVIDER_GUIDE = {"version": WEBSITE_SUPPORT_VERSION, "published": "2026-11-18", "updated": GUIDE_DATE}
 
 # Each section contains a heading followed by independently authored paragraphs.
 GUIDES = {
@@ -20,7 +20,7 @@ GUIDES = {
         "sections": [
             ("PornHub video links, playlists, and model pages", [
                 "For a normal video, copy the page address containing view_video.php?viewkey=… rather than a search result or the site’s homepage. The app also routes supported embed links and individual short or shorties links as videos.",
-                "On Android and iPhone, choose the corresponding URL type in Add videos. For a model, performer, user, or channel page, use Model URL. On desktop, put a playlist link in Playlist URL and choose Get Videos. Review the returned list before downloading it.",
+                "On Android, choose the corresponding URL type in Add videos. For a model, performer, user, or channel page, use Model URL. On desktop, put a playlist link in Playlist URL and choose Get Videos. Review the returned list before downloading it.",
                 "A public user page is not the same as that user’s uploaded-video tab. The selected tab and the upstream listing can affect which videos are returned. An empty listing does not necessarily mean the URL is malformed.",
             ]),
             ("Using your PornHub account", [
@@ -34,13 +34,13 @@ GUIDES = {
     "xhamster": {
         "name": "XHamster",
         "summary": "Download videos and shorts, fetch profiles, or open your account playlists.",
-        "updated": "2026-11-18",
-        "description": "Use Porn Fetch to download a video from an XHamster link. See which video and Moments links work and how to save a file on Android, iPhone or desktop.",
+        "updated": GUIDE_DATE,
+        "description": "Use Porn Fetch to download a video from an XHamster link. See which video and Moments links work and how to save a file on Android or desktop.",
         "intro": "Copy the full page address of an individual XHamster video or supported Moment. In Porn Fetch, paste it into Video URL and choose Get Video. Once the video appears, pick an available quality and choose Download.",
         "sections": [
             ("Which XHamster links should I use?", [
                 "Individual links under videos or movies are video inputs. Supported moments and shorts links also go through the single-video workflow. Copy the item’s address rather than the page listing many shorts.",
-                "Performer, creator, user, and channel pages use the Model URL type on Android and iPhone, or Model URL on desktop. Directory pages and profile tabs for photos, albums, favorites, or shorts are not accepted as ordinary profile-video inputs.",
+                "Performer, creator, user, and channel pages use the Model URL type on Android, or Model URL on desktop. Directory pages and profile tabs for photos, albums, favorites, or shorts are not accepted as ordinary profile-video inputs.",
             ]),
             ("Downloading an XHamster account playlist", [
                 "XHamster collections are account-only in Porn Fetch. Open the account page, choose XHamster, and connect your own account. Use Get Liked Videos for liked videos, or paste your account playlist URL into Account playlist URL and choose Get Playlist Videos.",
@@ -70,8 +70,8 @@ GUIDES = {
     "eporner": {
         "name": "Eporner",
         "summary": "Save individual videos and fetch supported performer or channel pages.",
-        "updated": "2026-11-18",
-        "description": "Download Eporner videos with Porn Fetch on Android, iPhone or desktop. Check which Eporner links work and why the available video quality can vary.",
+        "updated": GUIDE_DATE,
+        "description": "Download Eporner videos with Porn Fetch on Android or desktop. Check which Eporner links work and why the available video quality can vary.",
         "intro": "Copy the full page address of an Eporner video and keep the original capitalization of its video ID. Paste the link into Video URL in Porn Fetch and choose Get Video. Pick an available quality and choose Download.",
         "sections": [
             ("Choosing an Eporner video or channel link", [
@@ -134,7 +134,7 @@ GUIDES = {
         "sections": [
             ("Keep the complete Beeg video address", [
                 "Supported Beeg video paths contain a numeric video ID, either directly after the hostname or under video/. The ID can include a leading minus sign. Keep that sign and the rest of the page address when copying the link.",
-                "Use the Video URL type on Android and iPhone, or Video URL on desktop. There is no Beeg account-login, profile, collection, shorts, or photo-album workflow in the current app.",
+                "Use the Video URL type on Android, or Video URL on desktop. There is no Beeg account-login, profile, collection, shorts, or photo-album workflow in the current app.",
             ]),
             ("If a Beeg video does not load", [
                 "The app’s Strict Enforcement for content language setting disables API fetching, and its help specifically warns that providers such as Beeg can be affected. If you enabled it, turn it off and fetch the video again before changing unrelated settings.",

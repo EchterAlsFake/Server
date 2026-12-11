@@ -88,7 +88,8 @@ const websitePath = path => websiteLocale === 'en' ? path : `/${websiteLocale}${
     overlay.addEventListener('keydown', event => {
       if (event.key === 'Escape') event.preventDefault();
       if (event.key !== 'Tab') return;
-      const elements = [...dialog.querySelectorAll('a[href], button:not(:disabled), input:not([type="hidden"])')];
+      const elements = [...dialog.querySelectorAll('a[href], button:not(:disabled), input:not([type="hidden"]), summary')]
+        .filter(element => element.matches('summary') || !element.closest('details:not([open])'));
       const first = elements[0], last = elements[elements.length - 1];
       if (event.shiftKey && (document.activeElement === first || document.activeElement === dialog)) {
         event.preventDefault(); last.focus();
@@ -125,6 +126,24 @@ const websitePath = path => websiteLocale === 'en' ? path : `/${websiteLocale}${
       }
     });
   }
+
+  const dropdowns = document.querySelectorAll('.utility-dropdown');
+  for (const dropdown of dropdowns) {
+    dropdown.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && dropdown.open) {
+        dropdown.open = false;
+        dropdown.querySelector('summary').focus();
+      }
+    });
+    dropdown.addEventListener('focusout', event => {
+      if (!dropdown.contains(event.relatedTarget)) dropdown.open = false;
+    });
+  }
+  document.addEventListener('click', event => {
+    for (const dropdown of dropdowns) {
+      if (dropdown.open && !dropdown.contains(event.target)) dropdown.open = false;
+    }
+  });
 
   const menu = document.querySelector('.site-menu');
   const desktop = window.matchMedia('(min-width: 1250px)');

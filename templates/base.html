@@ -44,31 +44,67 @@
                 <a class="btn btn-primary header-premium-cta" {{ site_link("/porn_fetch") }}>{{ _("Buy Premium") }}<span class="header-premium-price"> · €{{ premium_price }}</span></a>
             </div>
         </header>
+        {% from "partials/language_picker.html" import language_picker with context %}
         {% set language_urls = page_meta.language_urls if page_meta else browser_language_urls %}
-        {% if language_urls %}
-        <nav class="site-languages" aria-label="{{ _("Website language") }}">
-            {% set selected_channel = request.args.get('channel') if website_source_path == '/download' or website_source_path.startswith('/download/') else none %}
-            {% for locale, target in language_urls.items() %}
-            <a href="{{ target }}{% if selected_channel in ('stable', 'beta') %}?channel={{ selected_channel }}{% endif %}" lang="{{ language_tag(locale) }}" hreflang="{{ language_tag(locale) }}"{% if locale == website_language %} aria-current="page"{% endif %}>{{ website_language_names[locale] }}</a>
-            {% endfor %}
-        </nav>
-        {% endif %}
-        {% block legal_navigation %}<nav class="legal-utility" aria-label="{{ _("Legal information") }}">
-            <a class="legal-index" {{ site_link("/impress") }}>{{ _("Legal") }}</a><a {{ site_link("/impress") }}>{{ _("Impress / Impressum") }}</a><a {{ site_link("/privacy_policy") }}>{{ _("Privacy / Datenschutz") }}</a><a {{ site_link("/terms") }}>{{ _("Terms / AGB") }}</a><a class="withdrawal-link" {% if is_onion %}href="{{ config.APP_DOMAIN }}{{ site_path('/withdrawal') }}"{% else %}{{ site_link("/withdrawal") }}{% endif %}>{{ _("Withdraw from contract") }}</a>
-        </nav>{% endblock %}
+        {% set selected_channel = request.args.get('channel') if website_source_path == '/download' or website_source_path.startswith('/download/') else none %}
+        <div class="site-utilities">
+            {{ language_picker(language_urls, selected_channel) }}
+            <div class="legal-utility">
+                <details class="utility-dropdown legal-picker">
+                    <summary>{{ _("Legal") }}</summary>
+                    <nav class="utility-options" aria-label="{{ _("Legal information") }}">
+                        <a {{ site_link("/impress") }}>{{ _("Impressum") }}</a>
+                        <a {{ site_link("/privacy_policy") }}>{{ _("Privacy") }}</a>
+                        <a {{ site_link("/terms") }}>{{ _("Terms") }}</a>
+                    </nav>
+                </details>
+                <a class="withdrawal-link" {% if is_onion %}href="{{ config.APP_DOMAIN }}{{ site_path('/withdrawal') }}"{% else %}{{ site_link("/withdrawal") }}{% endif %}>{{ _("Withdraw from contract") }}</a>
+            </div>
+        </div>
         <main class="container {% block main_class %}{% endblock %}" id="main-content" tabindex="-1">
             {% block content %}{% endblock %}
             {% if website_feedback_choices %}{% include "partials/premium_feedback.html" %}{% endif %}
         </main>
-        <footer class="site-footer">
-            <div class="footer-top">
-                <a class="brand footer-brand" {{ site_link("/") }}><span class="brand-name">Porn Fetch</span></a>
-                <p>{{ _("Independent software. Made in Germany.") }}</p>
-                <a href="{{ config.ONION_ORIGIN }}{{ site_path('/') }}" target="_blank" rel="noopener noreferrer" class="onion-link">{{ _("Onion service") if is_onion else _("Also on Tor") }} <span aria-hidden="true">↗</span></a>
+        <footer class="site-footer" id="site-footer">
+            <div class="footer-main">
+                <div class="footer-brand-block">
+                    <a class="brand footer-brand" {{ site_link("/") }}><span class="brand-name">Porn Fetch</span></a>
+                    <p>{{ _("Independent software. Made in Germany.") }}</p>
+                    <a href="{{ config.ONION_ORIGIN }}{{ site_path('/') }}" target="_blank" rel="noopener noreferrer" class="onion-link">{{ _("Onion service") if is_onion else _("Also on Tor") }} <span aria-hidden="true">↗</span></a>
+                </div>
+                <nav class="footer-links" aria-label="{{ _("Legal and project links") }}">
+                    <div>
+                        <h2>{{ _("Product") }}</h2>
+                        <ul>
+                            <li><a {{ site_link("/download") }}>{{ _("Download") }}</a></li>
+                            <li><a {{ site_link("/guides") }}>{{ _("Guides") }}</a></li>
+                            <li><a {{ site_link("/help") }}>{{ _("Help") }}</a></li>
+                            <li><a {{ site_link("/releases") }}>{{ _("Release notes") }}</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h2>{{ _("Project") }}</h2>
+                        <ul>
+                            <li><a {{ site_link("/about") }}>{{ _("About") }}</a></li>
+                            <li><a href="https://docs.echteralsfake.me{{ '/' ~ website_language if website_language in ('de', 'es', 'hi', 'zh-hans') else '' }}/transparency/">{{ _("AI Transparency") }}</a></li>
+                            <li><a href="https://github.com/EchterAlsFake/Porn_Fetch" target="_blank" rel="noopener noreferrer">{{ _("App source ↗") }}</a></li>
+                            <li><a href="https://github.com/EchterAlsFake/Server" target="_blank" rel="noopener noreferrer">{{ _("Open-source server ↗") }}</a></li>
+                            <li><a href="{{ site_path('/static/notices/github-octicons.txt') }}">{{ _("Icon attribution") }}</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-legal">
+                        <h2>{{ _("Legal") }}</h2>
+                        <ul>
+                            <li><a {{ site_link("/impress") }}>{{ _("Impressum") }}</a></li>
+                            <li><a {{ site_link("/privacy_policy") }}>{{ _("Privacy") }}</a></li>
+                            <li><a {{ site_link("/terms") }}>{{ _("Terms") }}</a></li>
+                            <li><a {{ site_link("/refund_policy") }}>{{ _("Refund policy") }}</a></li>
+                            <li><a {{ site_link("/legal-statement") }}>{{ _("Legal statement") }}</a></li>
+                            <li><a class="withdrawal-link" {% if is_onion %}href="{{ config.APP_DOMAIN }}{{ site_path('/withdrawal') }}"{% else %}{{ site_link("/withdrawal") }}{% endif %}>{{ _("Withdraw from contract") }}</a></li>
+                        </ul>
+                    </div>
+                </nav>
             </div>
-            <nav class="footer-links" aria-label="{{ _("Legal and project links") }}">
-                <a {{ site_link("/download") }}>{{ _("Download") }}</a><a {{ site_link("/guides") }}>{{ _("Guides") }}</a><a {{ site_link("/help") }}>{{ _("Help") }}</a><a {{ site_link("/releases") }}>{{ _("Release notes") }}</a><a {{ site_link("/about") }}>{{ _("About") }}</a><a {{ site_link("/impress") }}>{{ _("Impress / Impressum") }}</a><a {{ site_link("/privacy_policy") }}>{{ _("Privacy / Datenschutz") }}</a><a {{ site_link("/terms") }}>{{ _("ToS / AGB") }}</a><a {{ site_link("/refund_policy") }}>{{ _("Refund policy") }}</a><a class="withdrawal-link" {% if is_onion %}href="{{ config.APP_DOMAIN }}{{ site_path('/withdrawal') }}"{% else %}{{ site_link("/withdrawal") }}{% endif %}>{{ _("Withdraw from contract") }}</a><a {{ site_link("/legal-statement") }}>{{ _("Legal statement") }}</a><a href="https://docs.echteralsfake.me{{ '/' ~ website_language if website_language in ('de', 'es', 'hi', 'zh-hans') else '' }}/transparency/">{{ _("AI Transparency") }}</a><a href="https://github.com/EchterAlsFake/Porn_Fetch" target="_blank" rel="noopener noreferrer">{{ _("App source ↗") }}</a><a href="https://github.com/EchterAlsFake/Server" target="_blank" rel="noopener noreferrer">{{ _("Open-source server ↗") }}</a><a href="{{ site_path('/static/notices/github-octicons.txt') }}">{{ _("Icon attribution") }}</a>
-            </nav>
             {% include "partials/platform_credits.html" %}
             <div class="footer-bottom"><span>© 2023–2026 Johannes Habel</span><span>{{ _("Source available under the published license. Earlier GPL copies retain their rights.") }}</span><span>{{ _("For adults 18+.") }}</span></div>
         </footer>

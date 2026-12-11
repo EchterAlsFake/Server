@@ -160,6 +160,15 @@ class LocalizedWebsiteTests(ServerTestCase):
                     self.assertEqual(Counter(re.findall(r"%\(\w+\)s", key)),
                                      Counter(re.findall(r"%\(\w+\)s", catalog[key])))
 
+    def test_translations_preserve_contact_email_addresses(self):
+        email = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}")
+        for locale in NON_ENGLISH:
+            for source, translation in catalog_for(locale).items():
+                addresses = email.findall(source)
+                if addresses:
+                    with self.subTest(locale=locale, source=source):
+                        self.assertCountEqual(addresses, email.findall(translation))
+
     def test_non_exempt_template_messages_are_in_every_catalog(self):
         exempt = {"terms", "terms_en", "terms_de", "privacy_policy", "privacy_policy_en",
                   "privacy_policy_de", "privacy_en", "privacy_de", "impress"}

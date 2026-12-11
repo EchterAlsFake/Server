@@ -1,136 +1,91 @@
-/* Device selector, platform suggestion, and compact sticky actions. No storage or tracking. */
 (() => {
-  'use strict';
   const guide = document.querySelector('.video-guide');
-  const opening = document.getElementById('guide-opening-actions');
-  const bar = document.querySelector('.guide-bottom-actions');
+  if (!guide) return;
 
+  const choices = [...guide.querySelectorAll('.guide-device-tab')];
+  const panels = [...guide.querySelectorAll('[data-guide-platform]')];
   const ua = navigator.userAgent;
-  const isAndroid = /Android/i.test(ua);
-  const isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-  const isDesktop = !isAndroid && !isIOS && /Win|Mac|Linux/i.test(navigator.platform || ua);
-  const detectedPlatform = isAndroid ? 'android' : (isIOS ? 'ios' : (isDesktop ? 'desktop' : 'all'));
+  const isiOS = /iPhone|iPad|iPod/i.test(ua) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const detected = isiOS ? 'ios' : /Android/i.test(ua) ? 'android' : 'desktop';
 
-  // Adapt hero free download and sticky bar for mobile users
-  if (isAndroid || isIOS) {
-    const mobileKey = isIOS ? 'ios' : 'android';
-    const card = document.querySelector(`.guide-platform-card[data-platform="${mobileKey}"]`);
-    const destination = card?.querySelector('a.btn')?.href;
-    const download = document.getElementById('guide-free-download');
-    if (download && destination) {
-      download.href = destination;
-      download.textContent = card.dataset.downloadLabel;
+  function activate(platform) {
+    for (const panel of panels) {
+      panel.hidden = platform !== 'all' && panel.dataset.guidePlatform !== platform;
     }
-    const stickyDownload = bar?.querySelector('[data-guide-free]');
-    if (stickyDownload && destination) {
-      stickyDownload.href = destination;
-      stickyDownload.textContent = card.dataset.freeLabel;
-    }
-    card?.classList.add('guide-suggested');
-  }
-
-  // Device selector management
-  if (guide) {
-    const tabs = document.querySelectorAll('.guide-device-tab');
-    if (tabs.length) {
-      guide.classList.add('js-platform-filter');
-
-      const selectPlatform = (platform, shouldScroll) => {
-        const valid = ['android', 'ios', 'desktop', 'cli', 'all'];
-        const target = valid.includes(platform) ? platform : 'all';
-        guide.setAttribute('data-active-platform', target);
-
-        tabs.forEach(tab => {
-          const isActive = tab.dataset.platform === target;
-          tab.classList.toggle('is-active', isActive);
-          if (isActive) tab.setAttribute('aria-current', 'true');
-          else tab.removeAttribute('aria-current');
-        });
-
-        if (shouldScroll) {
-          const targetEl = target === 'all'
-            ? document.getElementById('all-platforms') || guide
-            : document.querySelector(`[data-guide-platform="${target}"]`);
-          if (targetEl) {
-            targetEl.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
-          }
-        }
-      };
-
-      const platformForHash = () => {
-        const id = location.hash.slice(1);
-        const aliases = {ios: 'ios', desktop: 'desktop', all: 'all', 'all-platforms': 'all'};
-        if (aliases[id]) return aliases[id];
-        return document.getElementById(id)?.closest('[data-guide-platform]')?.dataset.guidePlatform;
-      };
-      selectPlatform(platformForHash() || detectedPlatform, false);
-
-      // Handle click events on tabs
-      tabs.forEach((tab, index) => {
-        tab.addEventListener('click', event => {
-          event.preventDefault();
-          selectPlatform(tab.dataset.platform, true);
-        });
-
-        // Keyboard navigation (ArrowLeft, ArrowRight)
-        tab.addEventListener('keydown', event => {
-          let nextIndex = index;
-          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
-            nextIndex = (index + 1) % tabs.length;
-          } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
-            nextIndex = (index - 1 + tabs.length) % tabs.length;
-          } else if (event.key === 'Home') {
-            nextIndex = 0;
-          } else if (event.key === 'End') {
-            nextIndex = tabs.length - 1;
-          } else {
-            return;
-          }
-          event.preventDefault();
-          tabs[nextIndex].focus();
-          selectPlatform(tabs[nextIndex].dataset.platform, false);
-        });
-      });
-
-      // Handle jump links across the page (TOC, card jumps, etc.)
-      document.addEventListener('click', event => {
-        const link = event.target.closest('a[href^="#"]');
-        if (!link || link.classList.contains('guide-device-tab')) return;
-        const targetId = link.getAttribute('href').slice(1);
-        const target = document.getElementById(targetId);
-        const matched = targetId === 'all-platforms' ? 'all'
-          : target?.closest('[data-guide-platform]')?.dataset.guidePlatform;
-        if (matched) selectPlatform(matched, false);
-      });
-
-      window.addEventListener('hashchange', () => {
-        const platform = platformForHash();
-        if (platform) {
-          selectPlatform(platform, false);
-          document.getElementById(location.hash.slice(1))?.scrollIntoView();
-        }
-      });
+    for (const choice of choices) {
+      if (choice.dataset.platform === platform) choice.setAttribute('aria-current', 'true');
+      else choice.removeAttribute('aria-current');
     }
   }
 
-  // Sticky bottom action bar visibility
-  if (!bar || !opening || !('IntersectionObserver' in window)) return;
-  let openingPassed = false;
-  const visibleActions = new Set();
-  const update = () => {
-    bar.hidden = !openingPassed || visibleActions.size > 0;
-  };
-  const openingObserver = new IntersectionObserver(([entry]) => {
-    openingPassed = !entry.isIntersecting && entry.boundingClientRect.bottom < 0;
-    update();
+  function restore() {
+    const id = location.hash.slice(1);
+    const target = document.getElementById(id);
+    const platform = target?.closest('[data-guide-platform]')?.dataset.guidePlatform;
+    const aliases = {ios: 'ios', desktop: 'desktop', all: 'all', 'all-platforms': 'all',
+      'mobile-downloads': isiOS ? 'ios' : 'android'};
+    const selected = choices.find(choice => choice.hasAttribute('aria-current'));
+    activate(platform || aliases[id] || history.state?.guidePlatform ||
+      (id && selected?.dataset.platform) || detected);
+  }
+
+  function choose(link) {
+    const platform = link.dataset.platform;
+    activate(platform);
+    if (location.hash !== link.hash) {
+      history.pushState({...history.state, guidePlatform: platform}, '', link.hash);
+    }
+  }
+
+  choices.forEach((choice, index) => {
+    choice.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      choose(choice);
+    });
+    choice.addEventListener('keydown', event => {
+      const previous = (index + choices.length - 1) % choices.length;
+      const following = (index + 1) % choices.length;
+      const next = {ArrowLeft: previous, ArrowUp: previous, ArrowRight: following,
+        ArrowDown: following, Home: 0, End: choices.length - 1}[event.key];
+      if (next === undefined) return;
+      event.preventDefault();
+      choices[next].focus();
+      choose(choices[next]);
+    });
   });
-  openingObserver.observe(opening);
-  const actionObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) visibleActions.add(entry.target);
-      else visibleActions.delete(entry.target);
-    }
-    update();
-  }, {rootMargin: '0px 0px 80px 0px'});
-  document.querySelectorAll('.guide-platform-grid .btn, .guide-comparison .btn, .site-footer').forEach(el => actionObserver.observe(el));
+  restore();
+  window.addEventListener('hashchange', restore);
+  window.addEventListener('popstate', restore);
+
+  const viewer = document.querySelector('.guide-viewer');
+  if (!viewer?.showModal) return;
+  const enlarged = viewer.querySelector('img');
+  const zoom = viewer.querySelector('.guide-zoom');
+  const scrollArea = viewer.querySelector('.guide-viewer-image');
+  let opener;
+  guide.addEventListener('click', event => {
+    const link = event.target.closest('.guide-image-link');
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    opener = link;
+    const preview = link.querySelector('img');
+    enlarged.src = link.href;
+    enlarged.alt = preview.alt;
+    enlarged.width = Number(preview.getAttribute('width'));
+    enlarged.height = Number(preview.getAttribute('height'));
+    zoom.setAttribute('aria-pressed', 'false');
+    scrollArea.classList.remove('actual-size');
+    viewer.showModal();
+    scrollArea.scrollTo(0, 0);
+  });
+  zoom.addEventListener('click', () => {
+    const actual = scrollArea.classList.toggle('actual-size');
+    zoom.setAttribute('aria-pressed', String(actual));
+  });
+  viewer.addEventListener('close', () => opener?.focus({preventScroll: true}));
+  viewer.addEventListener('click', event => {
+    if (event.target === viewer) viewer.close();
+  });
 })();
