@@ -9,14 +9,14 @@
   },
   "private": true,
   "dependencies": {
-    "@remotion/cli": "4.0.541",
-    "@remotion/motion-blur": "4.0.541",
+    "@remotion/cli": "4.0.549",
+    "@remotion/motion-blur": "4.0.549",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "remotion": "4.0.541"
+    "remotion": "4.0.549"
   },
   "devDependencies": {
-    "@remotion/eslint-config-flat": "4.0.541",
+    "@remotion/eslint-config-flat": "4.0.549",
     "@types/react": "19.3.0",
     "@types/web": "0.0.360",
     "eslint": "10.14.0",

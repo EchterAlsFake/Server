@@ -33,3 +33,10 @@ checks and the next action. Keep each field to one or two short sentences.
 Include branch and commit when useful. Reuse the UUID on retry. Keep secrets,
 transcripts and uncommitted code out. Bring canonical changes to the owner.
 <!-- knowledge:end -->
+
+## Changes and releases
+
+- Check the remote default branch and local worktrees before editing. Start each new task in a separate worktree from the current remote base. Resume an existing task from its published commit. Keep unrelated work intact.
+- Use the Python patch release in `.python-version`. Run `uv sync --locked` and `uv run --locked python -m unittest discover -s tests`. The [quality workflow](.github/workflows/quality.yml) also runs browser tests, release checks and dependency audits. For the promo project use `npm ci --ignore-scripts` in `porn-fetch-promo`.
+- Update dependency inputs and locks together. Keep the Remotion packages on one version. Run the existing audits without weakening thresholds. Use synthetic data for checkout and license tests.
+- Review explicit paths and the full branch diff. Publish only with authorization. Verify the remote task SHA against the local commit and report the CI result separately. A published branch still requires review before release. Never use a running service as the source checkout.
