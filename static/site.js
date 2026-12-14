@@ -173,7 +173,7 @@ const websitePath = path => websiteLocale === 'en' ? path : `/${websiteLocale}${
     if (!link || !link.href) return;
     const destination = new URL(link.href);
     const local = destination.origin === location.origin;
-    const path = destination.pathname.replace(/^\/(en|de|es|hi|zh-hans)(?=\/)/, '');
+    const path = destination.pathname.replace(/^\/(en|de|es|fr|nl|pt-br|hi|bn|zh-hans)(?=\/)/, '');
     let code;
     if (local && /^\/download\/?$/.test(path)) code = 'download-page';
     else if (local && /^\/porn_fetch\/?$/.test(path)) code = 'premium-page';

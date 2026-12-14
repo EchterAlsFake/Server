@@ -153,6 +153,14 @@ class ApplicationTests(ServerTestCase):
         self.assertIn(b"Patreon Shop and License Delivery", english.data)
         self.assertIn(b"Privex VPS &amp; WireGuard Transport", english.data)
         self.assertIn(b"my server in Germany", english.data)
+        self.assertIn(b"HTTPS ends on my Privex", english.data)
+        for response in (english, german):
+            self.assertIn(b"fallback.echteralsfake.me", response.data)
+            self.assertIn(b"downloads.pornfetch.to", response.data)
+            self.assertIn(b"182 UTC", response.data)
+            self.assertIn(b"Sec-GPC: 1", response.data)
+            self.assertNotIn(b"direct6.pornfetch.to", response.data)
+            self.assertNotIn(b"still-TLS-encrypted", response.data)
         self.assertIn(
             "Patreon Shop und Lizenzzustellung".encode(), german.data
         )
