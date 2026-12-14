@@ -1,4 +1,4 @@
-"""Optional IPv6-first links; onion visitors never contact the direct origin."""
+"""Optional dual-stack links. Onion visitors never contact the direct origin."""
 from flask import current_app
 
 from .onion import is_onion

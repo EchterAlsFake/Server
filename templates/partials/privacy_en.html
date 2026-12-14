@@ -28,7 +28,8 @@
         <p>{{ _("For checkout, activation forms and other dynamic requests, the VPS opens a new, verified HTTPS connection through WireGuard to my server in Germany (Pixel). It forwards the client IP address and the request. The response passes through the VPS too. Older download links on this site can pass through the Pixel to my file server (Acer).") }}</p>
 
         <h2>{{ _("4. Privex VPS & WireGuard Transport") }}</h2>
-        <p>{{ _("Normally, the VPS forwards encrypted connections to api.pornfetch.to and licenses.pornfetch.to to the Pixel and downloads.pornfetch.to to the Acer. These servers terminate HTTPS and receive the client IP address. During maintenance the VPS can terminate HTTPS itself to display the notice. Vodafone GmbH provides my German connection and can see the tunnel endpoints and traffic volume.") }}</p>
+        <p>{{ _("For api.pornfetch.to and licenses.pornfetch.to, the VPS normally forwards encrypted traffic to the Pixel. The Pixel terminates HTTPS and receives your IP address. During maintenance the VPS can terminate HTTPS to show a notice.") }}</p>
+        <p>{{ _("When you use downloads.pornfetch.to, your device can connect directly to my Acer server in Germany over IPv6. IPv4 traffic goes through Privex. In both cases the Acer terminates HTTPS and receives your IP address. Vodafone GmbH, my German internet provider, can see the connection endpoints and traffic volume, including your IP address for direct downloads.") }}</p>
         <p>{{ _("Privex and the data-centre/network operators involved in providing the VPS may process connection data required to route and secure the service, including:") }}</p>
         <ul>
             <li><strong>{{ _("Source and destination IP addresses") }}</strong> {{ _("— for traffic routing, service operation, and abuse prevention") }}</li>

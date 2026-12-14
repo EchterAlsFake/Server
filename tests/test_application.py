@@ -157,6 +157,8 @@ class ApplicationTests(ServerTestCase):
         for response in (english, german):
             self.assertIn(b"fallback.echteralsfake.me", response.data)
             self.assertIn(b"downloads.pornfetch.to", response.data)
+            self.assertIn(b"IPv4", response.data)
+            self.assertIn(b"IPv6", response.data)
             self.assertIn(b"182 UTC", response.data)
             self.assertIn(b"Sec-GPC: 1", response.data)
             self.assertNotIn(b"direct6.pornfetch.to", response.data)

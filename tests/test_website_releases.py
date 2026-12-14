@@ -31,7 +31,7 @@ class WebsiteReleaseTests(ServerTestCase):
         self.headers = {"Authorization": "Bearer synthetic-website-token"}
         self.payload = b"synthetic application package, not executable"
 
-    def test_ipv6_links_feature_switch_onion_and_csp(self):
+    def test_dual_stack_links_feature_switch_onion_and_csp(self):
         manifest = self.manifest()
         self.stage(manifest)
         self.upload(manifest)
@@ -39,16 +39,16 @@ class WebsiteReleaseTests(ServerTestCase):
         path = "/downloads/3.9.66/" + manifest["artifacts"][0]["filename"]
         with patch.dict(main.app.config, DIRECT_DOWNLOADS_ENABLED=True):
             response = self.client.get("/download/linux")
-            self.assertIn('href="https://direct6.pornfetch.to' + path + '"', response.text)
+            self.assertIn('href="https://downloads.pornfetch.to' + path + '"', response.text)
             self.assertIn('data-vps-url="' + path + '"', response.text)
-            self.assertIn("https://direct6.pornfetch.to", response.headers["Content-Security-Policy"])
+            self.assertIn("https://downloads.pornfetch.to", response.headers["Content-Security-Policy"])
             historic = self.client.get("/releases/3.9.66")
-            self.assertIn('href="https://direct6.pornfetch.to' + path + '"', historic.text)
+            self.assertIn('href="https://downloads.pornfetch.to' + path + '"', historic.text)
             onion = self.client.get("/download/linux", base_url=main.app.config["ONION_ORIGIN"])
-            self.assertNotIn('href="https://direct6.pornfetch.to', onion.text)
+            self.assertNotIn('href="https://downloads.pornfetch.to', onion.text)
             self.assertNotIn('data-direct-origin="https://', onion.text)
         with patch.dict(main.app.config, DIRECT_DOWNLOADS_ENABLED=False):
-            self.assertNotIn('href="https://direct6.pornfetch.to', self.client.get("/download/linux").text)
+            self.assertNotIn('href="https://downloads.pornfetch.to', self.client.get("/download/linux").text)
 
     def manifest(self, version="3.9.66", channel="beta", kind="gui", arch="x64"):
         return {

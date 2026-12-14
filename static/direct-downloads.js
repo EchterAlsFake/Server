@@ -1,4 +1,4 @@
-/* Probe the exact IPv6-only file before handing the transfer to the browser. */
+/* Probe the exact file on the download host before handing the transfer to the browser. */
 (() => {
   document.addEventListener('click', async event => {
     const link = event.target.closest('a[data-vps-url]');
@@ -19,7 +19,7 @@
         redirect: 'error', referrerPolicy: 'no-referrer', signal: controller.signal,
       });
       if (response.ok) destination = direct;
-    } catch (_) { /* IPv4-only, unavailable IPv6, or unavailable direct file. */ }
+    } catch (_) { /* The download host or file is unavailable. */ }
     finally {
       clearTimeout(timeout);
       delete link.dataset.checking;

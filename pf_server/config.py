@@ -98,7 +98,7 @@ def load_environment_config(
 
     app_domain, _ = _origin(source, "APP_DOMAIN", "https://pornfetch.to")
     paywarp_site_url, _ = _origin(source, "PAYWARP_SITE_URL", app_domain)
-    direct_origin, _ = _origin(source, "DIRECT_DOWNLOAD_ORIGIN", "https://direct6.pornfetch.to")
+    direct_origin, _ = _origin(source, "DIRECT_DOWNLOAD_ORIGIN", "https://downloads.pornfetch.to")
     if not direct_origin.startswith("https://"):
         raise ValueError("DIRECT_DOWNLOAD_ORIGIN must use HTTPS")
     onion_origin, onion_host = _origin(source, "ONION_ORIGIN", DEFAULT_ONION_ORIGIN)

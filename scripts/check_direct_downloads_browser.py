@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline Chromium checks for the production IPv6 download selector.
+"""Offline Chromium checks for the production download selector.
 
 Run with a Python environment containing Playwright and its Chromium browser.
 All browser requests are intercepted; no real downloads or network calls occur.
@@ -10,7 +10,7 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 ORIGIN = "https://pornfetch.to"
-DIRECT = "https://direct6.pornfetch.to"
+DIRECT = "https://downloads.pornfetch.to"
 PATH = "/downloads/3.9.66/app.zip"
 SCRIPT = (Path(__file__).parents[1] / "static/direct-downloads.js").read_text()
 HTML = f'''<a id="download" href="{DIRECT}{PATH}" data-vps-url="{PATH}">Download</a>

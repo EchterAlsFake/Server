@@ -28,7 +28,8 @@
         <p>Für Bestellungen, Aktivierungsformulare und andere dynamische Anfragen baut der VPS über WireGuard eine neue, geprüfte HTTPS-Verbindung zu meinem Server in Deutschland (Pixel) auf. Er übermittelt die IP-Adresse des Clients und die Anfrage an meinen Server in Deutschland. Auch die Antwort läuft über den VPS. Ältere Downloadlinks auf dieser Website können über den Pixel zu meinem Dateiserver (Acer) führen.</p>
 
         <h2>4. Privex-VPS &amp; WireGuard-Transport</h2>
-        <p>Im Normalbetrieb leitet der VPS verschlüsselte Verbindungen zu api.pornfetch.to und licenses.pornfetch.to an den Pixel und zu downloads.pornfetch.to an den Acer weiter. Dort endet HTTPS und der jeweilige Server erhält die IP-Adresse des Clients. Bei Wartungsarbeiten kann der VPS HTTPS selbst entschlüsseln, um den Wartungshinweis anzuzeigen. Vodafone GmbH stellt meinen deutschen Internetanschluss bereit und kann die Tunnelendpunkte und das Datenvolumen sehen.</p>
+        <p>Der VPS leitet verschlüsselte Verbindungen zu api.pornfetch.to und licenses.pornfetch.to normalerweise an den Pixel weiter. Dort endet HTTPS und der Pixel erhält Ihre IP-Adresse. Bei Wartungsarbeiten kann HTTPS auf dem VPS enden, damit er einen Hinweis anzeigen kann.</p>
+        <p>Bei downloads.pornfetch.to ist über IPv6 eine direkte Verbindung zu meinem Acer-Server in Deutschland möglich. IPv4 läuft über Privex. In beiden Fällen endet HTTPS auf dem Acer und er erhält Ihre IP-Adresse. Mein deutscher Internetanbieter Vodafone GmbH kann die Verbindungsendpunkte und das Datenvolumen sehen, bei direkten Downloads auch Ihre IP-Adresse.</p>
         <p>Privex und die an der Bereitstellung des VPS beteiligten Rechenzentrums- und Netzbetreiber können Verbindungsdaten verarbeiten, die für Routing und Absicherung des Dienstes erforderlich sind, darunter:</p>
         <ul>
             <li><strong>Quell- und Ziel-IP-Adressen</strong> — für Routing, Dienstbetrieb und Missbrauchsprävention</li>
