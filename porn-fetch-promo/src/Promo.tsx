@@ -189,7 +189,7 @@ const chapters = [
     to: 33.5,
     lead: "Your privacy.",
     accent: "Your choice.",
-    copy: "Encrypted DNS, Tor integration, SNI obfuscation and proxy controls.",
+    copy: "Choose encrypted DNS, Tor or a proxy. Check your connection.",
     label: "05 / PRIVACY CONTROLS",
   },
   {

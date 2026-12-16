@@ -16,7 +16,7 @@ from .countries import COUNTRY_OPTIONS
 from .http import normalized_hostname
 from .product_catalog import WEBSITES, WEBSITE_SUPPORT_VERSION
 from .guide_content import GUIDES, guide_path
-from .download_pages import render_download_page
+from .download_pages import render_download_page, request_catalog
 from .website_locale import language, site_path, split_language, translate
 
 pages_bp = Blueprint("pages", __name__)
@@ -70,8 +70,9 @@ def landing_page():
         error = translate("Confirm that you are at least 18 years old to continue.")
         if request.accept_mimetypes.best == "application/json":
             return jsonify({"error": error}), 400
+    published = any(item["version"] == WEBSITE_SUPPORT_VERSION for item in request_catalog()["releases"])
     return make_response(render_template(
-        "index.html", websites=WEBSITES, support_version=WEBSITE_SUPPORT_VERSION,
+        "index.html", release_published=published, websites=WEBSITES, support_version=WEBSITE_SUPPORT_VERSION,
         guide_links={guide["name"]: guide_path(key) for key, guide in GUIDES.items()},
         featured_guides=dict(list(GUIDES.items())[:5]), age_error=error,
     ), 400 if error else 200)

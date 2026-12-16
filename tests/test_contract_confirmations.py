@@ -180,6 +180,23 @@ class ContractConfirmationTests(ServerTestCase):
                 self.assertNotIn('security_updates_en', data)
                 self.assertNotIn('12 months', data['terms_en'])
 
+    def test_product_snapshot_matches_the_public_support_table(self):
+        from pf_server.product_catalog import WEBSITES
+
+        with main.app.test_request_context("/"):
+            snapshot = contracts.terms_snapshot()
+        self.assertIn("Porn Fetch 4.1", snapshot["product"])
+        for label, column, status in (
+            ("Supported sites", 1, "Yes"),
+            ("Profiles / channels", 2, "Yes"),
+            ("Playlists / collections", 3, "Yes"),
+            ("Playlists / collections (Account only)", 3, "Account only"),
+            ("Account login", 4, "Yes"),
+            ("Short videos", 5, "Yes"),
+        ):
+            names = ", ".join(row[0] for row in WEBSITES if row[column] == status)
+            self.assertIn(f"{label} · {names}", snapshot["product"].splitlines())
+
     def test_price_change_changes_offer_digest(self):
         original = self.offer_digest()
         with patch('pf_server.offer.PREMIUM_PRICE_TEXT', '39.99'):

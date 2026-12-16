@@ -13,13 +13,13 @@ Save watch history, liked videos, and playlists from supported accounts.
 Filter by date, quality, or regular expression. Customize filenames.
 
 00:00:22.000 --> 00:00:26.500
-Set up encrypted DNS and proxies. Anonymous mode hides sensitive details on screen.
+Set up encrypted DNS and proxies. Hide sensitive details on screen.
 
 00:00:26.500 --> 00:00:29.000
 Tor can route supported connections through the Tor network.
 
 00:00:29.000 --> 00:00:33.500
-SNI fragmentation depends on the platform and network. Destination IP addresses can remain visible.
+Downloads can wait if the required connection drops.
 
 00:00:33.500 --> 00:00:36.500
 Select the HTTP version, browser identity, and network interface.

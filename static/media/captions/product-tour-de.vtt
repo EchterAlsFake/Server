@@ -13,13 +13,13 @@ Speichern Sie den Wiedergabeverlauf, mit „Gefällt mir“ markierte Videos und
 Filtern Sie nach Datum, Qualität oder regulärem Ausdruck und passen Sie Dateinamen an.
 
 00:00:22.000 --> 00:00:26.500
-Richten Sie verschlüsseltes DNS und Proxys ein. Der anonyme Modus verbirgt sensible Angaben auf dem Bildschirm.
+Richte verschlüsseltes DNS und Proxys ein. Blende sensible Angaben aus.
 
 00:00:26.500 --> 00:00:29.000
 Unterstützte Verbindungen lassen sich über das Tor-Netzwerk leiten.
 
 00:00:29.000 --> 00:00:33.500
-SNI-Fragmentierung hängt von der Plattform und vom Netzwerk ab. Ziel-IP-Adressen können sichtbar bleiben.
+Bricht die vorgeschriebene Verbindung ab, können Downloads warten.
 
 00:00:33.500 --> 00:00:36.500
 Wählen Sie HTTP-Version, Browserkennung und Netzwerkschnittstelle.

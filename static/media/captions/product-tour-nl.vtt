@@ -13,13 +13,13 @@ Sla kijkgeschiedenis, gelikete video's en afspeellijsten van ondersteunde accoun
 Filter op datum, kwaliteit of reguliere expressie. Pas bestandsnamen aan.
 
 00:00:22.000 --> 00:00:26.500
-Stel versleutelde DNS en proxy's in. De anonieme modus verbergt gevoelige gegevens op het scherm.
+Stel versleutelde DNS en proxy’s in. Verberg gevoelige gegevens op het scherm.
 
 00:00:26.500 --> 00:00:29.000
 Tor kan ondersteunde verbindingen via het Tor-netwerk leiden.
 
 00:00:29.000 --> 00:00:33.500
-SNI-fragmentatie is afhankelijk van het platform en het netwerk. Doel-IP-adressen kunnen zichtbaar blijven.
+Downloads kunnen wachten als de vereiste verbinding wegvalt.
 
 00:00:33.500 --> 00:00:36.500
 Selecteer de HTTP-versie, browseridentiteit en netwerkinterface.

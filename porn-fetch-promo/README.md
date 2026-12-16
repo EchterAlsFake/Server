@@ -38,10 +38,10 @@ The account scene clicks only provider tabs. The centered overlay reads:
 
 Privacy clicks and captions share one timing source in `src/tourContent.ts`:
 
-- 22.4–26.5s, Anonymous Mode: “Conceal sensitive details on your screen when other people are nearby”.
+- 22.4–26.5s, Screen privacy: “Conceal sensitive details on your screen when other people are nearby”.
 - 26.5–29s, Tor Integration: “Route supported connections through Tor”.
-- 29–33.5s, SNI Obfuscation: “Configure SNI fragmentation for supported connections*”.
-  The smaller note below reads: “* Support depends on your platform and network. Destination IP addresses may remain visible.”.
+- 29–33.5s, Protected connection: “Pause downloads if the required route drops.*”.
+  The smaller note below reads: “* Select a network interface, a proxy or Tor for all app traffic.”.
 
 Video URLs and titles are fictional. The filename template uses supported tokens:
 `$author - ${publish_dt:%Y-%m-%d} - $title`. All interaction is simulated locally.
@@ -54,7 +54,7 @@ Video URLs and titles are fictional. The filename template uses supported tokens
 - `src/AdvancedConfiguration.tsx`: filters, scroll and filename typing.
 - `src/Accounts.tsx`: provider pages, two-second holds and tab-only cursor clicks.
 - `src/Settings.tsx`: privacy, system and performance scenes.
-- `src/tourContent.ts`: privacy click times, explanations and exact SNI footnote.
+- `src/tourContent.ts`: privacy click times, explanations and protected connection note.
 - `src/FeatureOverlays.tsx`: centered account message and privacy explanation panels.
 - `src/FeaturePrimitives.tsx`: editable fields, checkboxes, spinners and cursors.
 

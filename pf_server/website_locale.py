@@ -14,6 +14,7 @@ from werkzeug.exceptions import HTTPException, MethodNotAllowed, NotFound
 from werkzeug.routing import RequestRedirect
 
 from .http import normalized_hostname
+from .product_catalog import PRODUCT_SITES
 
 LANGUAGES = {
     "en": "English",
@@ -246,7 +247,7 @@ def init_website_locale(app):
         newstyle=True,
     )
     app.jinja_env.globals.update(
-        site_path=site_path, site_link=site_link, site_text=translate,
+        product_sites=PRODUCT_SITES, site_path=site_path, site_link=site_link, site_text=translate,
         language_tag=language_tag, browser_messages=browser_messages, country_label=country_label,
         artifact_platform=artifact_platform, artifact_kind=artifact_kind,
     )

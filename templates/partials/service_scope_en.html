@@ -1,4 +1,10 @@
 <h3>{{ _("Features and requirements") }}</h3>
-<p>{{ _("Porn Fetch 3.9 downloads supported URLs to your device. Features vary between desktop, Android and CLI; source code alone does not promise a ready-to-run build. Free use offers up to 720p, one active download and the first five videos of public profiles, models, channels and playlists, before filters/ranges. Account collections are exempt. Android has no download history or statistics. MP4-only YouPorn videos with unknown resolution may require Premium.") }}</p>
-<p>{{ _("Video integrations: PornHub, Eporner, XNXX, XVideos, XHamster, SpankBang, YouPorn, Beeg, Porntrex, XFreeHD, RedTube, Thumbzilla, Tube8, EMPFlix and TNAFlix. Profiles/channels are supported except on Beeg and XFreeHD; profile types vary. Collections: PornHub, XVideos, YouPorn, RedTube, Thumbzilla and your XHamster account. Account features: PornHub, XVideos and XHamster. Shorts: PornHub and XHamster. PornHub/XFreeHD photo albums are CLI-only.") }}</p>
+<p>{{ _("Porn Fetch 4.1 downloads supported URLs to your device. Features vary by platform. Free use covers up to 720p, one active download and the first five videos of each public list before filters. Account lists are exempt. Some YouPorn MP4s of unknown resolution require Premium.") }}</p>
+<p>{{ _("Supported sites") }} · {{ product_sites.videos|join(", ") }}</p>
+<p>{{ _("Profiles / channels") }} · {{ product_sites.profiles|join(", ") }}</p>
+<p>{{ _("Playlists / collections") }} · {{ product_sites.collections|join(", ") }}</p>
+<p>{{ _("Playlists / collections") }} ({{ _("Account only") }}) · {{ product_sites.account_collections|join(", ") }}</p>
+<p>{{ _("Account login") }} · {{ product_sites.login|join(", ") }}</p>
+<p>{{ _("Short videos") }} · {{ product_sites.shorts|join(", ") }}</p>
+<p>{{ _("Sign in on 14 sites to browse your lists. Downloads require public access. Paid and private videos are blocked.") }} {{ _("PornHub and XFreeHD albums require the CLI. You can select individual pictures from PornTrex albums in Account.") }} {{ _("For public videos at 1080p or higher, sign in to EPorner and activate Porn Fetch Premium. Both are required. The source must offer that quality.") }}</p>
 <p>{{ _("No keyword search, HQporner/MissAV/unlisted integrations, third-party subscriptions, content rights, deleted or inaccessible videos are included. Supply any required accounts and permissions. Available quality depends on the source; no particular speed or success with every URL is guaranteed. Porn Fetch supplies software, not video content.") }}</p>

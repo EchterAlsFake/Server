@@ -13,13 +13,13 @@ Guarde el historial, los vídeos que le gustan y las listas de reproducción de 
 Filtre por fecha, calidad o expresión regular. Personalice los nombres de los archivos.
 
 00:00:22.000 --> 00:00:26.500
-Configure DNS cifrado y proxies. El modo anónimo oculta datos sensibles en pantalla.
+Configura el DNS cifrado y los proxies. Oculta los datos sensibles en pantalla.
 
 00:00:26.500 --> 00:00:29.000
 Las conexiones compatibles pueden pasar por la red Tor.
 
 00:00:29.000 --> 00:00:33.500
-La fragmentación de SNI depende de la plataforma y de la red. Las direcciones IP de destino pueden seguir visibles.
+Las descargas pueden esperar si se corta la conexión requerida.
 
 00:00:33.500 --> 00:00:36.500
 Seleccione la versión de HTTP, la identidad del navegador y la interfaz de red.

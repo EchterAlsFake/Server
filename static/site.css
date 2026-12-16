@@ -599,9 +599,10 @@ html.age-pending { overflow: hidden; scroll-behavior: auto; }
 .site-menu nav .withdrawal-link, .footer-links .withdrawal-link { color: var(--color-accent); font-weight: 650; text-decoration: underline; text-underline-offset: 3px; }
 .withdrawal-link:focus-visible { outline: 3px solid #ffc66d; outline-offset: 3px; }
 
-.android-account-screenshot { max-width: 320px; margin: 28px auto; }
-.android-account-screenshot img { display: block; width: 100%; height: auto; border-radius: 10px; }
-.android-account-screenshot figcaption { margin-top: 12px; font-size: var(--text-small); line-height: 1.7; color: #c0b3c9; }
+.android-previews { display: flex; flex-wrap: wrap; justify-content: center; gap: 24px; margin: 28px auto; }
+.android-previews figure { flex: 0 1 320px; min-width: 0; margin: 0; }
+.android-previews img { display: block; width: 100%; height: auto; border-radius: 10px; }
+.android-previews figcaption { margin-top: 12px; font-size: var(--text-small); line-height: 1.7; color: #c0b3c9; }
 
 .hero-lifetime { max-width: 680px; margin: 20px auto; color: var(--color-text-muted); line-height: 1.7; }
 .hero-lifetime strong { color: var(--color-text); }

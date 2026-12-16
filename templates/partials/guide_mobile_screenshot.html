@@ -1,9 +1,16 @@
-<figure class="guide-screenshot guide-mobile-screenshot">
-    <a href="{{ url_for('static', filename='media/guide-mobile-3.9.1.jpg') }}" aria-label="{{ _("Open full-size mobile Downloads screenshot") }}">
-        <picture>
-            <source type="image/webp" srcset="{{ url_for('static', filename='media/web/guide-mobile-3.9.1-360.webp') }} 360w, {{ url_for('static', filename='media/web/guide-mobile-3.9.1-720.webp') }} 720w" sizes="(max-width: 408px) calc(100vw - 48px), 360px">
-            <img src="{{ url_for('static', filename='media/guide-mobile-3.9.1.jpg') }}" alt="{{ _("Porn Fetch 3.9.1 mobile Downloads page with Add videos buttons and Downloads, Account, Settings and More navigation") }}" width="1200" height="2670" loading="lazy" decoding="async">
-        </picture>
-    </a>
-    <figcaption>{{ _("Porn Fetch 3.9.1 on mobile. Tap Add videos to enter a video, model or playlist link.") }}</figcaption>
-</figure>
+<div class="android-previews">
+    {% for name, title, alt, caption in [
+        ('guide-android-start', _("Open full-size mobile Downloads screenshot"), _("Porn Fetch %(platform)s Downloads screen with Add videos", platform="Android"), _("Tap Add videos in Downloads")),
+        ('android-account', _("Open full-size Android account screenshot"), _("Android account search and list of supported sites"), _("Choose a site in Account to connect it. Use Downloads for individual video links."))
+    ] %}
+    <figure>
+        <a href="{{ url_for('static', filename='media/' ~ name ~ '-4.1.0.png') }}" aria-label="{{ title }}">
+            <picture>
+                <source type="image/webp" srcset="{{ url_for('static', filename='media/web/' ~ name ~ '-4.1.0-360.webp') }} 360w, {{ url_for('static', filename='media/web/' ~ name ~ '-4.1.0-720.webp') }} 720w" sizes="(max-width: 368px) calc(100vw - 48px), 320px">
+                <img src="{{ url_for('static', filename='media/' ~ name ~ '-4.1.0.png') }}" alt="{{ alt }}" width="1080" height="2400" loading="lazy" decoding="async">
+            </picture>
+        </a>
+        <figcaption>{{ caption }}</figcaption>
+    </figure>
+    {% endfor %}
+</div>

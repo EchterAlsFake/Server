@@ -81,13 +81,10 @@
 .guide-image-link:hover { border-color: var(--color-accent); }
 .guide-crop { display: block; aspect-ratio: var(--crop-ratio, 720/160); overflow: hidden; }
 .guide-crop img { display: block; width: var(--crop-width, 100%); max-width: none; height: auto; transform: translate(var(--crop-left, 0%), var(--crop-offset, 0%)); }
-.crop-android-start { --crop-width: 155%; --crop-left: -35.5%; --crop-offset: -6.3%; --crop-ratio: 720/205; }
-.crop-android-folder { --crop-width: 165%; --crop-offset: -42%; --crop-ratio: 720/125; }
-.crop-android-add { --crop-offset: -20.5%; --crop-ratio: 720/335; }
-.crop-android-ready { --crop-width: 145%; --crop-offset: -30.8%; --crop-ratio: 720/147; }
-.crop-android-progress { --crop-width: 132%; --crop-offset: -30.2%; }
-.crop-android-files { --crop-offset: -12%; --crop-ratio: 900/660; }
-.crop-desktop { --crop-width: 245%; --crop-offset: -7.5%; --crop-ratio: 500/98; }
+.crop-android-start { --crop-width: 140%; --crop-left: -28.5%; --crop-offset: -7.5%; --crop-ratio: 720/185; }
+.crop-android-folder { --crop-offset: -79%; --crop-ratio: 720/225; }
+.crop-android-add { --crop-offset: -28%; --crop-ratio: 720/310; }
+.crop-desktop { --crop-width: 200%; --crop-offset: -7.2%; --crop-ratio: 9.3/1; }
 .crop-cli { --crop-ratio: 440/154; }
 .guide-enlarge { display: block; text-align: right; padding: 7px 12px; font-size: var(--text-caption); background: var(--color-surface); }
 .guide-method .guide-source, .video-guide .guide-byline { margin-block: 15px; font-size: var(--text-caption); }
@@ -97,7 +94,7 @@
 .guide-comparison + p { margin-top: 16px; }
 .video-guide summary { min-height: 44px; color: var(--color-text); font-weight: 550; }
 .video-guide summary:hover, .video-guide a:not(.btn):hover { color: #fff; }
-.video-guide .guide-lead { margin: 24px 0 0; }
+.guide-hero .guide-lead { max-width: 76ch; line-height: 1.5; }
 .guide-related ul { display: flex; flex-wrap: wrap; gap: 0 20px; list-style: none; padding: 0; }
 .guide-related a { display: inline-flex; align-items: center; min-height: 44px; font-size: var(--text-small); }
 .guide-viewer { padding: 0; color: var(--color-text); background: var(--color-surface); border: 1px solid #ffffff35; border-radius: 12px; width: fit-content; max-width: calc(100vw - 20px); max-height: 92dvh; overflow: hidden; }

@@ -75,7 +75,7 @@ def run():
                         expect(page.locator('#tab-ios')).to_be_visible()
                         expect(page.locator('#tab-desktop')).to_be_visible()
                         expect(page.locator('#tab-cli')).to_be_visible()
-                        expect(page.locator('#tab-all')).to_be_visible()
+                        expect(page.locator('.guide-all')).to_be_visible()
 
                         # Test platform selection: Switch to Android
                         page.locator('#tab-android').click()
@@ -84,7 +84,7 @@ def run():
                         expect(page.locator('#download-steps')).to_be_hidden()
 
                         # Verify compact tutorial screenshots in mobile steps
-                        step_preview = page.locator('#android .guide-phone-image > a').first.bounding_box()
+                        step_preview = page.locator('#android .guide-image-link').first.bounding_box()
                         assert step_preview["height"] <= 220, f"Tutorial screenshot height should be compact preview <= 220px, got {step_preview['height']}"
 
                         # Switch to iPhone
@@ -101,11 +101,12 @@ def run():
 
                         # Desktop layout check at 1024 and 1440
                         if width >= 1024:
-                            steps_box = page.locator('#download-steps .guide-steps').bounding_box()
-                            shot_box = page.locator('#download-steps .guide-screenshot img').bounding_box()
+                            steps_box = page.locator('#download-steps .guide-setup').bounding_box()
+                            shot_box = page.locator('#download-steps .guide-method').bounding_box()
                             assert shot_box["x"] > steps_box["x"] + steps_box["width"], "Desktop columns must not overlap"
                             assert abs(steps_box["y"] - shot_box["y"]) < 60, "Desktop steps and screenshot should be side-by-side in balanced two-column layout"
-                            assert shot_box["height"] <= 340, f"Desktop screenshot height should be constrained, got {shot_box['height']}"
+                            preview = page.locator('#download-steps .guide-image-link').bounding_box()
+                            assert preview["height"] <= 340, f"Desktop screenshot height should be constrained, got {preview['height']}"
 
                         # CLI and keyboard access to the selector.
                         page.locator('#tab-cli').click()
@@ -116,34 +117,40 @@ def run():
                         expect(page.locator('#tab-android')).to_be_focused()
                         expect(page.locator('#android')).to_be_visible()
                         page.keyboard.press('End')
-                        expect(page.locator('#tab-all')).to_be_focused()
+                        expect(page.locator('.guide-all')).to_be_focused()
 
                         # Switch to All platforms to verify all platforms accessible together
-                        page.locator('#tab-all').click()
+                        page.locator('.guide-all').click()
                         expect(page.locator('#android')).to_be_visible()
                         expect(page.locator('#iphone')).to_be_visible()
                         expect(page.locator('#download-steps')).to_be_visible()
                         assert page.locator('#iphone').bounding_box()['y'] < page.locator('#download-steps').bounding_box()['y']
 
-                        choice = page.locator('.guide-platforms a[href="/download/android"]')
+                        choice = page.locator('#android a[href="/download/android"]')
                         choice.focus()
                         expect(choice).to_be_focused()
                         assert choice.bounding_box()["height"] >= 44
 
-                        for image in page.locator('.guide-phone-image img').all():
+                        for image in page.locator('.guide-image-link img').all():
                             image.scroll_into_view_if_needed()
                             page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=image.element_handle())
                             assert image.evaluate("el => el.naturalWidth > 0")
 
-                        # Sticky bottom actions test
-                        page.locator('#troubleshooting').scroll_into_view_if_needed()
-                        expect(page.locator('.guide-bottom-actions')).to_be_visible()
-                        page.locator('.guide-comparison .btn').first.scroll_into_view_if_needed()
-                        expect(page.locator('.guide-bottom-actions')).to_be_hidden()
-                        page.locator('.site-footer').scroll_into_view_if_needed()
-                        expect(page.locator('.guide-bottom-actions')).to_be_hidden()
+                        # The inline links also work without JavaScript. With JS, check the
+                        # modal shows the actual full-size capture and restores keyboard focus.
+                        preview = page.locator('#android .guide-image-link').first
+                        preview.focus()
+                        page.keyboard.press('Enter')
+                        viewer = page.locator('.guide-viewer')
+                        expect(viewer).to_be_visible()
+                        expect(viewer.locator('img')).to_have_js_property('src', origin + preview.get_attribute('href'))
+                        viewer.locator('.guide-zoom').click()
+                        expect(viewer.locator('.guide-zoom')).to_have_attribute('aria-pressed', 'true')
+                        page.keyboard.press('Escape')
+                        expect(viewer).to_be_hidden()
+                        expect(preview).to_be_focused()
+                        expect(page.locator('.guide-comparison a[href="/download"]')).to_be_visible()
                         page.evaluate('scrollTo(0, 0)')
-                        expect(page.locator('.guide-bottom-actions')).to_be_hidden()
 
                         if provider == 'xvideos':
                             page.screenshot(path=f"/tmp/guide-{engine.name}-{width}.png")
@@ -165,9 +172,10 @@ def run():
                     expect(page.locator(tab_id)).to_have_attribute('aria-current', 'true')
                     expect(page.locator('#' + ('android' if platform == 'android' else 'iphone'))).to_be_visible()
                     expect(page.locator('#' + ('iphone' if platform == 'android' else 'android'))).to_be_hidden()
-                    expect(page.locator('#guide-free-download')).to_have_js_property('href', origin + '/download/' + platform)
+                    panel = '#android' if platform == 'android' else '#iphone'
+                    expect(page.locator(f'{panel} .guide-setup a.btn')).to_have_js_property('href', origin + '/download/' + platform)
                     if platform == 'ios':
-                        expect(page.locator('.guide-iphone-note')).to_contain_text('PC for sideloading')
+                        expect(page.locator('#iphone .guide-setup')).to_contain_text('Porn Fetch 4.1')
                     page.screenshot(path=f"/tmp/guide-{engine.name}-{platform}.png")
 
                     # Anchors into a hidden tutorial must reveal that platform.
@@ -187,17 +195,17 @@ def run():
                 expect(page.locator('#android')).to_be_visible()
                 expect(page.locator('#iphone')).to_be_visible()
                 expect(page.locator('#download-steps')).to_be_visible()
-                expect(page.locator('#guide-free-download')).to_have_attribute('href', '#mobile-downloads')
-                page.locator('#guide-free-download').click()
-                expect(page.locator('.guide-platforms a[href="/download/android"]')).to_be_in_viewport()
-                expect(page.locator('.guide-platforms a[href="/download/ios"]')).to_be_in_viewport()
-                page.locator('.site-menu summary').click()
-                expect(page.locator('.site-menu nav')).to_be_visible()
-                expect(page.locator('.guide-bottom-actions')).to_be_hidden()
+                expect(page.locator('#android .guide-setup a.btn')).to_have_attribute('href', '/download/android')
+                expect(page.locator('#iphone .guide-setup a.btn')).to_have_attribute('href', '/download/ios')
+                expect(page.locator('#cli')).to_be_visible()
+                link = page.locator('#android .guide-image-link').first
+                target = link.get_attribute('href')
+                link.click()
+                expect(page).to_have_url(origin + target)
                 context.close()
                 browser.close()
 
-        print(f'Browser tests passed: all {len(GUIDES)} guides, 5 viewport sizes (360, 390, 768, 1024, 1440), Android/iPhone defaults & switching, compact screenshots, sticky action controls, keyboard navigation, and no-JS fallback.')
+        print(f'Browser tests passed on {", ".join(engine.name for engine in engines)}: all {len(GUIDES)} guides, 5 viewport sizes (360, 390, 768, 1024, 1440), Android/iPhone defaults & switching, compact screenshots, full-size previews, keyboard navigation, and no-JS fallback.')
     finally:
         server.shutdown()
         fixture.tearDown()

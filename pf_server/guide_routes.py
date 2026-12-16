@@ -6,7 +6,7 @@ from flask import Blueprint, abort, render_template
 
 from .download_pages import load_catalog
 from .guide_content import GUIDES, GUIDE_DATE, GUIDE_VERSION, RELATED_GUIDES
-from .product_catalog import WEBSITES, WEBSITE_SUPPORT_VERSION
+from .product_catalog import ACCOUNT_LISTS, WEBSITES
 from .website_locale import language, translate
 from .website_releases import latest_artifacts
 
@@ -37,7 +37,7 @@ def localized_guides():
 
 @guides_bp.get("/guides")
 def index():
-    return render_template("guides.html", guides=localized_guides(), support_version=WEBSITE_SUPPORT_VERSION)
+    return render_template("guides.html", guides=localized_guides(), support_version=GUIDE_VERSION)
 
 
 @guides_bp.get("/guides/download-<provider>-videos")
@@ -52,7 +52,8 @@ def provider_guide(provider):
     updated_date = date.fromisoformat(updated)
     return render_template(
         "video_guide.html", guide=guide, provider=provider,
-        guide_date=updated, guide_version=guide.get("version", GUIDE_VERSION),
+        guide_date=updated, guide_version=GUIDE_VERSION,
+        account_lists=ACCOUNT_LISTS.get(provider, ()),
         related_guides={key: guides[key] for key in RELATED_GUIDES[provider]},
         guide_date_label=updated_date.strftime(GUIDE_DATE_FORMATS[language()]).lstrip("0"),
         supports_profiles=website[2] == "Yes", supports_collections=website[3] == "Yes",

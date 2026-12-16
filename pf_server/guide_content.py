@@ -7,20 +7,19 @@ The ordering is editorial priority, not a measured market-share claim.
 from .product_catalog import WEBSITE_SUPPORT_VERSION
 
 GUIDE_PUBLISHED = "2026-10-25"
-GUIDE_DATE = "2026-12-07"
-GUIDE_VERSION = "3.9.1"
-NEW_PROVIDER_GUIDE = {"version": WEBSITE_SUPPORT_VERSION, "published": "2026-11-18", "updated": GUIDE_DATE}
+GUIDE_DATE = "2026-12-15"
+GUIDE_VERSION = WEBSITE_SUPPORT_VERSION
+NEW_PROVIDER_GUIDE = {"version": "4.0.0", "published": "2026-11-18", "updated": GUIDE_DATE}
 
 # Each section contains a heading followed by independently authored paragraphs.
 GUIDES = {
     "pornhub": {
         "name": "PornHub",
         "summary": "Save a video, fetch a playlist, or use supported account collections.",
-        "intro": "To download a PornHub video with Porn Fetch, copy the full video-page URL, add it in the app, choose an available quality, and start the download. The file is saved on your device. For a playlist or model page, use the matching input instead of the single-video field.",
+        "intro": "Paste a PornHub video, Shorts, channel or playlist link into Porn Fetch. Choose the videos and quality, then start the download.",
         "sections": [
             ("PornHub video links, playlists, and model pages", [
                 "For a normal video, copy the page address containing view_video.php?viewkey=… rather than a search result or the site’s homepage. The app also routes supported embed links and individual short or shorties links as videos.",
-                "On Android, choose the corresponding URL type in Add videos. For a model, performer, user, or channel page, use Model URL. On desktop, put a playlist link in Playlist URL and choose Get Videos. Review the returned list before downloading it.",
                 "A public user page is not the same as that user’s uploaded-video tab. The selected tab and the upstream listing can affect which videos are returned. An empty listing does not necessarily mean the URL is malformed.",
             ]),
             ("Using your PornHub account", [
@@ -36,15 +35,14 @@ GUIDES = {
         "summary": "Download videos and shorts, fetch profiles, or open your account playlists.",
         "updated": GUIDE_DATE,
         "description": "Use Porn Fetch to download a video from an XHamster link. See which video and Moments links work and how to save a file on Android or desktop.",
-        "intro": "Copy the full page address of an individual XHamster video or supported Moment. In Porn Fetch, paste it into Video URL and choose Get Video. Once the video appears, pick an available quality and choose Download.",
+        "intro": "Copy the full XHamster video or Moment link. Open Add videos on your phone or Queue on desktop. Paste the link, select Get Video, then choose a quality and download.",
         "sections": [
             ("Which XHamster links should I use?", [
                 "Individual links under videos or movies are video inputs. Supported moments and shorts links also go through the single-video workflow. Copy the item’s address rather than the page listing many shorts.",
-                "Performer, creator, user, and channel pages use the Model URL type on Android, or Model URL on desktop. Directory pages and profile tabs for photos, albums, favorites, or shorts are not accepted as ordinary profile-video inputs.",
+                "Use the main creator, user or channel page. Photo, favorites and shorts tabs cannot load a profile’s videos.",
             ]),
             ("Downloading an XHamster account playlist", [
-                "XHamster collections are account-only in Porn Fetch. Open the account page, choose XHamster, and connect your own account. Use Get Liked Videos for liked videos, or paste your account playlist URL into Account playlist URL and choose Get Playlist Videos.",
-                "Do not put a my/playlists address into the public Playlist URL input. A public collection workflow and an authenticated account playlist are different features; only the account workflow is supported here.",
+                "Open Account, connect XHamster and select Account playlist. Paste your own my/playlists link there.",
             ]),
         ],
         "question": "Why does my XHamster playlist link fail?",
@@ -53,7 +51,7 @@ GUIDES = {
     "xvideos": {
         "name": "XVideos",
         "summary": "Save individual videos, fetch profiles and playlists, or connect an account.",
-        "intro": "To save an XVideos video, copy its full video-page URL and fetch it in Porn Fetch. Choose a quality from the returned video row, then download it to your output folder. Playlists, profiles, and account collections have their own inputs.",
+        "intro": "Paste the full XVideos link, choose a quality and download. For Watch later, history or likes, connect XVideos in Account.",
         "sections": [
             ("Videos, profiles, and playlists on XVideos", [
                 "The video input accepts supported XVideos video and embedframe links. For a performer, model, profile, or channel page, use Model URL. The router also recognizes supported username-style profile addresses.",
@@ -68,31 +66,31 @@ GUIDES = {
         "answer": "No. The current URL router explicitly rejects Quickies links. Use a supported regular video-page URL; the existence of a short-video feature on the website does not mean it is supported in Porn Fetch.",
     },
     "eporner": {
-        "name": "Eporner",
-        "summary": "Save individual videos and fetch supported performer or channel pages.",
+        "name": "EPorner",
+        "summary": "Save public videos and browse profiles, channels or your own playlists.",
         "updated": GUIDE_DATE,
-        "description": "Download Eporner videos with Porn Fetch on Android or desktop. Check which Eporner links work and why the available video quality can vary.",
-        "intro": "Copy the full page address of an Eporner video and keep the original capitalization of its video ID. Paste the link into Video URL in Porn Fetch and choose Get Video. Pick an available quality and choose Download.",
+        "description": "Download EPorner videos on Android, iPhone or desktop. Learn when 1080p needs sign-in and Premium, and what to do if the site limits requests.",
+        "intro": "Copy the entire EPorner video link, keeping uppercase and lowercase letters in the ID. Choose up to 720p without signing in.",
         "sections": [
-            ("Choosing an Eporner video or channel link", [
+            ("Choosing an EPorner video or channel link", [
                 "Supported video-address forms include video- followed by the video ID, hd-porn, embed, and localized porno-video paths. Copy the complete address so the video ID keeps its original letter casing.",
-                "For a performer or channel, use Model URL rather than Video URL. The router recognizes pornstar, pornostar, channel, and channels page forms. It does not expose Eporner search or playlist downloading.",
+                "For user uploads, copy the /profile/ link. Performer and channel pages also work.",
             ]),
-            ("Eporner quality depends on the available stream", [
-                "A resolution advertised on Eporner is not a promise that Porn Fetch can retrieve it. The app’s own quality help warns about Eporner restrictions above 720p. Choose from the qualities returned for the particular video; buying an app license does not remove website-side restrictions.",
+            ("EPorner quality depends on the available stream", [
+                "For public videos at 1080p or higher, sign in to EPorner and activate Porn Fetch Premium. Both are required. The source must offer that quality.",
             ]),
         ],
-        "question": "Will Premium unlock every Eporner resolution?",
-        "answer": "No. Premium removes the app’s higher-quality entitlement restriction, but it cannot make an unavailable source stream downloadable. Start with the qualities returned by the app rather than the resolution displayed on the website.",
+        "question": "Will Premium unlock every EPorner resolution?",
+        "answer": "No. Check the available streams. If EPorner returns HTTP 429, wait until the indicated retry time before trying again.",
     },
     "xnxx": {
         "name": "XNXX",
-        "summary": "Download videos or fetch supported profiles without an account-login workflow.",
-        "intro": "Porn Fetch downloads supported XNXX videos from their full page URLs. Fetch a video, review its available qualities, and save it locally. For a supported profile page, use the model input to load its videos first.",
+        "summary": "Save videos and browse profiles, likes and watch history.",
+        "intro": "Paste the full XNXX video link to choose a quality. To see several videos, use the public profile link.",
         "sections": [
             ("Use a video page or an individual XNXX profile", [
                 "Copy the complete video address, including its video identifier. The router recognizes supported video and video- address forms on XNXX hosts, including numbered xnxx domains.",
-                "Profile, user, users, and pornstar pages go through the profile workflow. The current app does not offer XNXX account login, playlists, shorts, or photo albums. If a page requires unsupported access, a Porn Fetch license does not add that access.",
+                "Likes and watch history can depend on data from the browser you used to watch the videos.",
             ]),
         ],
         "question": "Can I search XNXX from inside Porn Fetch?",
@@ -118,7 +116,7 @@ GUIDES = {
         "sections": [
             ("YouPorn watch links and collections", [
                 "Use a watch or embed link for a single video. Performer and channel pages belong in Model URL. For a collection, use Playlist URL with an individual collection address containing collections/videos/<numeric ID> or collection/videos/<numeric ID>.",
-                "A collections directory is not an individual collection. Porn Fetch does not provide YouPorn account login, shorts, or photo-album downloads.",
+                "Choose an individual collection. Sign in to browse your own collections and favorites.",
             ]),
             ("Why a YouPorn MP4 can require Premium", [
                 "Some YouPorn videos expose an MP4 without a known resolution. The app cannot treat an unknown resolution as a verified free-quality stream, so these MP4-only videos can require a Porn Fetch license even when you did not select a resolution above 720p.",
@@ -129,32 +127,31 @@ GUIDES = {
     },
     "beeg": {
         "name": "Beeg",
-        "summary": "Save individual video links; profiles and collections are unavailable.",
-        "intro": "Porn Fetch supports individual Beeg videos. Copy the full video-page address, fetch it with the video input, and download an available quality. Beeg profiles and playlists are not supported.",
+        "summary": "Download videos, browse creator pages or open your saved collections.",
+        "intro": "Paste a Beeg video link or a creator’s page to load their videos. Sign in to see saved collections and the creators you follow.",
         "sections": [
             ("Keep the complete Beeg video address", [
                 "Supported Beeg video paths contain a numeric video ID, either directly after the hostname or under video/. The ID can include a leading minus sign. Keep that sign and the rest of the page address when copying the link.",
-                "Use the Video URL type on Android, or Video URL on desktop. There is no Beeg account-login, profile, collection, shorts, or photo-album workflow in the current app.",
             ]),
             ("If a Beeg video does not load", [
-                "The app’s Strict Enforcement for content language setting disables API fetching, and its help specifically warns that providers such as Beeg can be affected. If you enabled it, turn it off and fetch the video again before changing unrelated settings.",
+                "Check your content language settings. Requiring a specific language can prevent Beeg from loading.",
             ]),
         ],
-        "question": "Can I paste a Beeg profile into Model URL?",
-        "answer": "No. Beeg support is limited to individual videos. Copy an individual video’s full page URL and use the video input.",
+        "question": "How do I load a Beeg creator page?",
+        "answer": "Copy the creator’s main page. Use Model URL on mobile or paste the link into Queue on desktop.",
     },
     "porntrex": {
-        "name": "Porntrex",
+        "name": "PornTrex",
         "summary": "Save a video or fetch supported model and channel pages.",
-        "intro": "To download a Porntrex video, paste its full video-page URL into Porn Fetch, fetch the video, and start a download at an available quality. Supported model and channel pages can also return a list of videos.",
+        "intro": "To download a PornTrex video, paste its full video-page URL into Porn Fetch, fetch the video, and start a download at an available quality. Supported model and channel pages can also return a list of videos.",
         "sections": [
-            ("Porntrex videos and model pages", [
+            ("PornTrex videos and model pages", [
                 "Individual video URLs use video/<numeric ID>. Copy that page address rather than a listing or category link. For a model or channel, the router recognizes model, models, channel, and channels paths; use the profile input for those.",
-                "The app does not offer Porntrex playlist fetching, login, shorts, or photo albums. For a page outside the supported URL types, use an individual video link instead.",
+                "Paste a playlist or member link to load public videos. Connect your account to select individual pictures from albums.",
             ]),
         ],
-        "question": "Why does a Porntrex model fetch return fewer videos than expected?",
-        "answer": "Check Max Result Limit and any duration, quality, date, or text filters. These settings can reduce a returned list. The result also depends on what the upstream model or channel page currently exposes.",
+        "question": "Why does a PornTrex model fetch return fewer videos than expected?",
+        "answer": "Check the result limit and filters. A channel can also have fewer public uploads than its total count suggests.",
     },
     "xfreehd": {
         "name": "XFreeHD",
@@ -175,11 +172,11 @@ GUIDES = {
     "redtube": {
         "name": "RedTube",
         "summary": "Save individual videos and fetch supported playlists or profiles.",
-        "intro": "Porn Fetch supports RedTube video links, individual playlists, and supported performer, channel, amateur, and user pages. Fetch the URL using the matching input, then review the videos and save the ones you want.",
+        "intro": "Paste a RedTube video, playlist or profile link. Select the videos to save, then choose a quality.",
         "sections": [
             ("Pick the matching RedTube input", [
                 "A normal RedTube video URL has a numeric path directly after the hostname. Use Video URL for that address. For an individual playlist, use Playlist URL rather than the video field.",
-                "Supported pornstar, channel, channels, amateur, user, and users pages use Model URL. A public user page is not an authenticated account: Porn Fetch does not provide RedTube login, shorts, or photo albums.",
+                "Open a channel, performer or user page to browse public uploads. Connect RedTube to browse your own playlists.",
                 "Some numeric user pages expose playlists publicly while their video feed requires login. The app’s documented profile checks do not claim successful video-list coverage for that user-page case. Use an accessible individual video or a supported performer or channel page instead.",
             ]),
         ],
@@ -202,12 +199,12 @@ GUIDES = {
     "tube8": {
         "name": "Tube8",
         "summary": "Download supported videos and fetch individual performer or user pages.",
-        "intro": "Porn Fetch can save supported Tube8 videos and fetch videos from supported profile pages. Copy a full video or profile URL, use the matching input, and review the returned entries before downloading.",
+        "intro": "Use a video or profile link from tube8.com, tube8.fr or tube8.es. To browse your lists, connect your tube8.com account.",
         "sections": [
             ("Tube8 video and profile addresses", [
                 "Supported single-video paths include porn-video/<numeric ID> and video/<numeric ID>. Performer, channel, amateur, user, and users pages use the profile workflow instead.",
                 "User-page results depend on the upstream page and available listing. The app’s profile diagnostics document Tube8 user-feed limitations, so an empty result is not a guarantee of a malformed URL. Try an individual video you can access.",
-                "Tube8 playlists, account login, shorts, and photo albums are unavailable in the current app.",
+                "Use a tube8.com account for favorites, history and subscriptions.",
             ]),
         ],
         "question": "What should I do when a Tube8 user page returns no videos?",
@@ -216,15 +213,15 @@ GUIDES = {
     "empflix": {
         "name": "EMPFlix",
         "summary": "Save individual videos and fetch supported profile or performer pages.",
-        "intro": "Copy an EMPFlix video-page URL into Porn Fetch to fetch its details and download an available quality. Supported profile and performer pages can also be loaded through the model input.",
+        "intro": "Paste an EMPFlix video or channel link. Connect your account to browse playlists and subscriptions.",
         "sections": [
             ("Choosing an EMPFlix page URL", [
                 "The router recognizes supported numeric video paths and legacy video<ID> or title-ID.html video addresses. Copy the full page URL rather than extracting a number from the title or substituting a category link.",
-                "Profile, pornstar, and pornstars page forms use Model URL. A performer directory without an individual profile is not enough. EMPFlix playlist downloading, account login, shorts, and photo albums are unavailable.",
+                "Open a profile, performer or channel page to load videos. Sign in for your own playlists.",
             ]),
         ],
         "question": "Does EMPFlix use the same profile inputs as TNAFlix?",
-        "answer": "There is overlap, but they are separate providers. EMPFlix supports the documented profile and performer inputs; do not assume that TNAFlix’s channel-page support applies to EMPFlix.",
+        "answer": "Both sites support profiles, performers and channels. Copy an individual page instead of the directory.",
     },
     "tnaflix": {
         "name": "TNAFlix",
@@ -233,17 +230,17 @@ GUIDES = {
         "sections": [
             ("TNAFlix video, profile, and channel links", [
                 "Supported video forms include numeric video paths, legacy video<ID> links, and title-ID.html addresses. Keep the entire page address when copying it into the single-video input.",
-                "Profile, pornstar, pornstars, channel, and channels pages go through the profile workflow. The app does not offer TNAFlix playlists, account login, shorts, or photo albums.",
+                "Use a profile, performer, channel or featured category link. Sign in to browse your playlists.",
             ]),
         ],
         "question": "Why is a TNAFlix category link rejected?",
-        "answer": "The app routes supported individual videos and profile or channel pages. Category directories and keyword searches are outside that workflow. Open a specific video or supported profile in your browser, then copy its address.",
+        "answer": "Open a featured category or a specific channel. General category directories and keyword searches are unsupported.",
     },
     "bellesa": {
         **NEW_PROVIDER_GUIDE,
         "name": "Bellesa",
         "summary": "Download videos or browse uploads from a channel or performer.",
-        "intro": "Copy the full Bellesa video URL into Video URL and choose an available quality after the video loads. To load a channel or performer’s videos, use Model URL.",
+        "intro": "Copy the full Bellesa video address. For a list of videos, copy a channel or performer link instead.",
         "sections": [
             ("Bellesa videos, channels and performers", [
                 "Use /videos/<id> for an individual video. A title slug after the ID is optional. For profiles, use /channels/<handle> or /performers/<handle> on bellesa.co or www.bellesa.co.",
@@ -256,7 +253,7 @@ GUIDES = {
         **NEW_PROVIDER_GUIDE,
         "name": "Porn.com",
         "summary": "Download native scenes or load a channel, performer or collection.",
-        "intro": "Paste a native Porn.com scene link into Video URL. Channel, performer and collection links can look alike, so choose the input for the type of page you opened.",
+        "intro": "Use a scene hosted on Porn.com. Links that send you to a different website may be skipped.",
         "sections": [
             ("Porn.com scenes and collections", [
                 "For a video, copy a /scene/<id> link, including the title slug if present. Paste channel and performer links into Model URL. Paste collection links into Playlist URL.",
@@ -269,7 +266,7 @@ GUIDES = {
         **NEW_PROVIDER_GUIDE,
         "name": "Porndoe",
         "summary": "Download MP4 videos or load performer and channel uploads.",
-        "intro": "Open a Porndoe video and paste its full address into Video URL. After the video loads, choose from the available MP4 qualities.",
+        "intro": "Paste the full Porndoe video address. When the video loads, choose one of the available MP4 qualities.",
         "sections": [
             ("Porndoe video and profile URLs", [
                 "Use /watch/<id> for videos. For performer and channel pages, paste /pornstars-profile/<slug> or /channel-profile/<slug> into Model URL. Localized Porndoe subdomains are supported.",
@@ -282,7 +279,7 @@ GUIDES = {
         **NEW_PROVIDER_GUIDE,
         "name": "Pornhat",
         "summary": "Download individual videos or load a model or channel page.",
-        "intro": "Paste a full Pornhat video address into Video URL and choose an available quality after it loads. Model and channel pages go in Model URL.",
+        "intro": "Paste the full Pornhat link to a video, model or channel. Links from pornhat.one are also supported.",
         "sections": [
             ("Pornhat video and profile URLs", [
                 "Use /video/<slug> for videos, /models/<slug> for models and /sites/<slug> for channels. The app accepts pornhat.com, pornhat.one and the de, fr, it, es, pt and hi subdomains of pornhat.com.",
@@ -295,20 +292,20 @@ GUIDES = {
         **NEW_PROVIDER_GUIDE,
         "name": "RedGIFs",
         "summary": "Save video clips from watch pages, user profiles, niches and public collections.",
-        "intro": "Paste a RedGIFs watch or embed link into Video URL. Direct MP4 links on media.redgifs.com also work. Choose from the qualities shown in Porn Fetch after the clip loads.",
+        "intro": "Paste a RedGIFs watch or embed link, or a direct MP4 link from media.redgifs.com. Then select the quality.",
         "sections": [
             ("RedGIFs users, niches and collections", [
                 "Paste a /users/<name> profile into Model URL. Use Playlist URL for /niches/<id> pages or public /users/<name>/collections/<id> links.",
             ]),
         ],
         "question": "Why do some items from a RedGIFs collection disappear?",
-        "answer": "Porn Fetch includes video clips and skips still images before applying the free five-video preview. Quality choices reflect the dimensions of the available MP4 files.",
+        "answer": "Public collections skip still images. In Account you can save liked GIFs as MP4 and liked images as JPEG.",
     },
     "youjizz": {
         **NEW_PROVIDER_GUIDE,
         "name": "YouJizz",
         "summary": "Download videos or load public uploads, verified performer pages and numbered lists.",
-        "intro": "Paste the full YouJizz video page or embed URL into Video URL. Use Model URL for a public user or performer page, and Playlist URL for a supported numbered list.",
+        "intro": "Paste a YouJizz video or embed link. Public user pages, verified performer pages and supported numbered lists can load several videos.",
         "sections": [
             ("YouJizz videos, profiles and numbered lists", [
                 "Video links use /videos/<slug>-<id>.html or /videos/embed/<id>. Open /profile/user/<id> or its /videos tab for public uploads. Copy performer links from the performer directory so the app can verify the /search/<name>-<page>.html address.",

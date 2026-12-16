@@ -1,13 +1,15 @@
-{% macro cropped_image(full, alt, crop, width, height) -%}
+{% macro cropped_image(full, alt, crop, width, height, preview=None) -%}
 <figure class="guide-figure">
     <a class="guide-image-link" href="{{ full }}" aria-label="{{ _('Open full screenshot: %(alt)s', alt=alt) }}">
-        <span class="guide-crop {{ crop }}"><img src="{{ full }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" loading="lazy" decoding="async"></span>
+        <span class="guide-crop {{ crop }}"><img src="{{ preview or full }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" loading="lazy" decoding="async"></span>
         <span class="guide-enlarge" aria-hidden="true">⛶ &nbsp;{{ _("View full screenshot") }}</span>
     </a>
 </figure>
 {%- endmacro %}
 
 {% macro phone_image(stage, crop, alt) -%}
-    {{ cropped_image(url_for('static', filename='media/web/guide-android-' ~ stage ~ '-3.9.1-720.webp'), alt,
-                     'crop-android-' ~ crop, 720, 1602) }}
+    {% set name = 'guide-android-' ~ stage ~ '-4.1.0' %}
+    {{ cropped_image(url_for('static', filename='media/' ~ name ~ '.png'), alt,
+                     'crop-android-' ~ crop, 1080, 2400,
+                     url_for('static', filename='media/web/' ~ name ~ '-720.webp')) }}
 {%- endmacro %}

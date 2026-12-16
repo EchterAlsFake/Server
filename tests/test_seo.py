@@ -11,7 +11,7 @@ from xml.etree import ElementTree
 
 from _support import ServerTestCase, main
 from pf_server.guide_content import GUIDES, GUIDE_DATE, guide_path
-from pf_server.product_catalog import WEBSITES
+from pf_server.product_catalog import ACCOUNT_LISTS, WEBSITES, WEBSITE_SUPPORT_VERSION
 
 
 class Page(HTMLParser):
@@ -270,6 +270,46 @@ class SEOTests(ServerTestCase):
                         self.assertNotEqual(translations[message], message)
                         self.assertIn(translations[message], rendered)
 
+    def test_41_account_lists_match_compatibility_and_localization(self):
+        from pf_server.website_locale import LANGUAGES, catalog_for, path_in_language
+
+        self.assertEqual(WEBSITE_SUPPORT_VERSION, "4.1.0")
+        expected = {"pornhub", "xhamster", "xvideos", "beeg", "eporner", "empflix",
+                    "tnaflix", "porntrex", "redgifs", "redtube", "tube8", "xnxx", "youjizz", "youporn"}
+        self.assertEqual(set(ACCOUNT_LISTS), expected)
+        self.assertEqual({row[0] for row in WEBSITES if row[4] == "Yes"},
+                         {GUIDES[key]["name"] for key in expected})
+        for locale in LANGUAGES:
+            catalog = catalog_for(locale)
+            for key, labels in ACCOUNT_LISTS.items():
+                with self.subTest(locale=locale, provider=key):
+                    html = unescape(self.get(path_in_language(guide_path(key), locale)).text)
+                    for label in labels:
+                        translated = label if locale == "en" else catalog[label]
+                        self.assertIn(f"<li>{translated}</li>", html)
+        self.assertNotIn('id="account-heading"', self.get(guide_path("xfreehd")).text)
+        self.assertIn("activate Porn Fetch Premium", self.get(guide_path("eporner")).text)
+        self.assertIn("HTTP 429", self.get(guide_path("eporner")).text)
+
+    def test_product_version_does_not_invent_release_or_translation(self):
+        version = WEBSITE_SUPPORT_VERSION
+        path = f"/releases/{version}"
+        for unavailable in (False, True):
+            data = {"releases": [], "unavailable": unavailable}
+            with patch("pf_server.download_pages.load_catalog", return_value=data):
+                page = Page(self.get("/de/").text)
+                self.assertIn("/de/releases", page.links)
+                self.assertNotIn(path, page.links)
+                self.assertNotIn("/de" + path, page.links)
+                app = next(item for item in page.structured[0]["@graph"] if item["@type"] == "SoftwareApplication")
+                self.assertEqual(app["softwareVersion"], version)
+                self.assertEqual(app["screenshot"], self.origin + "/static/media/downloads.png")
+        release = {"version": version, "channel": "stable", "notes": "Release notes"}
+        with patch("pf_server.download_pages.load_catalog", return_value={"releases": [release], "unavailable": False}):
+            self.assertIn(path, Page(self.get("/de/").text).links)
+            release["notes_i18n"] = {"de": "Versionshinweise"}
+            self.assertIn("/de" + path, Page(self.get("/de/").text).links)
+
     def test_release_note_alternates_require_localized_content(self):
         release = {"version": "4.0.0", "notes": "Original notes", "channel": "stable",
                    "artifacts": [], "commit": "abcdef", "published_at": "2026-11-18"}
@@ -300,6 +340,59 @@ class SEOTests(ServerTestCase):
                     self.assertTrue(translation.strip())
                     self.assertEqual(Counter(pattern.findall(translation)), Counter(pattern.findall(source)))
                     self.assertNotIn("%", pattern.sub("", translation))
+
+    def test_compatibility_and_upgrade_help_in_each_language(self):
+        from pf_server.website_locale import LANGUAGES, catalog_for, path_in_language
+
+        legend = "Yes = supported · — = unavailable · Scroll horizontally on smaller screens →"
+        for locale in LANGUAGES:
+            with self.subTest(locale=locale):
+                catalog = catalog_for(locale)
+                yes = catalog.get("Yes", "Yes")
+                self.assertNotEqual(yes, catalog.get("No", "No"))
+                self.assertEqual(catalog.get(legend, legend).split("=")[0].strip(), yes)
+                home = unescape(self.get(path_in_language("/", locale)).text)
+                self.assertEqual(home.count(f'<td class="supported">{yes}</td>'),
+                                 sum(row.count("Yes") for row in WEBSITES))
+                help_page = unescape(self.get(path_in_language("/help", locale)).text)
+                self.assertIn(catalog.get("Updating to Porn Fetch 4.1", "Updating to Porn Fetch 4.1"), help_page)
+                for marker in (".unverified-", "settings.json", "config.ini", "Tor", "DNS", "HTTPS"):
+                    self.assertIn(marker, help_page)
+                self.assertIn(path_in_language(guide_path("eporner"), locale), Page(help_page).links)
+
+    def test_privacy_disclosure_in_published_languages(self):
+        from pf_server.website_locale import path_in_language, published_languages
+
+        with main.app.app_context():
+            locales = published_languages("/privacy_policy")
+        self.assertIn("es", locales)
+        for locale in locales:
+            with self.subTest(locale=locale), patch.dict(main.app.config, WEBSITE_REQUEST_ANALYTICS_ENABLED=True):
+                html = self.get(path_in_language("/privacy_policy", locale)).text
+                for field in ("GlitchTip", "errors.ops.echteralsfake.me", "PocketBase", "90", "4.1",
+                              "Google Search Console", "PayWarp", "https://paywarp.app/privacy"):
+                    self.assertIn(field, html)
+                if locale != "en":
+                    for fragment in ("Error reporting is optional", "I keep reports on my own",
+                                     "GlitchTip is configured to retain", "Former visitor statistics",
+                                     "Aggregate website request statistics", "PayWarp payments",
+                                     "Tor payment restriction"):
+                        self.assertNotIn(fragment, html)
+
+    def test_translations_preserve_package_ids_commands_and_checksums(self):
+        from pf_server.android_updates import ABIS
+        from pf_server.website_locale import LANGUAGES, catalog_for
+
+        tokens = (*ABIS, "ARMv7", "ARM64", "x64", "aarch64", "uname -m",
+                  "QMaintenanceTool", "Porn_Fetch_CLI.py", "SHA-256", "Windows 10", "Android 9")
+        for locale in LANGUAGES:
+            catalog = catalog_for(locale)
+            for abi in ABIS:
+                self.assertEqual(catalog.get(abi, abi), abi, locale)
+            for source, translation in catalog.items():
+                for token in tokens:
+                    if token in source:
+                        self.assertIn(token, translation, (locale, source))
 
     def test_canonicals_drop_query_strings_and_ignore_forwarded_host_input(self):
         response = self.get(guide_path("pornhub") + "?utm_source=test", headers={"Host": "other.example"})
@@ -344,14 +437,14 @@ class SEOTests(ServerTestCase):
         for provider in GUIDES:
             response = self.get(guide_path(provider))
             page = Page(response.text)
-            self.assertIn("Porn Fetch 3.9.1", response.text)
+            self.assertIn(f"Porn Fetch {WEBSITE_SUPPORT_VERSION}", response.text)
             self.assertNotIn("published beta", response.text)
             self.assertNotIn("old 3.8 release", response.text)
             self.assertIn('Download for Free', response.text)
             self.assertIn('Get Premium (lifetime)', response.text)
             self.assertNotIn('Get Porn Fetch for your device', response.text)
             self.assertNotIn("?channel=beta", response.text)
-            for platform in ("windows", "macos", "linux", "android", "cli"):
+            for platform in ("windows", "macos", "linux", "android", "ios", "cli"):
                 self.assertIn("/download/" + platform, page.links)
             related = RELATED_GUIDES[provider]
             self.assertEqual(len(set(related)), 4)
@@ -362,16 +455,16 @@ class SEOTests(ServerTestCase):
             self.assertEqual(article["datePublished"], GUIDES[provider].get("published", GUIDE_PUBLISHED))
             self.assertEqual(article["image"], page.meta["og:image"])
             self.assertEqual(page.meta["og:image"], page.meta["twitter:image"])
-            self.assertIn('media/guide-desktop-3.9.1.png', response.text)
+            self.assertIn('media/downloads.png', response.text)
             image_path = Path(main.app.static_folder) / urlsplit(article["image"]).path.removeprefix("/static/")
             self.assertTrue(image_path.is_file())
 
     def test_android_screenshot_and_current_release_instructions(self):
         from pathlib import Path
-        screenshot = "/static/media/android-account.jpg"
+        screenshot = "/static/media/android-account-4.1.0.png"
         for provider in GUIDES:
             response = self.get(guide_path(provider))
-            self.assertIn("Porn Fetch 3.9.1", response.text)
+            self.assertIn(f"Porn Fetch {WEBSITE_SUPPORT_VERSION}", response.text)
             self.assertNotIn("published beta", response.text)
             self.assertNotIn("old 3.8 release", response.text)
             self.assertIn('Download for Free', response.text)
@@ -380,15 +473,20 @@ class SEOTests(ServerTestCase):
             self.assertIn("saved to your selected folder automatically", response.text)
             self.assertNotIn("A completed card also has", response.text)
             self.assertNotIn(screenshot, response.text)
-            for stage in ("start", "add", "ready", "downloading"):
-                filename = f"web/guide-android-{stage}-3.9.1-720.webp"
-                self.assertIn(filename, response.text)
-                self.assertTrue((Path(main.app.static_folder) / "media" / filename).is_file())
-            self.assertIn("web/guide-android-files.webp", response.text)
+            for stage in ("start", "add"):
+                name = f"guide-android-{stage}-4.1.0"
+                for filename in (f"{name}.png", f"web/{name}-720.webp"):
+                    self.assertIn(filename, response.text)
+                    self.assertTrue((Path(main.app.static_folder) / "media" / filename).is_file())
+            self.assertIn("Expand Output", response.text)
+            self.assertNotIn("3.9.1", response.text)
+            self.assertIn("Ctrl+L", response.text)
         android = self.get("/download/android")
         self.assertIn(screenshot, android.text)
-        for filename in ("android-account.jpg", "web/android-account-360.webp", "web/android-account-720.webp"):
-            self.assertTrue((Path(main.app.static_folder) / "media" / filename).is_file())
+        for name in ("android-account-4.1.0", "guide-android-start-4.1.0"):
+            for filename in (f"{name}.png", f"web/{name}-360.webp", f"web/{name}-720.webp"):
+                self.assertIn(filename, android.text)
+                self.assertTrue((Path(main.app.static_folder) / "media" / filename).is_file())
         self.assertIn("first five videos", self.get(guide_path("xvideos")).text)
 
     def test_mobile_guides_preserve_search_content_and_explain_ios_compatibility_before_purchase(self):
@@ -399,16 +497,19 @@ class SEOTests(ServerTestCase):
             self.assertLess(html.index('id="iphone"'), html.index('id="download-steps"'))
             self.assertLess(html.index('id="all-platforms"'), html.index('id="android"'))
             article = html[html.index('<article class="product-document video-guide">'):]
-            self.assertLess(article.index("4.0.1 does not work on iOS"), article.index('href="/porn_fetch"'))
-            self.assertNotIn('/download/ios', article)
+            self.assertLess(article.index("Use Porn Fetch 4.1 or later on iOS 15+"), article.index('href="/porn_fetch"'))
+            self.assertIn('/download/ios', article)
+            self.assertIn('On My iPhone', article)
+            self.assertNotIn('does not work on iOS', article)
             self.assertNotIn('guide-ios-', html)
             self.assertIn("Up to 10 active installations", html)
-            self.assertIn("Files by Google", article)
+            self.assertIn("Downloads/Porn Fetch", article)
             for heading, paragraphs in GUIDES[provider]["sections"]:
                 self.assertIn(heading, html)
             metadata = Page(html)
             self.assertIn("Android", metadata.meta["description"])
-            self.assertNotIn("iPhone", metadata.meta["description"])
+            self.assertEqual(metadata.meta["og:image:width"], "720")
+            self.assertEqual(metadata.meta["og:image:height"], "1600")
             self.assertIn("Android", metadata.meta["og:image:alt"])
         home = self.get("/").text
         self.assertNotIn('class="guide-surface', home)

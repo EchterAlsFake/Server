@@ -34,7 +34,7 @@ class SimplifiedUXTests(ServerTestCase):
         page = self.client.get('/').text
         for text in ('Download Free', 'up to 720p', 'One active download', '5-video preview',
                      'A perpetual Premium license', 'periodic online validation',
-                     'No subscription or renewal payments', 'none guarantees anonymity', 'IP-derived check values'):
+                     'No subscription or renewal payments', 'none guarantees anonymity', 'aggregate website traffic counts'):
             self.assertIn(text, page)
         self.assertLess(page.index('id="features"'), page.index('id="websites"'))
         self.assertLess(page.index('id="websites"'), page.index('id="premium"'))

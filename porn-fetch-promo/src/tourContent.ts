@@ -4,7 +4,7 @@ export const privacySteps = [
   {
     at: 0.4,
     until: 4.5,
-    label: "Anonymous Mode",
+    label: "Screen privacy",
     copy: "Conceal sensitive details on your screen when other people are nearby",
   },
   {
@@ -16,9 +16,9 @@ export const privacySteps = [
   {
     at: 7,
     until: 11.5,
-    label: "SNI Obfuscation",
-    copy: "Configure SNI fragmentation for supported connections*",
+    label: "Protected connection",
+    copy: "Pause downloads if the required route drops.*",
     footnote:
-      "* Support depends on your platform and network. Destination IP addresses may remain visible.",
+      "* Select a network interface, a proxy or Tor for all app traffic.",
   },
 ] as const;

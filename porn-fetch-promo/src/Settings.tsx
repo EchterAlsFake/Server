@@ -21,7 +21,7 @@ export const PrivacySettings = () => {
     <SettingsWindow active="Privacy" scrollSize={0.93}>
       <SettingsRow top={0}>
         <Check
-          label="Anonymous Mode"
+          label="Hide sensitive details on screen"
           checked={t >= privacySteps[0].at}
           focus={t >= privacySteps[0].at && t < privacySteps[0].until}
         />
@@ -40,108 +40,32 @@ export const PrivacySettings = () => {
         />
       </SettingsRow>
       <SettingsRow top={220}>
-        <Check
-          label="Route License / Update checking through .onion domain"
-          checked
-        />
+        <Field name="Tor routing" value="All app traffic" style={{ flex: 1 }}>
+          All app traffic
+        </Field>
       </SettingsRow>
       <SettingsRow top={278}>
-        <Field
-          name="Primary encrypted DNS"
-          value="https://dns.mullvad.net/dns-query"
-          style={{ flex: 1 }}
-        >
-          <span
-            style={{
-              position: "absolute",
-              top: -10,
-              left: 10,
-              background: "#1b1b1e",
-              padding: "0 5px",
-              fontSize: 13,
-              color: "#77777a",
-            }}
-          >
-            Enter Primary DNS (Must support DNS over HTTPS)
-          </span>
-          https://dns.mullvad.net/dns-query
+        <Field name="Primary DNS server" value="Applied Privacy" style={{ flex: 1 }}>
+          Primary DNS server · Applied Privacy
         </Field>
       </SettingsRow>
       <SettingsRow top={340}>
-        <Field
-          name="Fallback encrypted DNS"
-          value="https://dns.quad9.net/dns-query"
-          style={{ flex: 1 }}
-        >
-          <span
-            style={{
-              position: "absolute",
-              top: -10,
-              left: 10,
-              background: "#1b1b1e",
-              padding: "0 5px",
-              fontSize: 13,
-              color: "#77777a",
-            }}
-          >
-            Enter Fallback DNS (Must support DNS over HTTPS)
-          </span>
-          https://dns.quad9.net/dns-query
+        <Field name="Backup DNS server" value="None" style={{ flex: 1 }}>
+          Backup DNS server · None
         </Field>
       </SettingsRow>
       <SettingsRow top={407}>
         <Check
-          label="SNI Obfuscation"
+          label="Require a protected connection"
           checked={t >= privacySteps[2].at}
           focus={t >= privacySteps[2].at && t < privacySteps[2].until}
         />
       </SettingsRow>
-      <div
-        style={{
-          position: "absolute",
-          top: 462,
-          left: 8,
-          display: "flex",
-          gap: 27,
-          alignItems: "center",
-          fontSize: 16,
-          color: t >= privacySteps[2].at ? "#f7f7f8" : "#67676b",
-        }}
-      >
-        {[
-          "Lite SNI Obfuscation",
-          "Strict SNI Obfuscation (Requires Admin / root rights)",
-        ].map((label, i) => (
-          <div
-            key={label}
-            style={{ display: "flex", alignItems: "center", gap: 8 }}
-          >
-            <span
-              style={{
-                width: 17,
-                height: 17,
-                border: `2px solid ${t >= privacySteps[2].at && i === 0 ? PINK : "#626264"}`,
-                borderRadius: "50%",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-              }}
-            >
-              {t >= privacySteps[2].at && i === 0 && (
-                <span
-                  style={{
-                    width: 9,
-                    height: 9,
-                    background: PINK,
-                    borderRadius: "50%",
-                  }}
-                />
-              )}
-            </span>
-            {label}
-          </div>
-        ))}
-      </div>
+      <SettingsRow top={462}>
+        <Field name="Post-quantum key exchange" value="Prefer" style={{ flex: 1 }}>
+          Post-quantum key exchange · Prefer
+        </Field>
+      </SettingsRow>
       <SettingsRow top={519}>
         <Pill
           name="Set up proxy"

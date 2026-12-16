@@ -180,12 +180,23 @@ def run(browser_name="chromium"):
             page.screenshot(
                 path="/tmp/porn-fetch-downloads-desktop.png", full_page=True
             )
+            page.locator(".device-switcher > summary").click()
             page.locator('[data-platform="android"]').click()
+            expect(page).to_have_url(origin + "/download/android")
             expect(page.locator("#android .primary-cta")).to_have_attribute(
                 "href", "/downloads/3.9.66/PornFetch_android_GUI_arm64.apk"
             )
             expect(page.locator(".primary-cta:visible")).to_have_count(1)
+            page.get_by_text("Preview the Android app", exact=True).click()
+            previews = page.locator("#android .android-previews img")
+            expect(previews).to_have_count(2)
+            for image in previews.all():
+                image.scroll_into_view_if_needed()
+                image.evaluate("el => el.decode()")
+                expect(image).to_be_visible()
+            page.locator(".device-switcher > summary").click()
             page.locator('[data-platform="ios"]').click()
+            expect(page).to_have_url(origin + "/download/ios")
             expect(page.locator("#ios .ios-warning")).to_contain_text(
                 "Official native GUI"
             )

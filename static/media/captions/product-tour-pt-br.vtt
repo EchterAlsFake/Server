@@ -13,13 +13,13 @@ Salve o histórico de visualização, vídeos curtidos e playlists de contas com
 Filtre por data, qualidade ou expressão regular. Personalize os nomes dos arquivos.
 
 00:00:22.000 --> 00:00:26.500
-Configure DNS criptografado e proxies. O modo anônimo oculta detalhes sensíveis na tela.
+Configure o DNS criptografado e os proxies. Oculte dados sensíveis na tela.
 
 00:00:26.500 --> 00:00:29.000
 O Tor pode rotear conexões compatíveis pela rede Tor.
 
 00:00:29.000 --> 00:00:33.500
-A fragmentação de SNI depende da plataforma e da rede. Os endereços IP de destino podem continuar visíveis.
+Os downloads podem aguardar se a conexão exigida cair.
 
 00:00:33.500 --> 00:00:36.500
 Selecione a versão do HTTP, a identidade do navegador e a interface de rede.

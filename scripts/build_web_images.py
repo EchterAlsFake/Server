@@ -20,15 +20,15 @@ def build():
     with Image.open(MEDIA / "promo-poster.jpg") as original:
         poster = original.resize((1280, 720), Image.Resampling.LANCZOS)
         poster.save(output / "promo-poster.webp", quality=88, method=6)
-    for name in ("filters", "accounts", "privacy", "downloads", "guide-desktop-3.9.1"):
+    for name in ("filters", "accounts", "privacy", "downloads"):
         with Image.open(MEDIA / f"{name}.png") as original:
             for width in (480, 960):
                 height = round(original.height * width / original.width)
                 image = original.resize((width, height), Image.Resampling.LANCZOS)
                 image.save(output / f"{name}-{width}.webp", quality=90, method=6)
 
-    for name in ("android-account", "guide-mobile-3.9.1"):
-        with Image.open(MEDIA / f"{name}.jpg") as original:
+    for name in ("android-account-4.1.0", "guide-android-start-4.1.0", "guide-android-add-4.1.0"):
+        with Image.open(MEDIA / f"{name}.png") as original:
             for width in (360, 720):
                 height = round(original.height * width / original.width)
                 original.resize((width, height), Image.Resampling.LANCZOS).save(

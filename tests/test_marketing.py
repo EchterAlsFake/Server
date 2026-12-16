@@ -101,7 +101,7 @@ class MarketingTests(ServerTestCase):
         self.assertIn(b'Install the Android app', home)
         self.assertIn(b'https://github.com/EchterAlsFake/Server', home)
         self.assertIn(b'Your video history stays local.', home)
-        self.assertIn(b'IP-derived check values', home)
+        self.assertIn(b'aggregate website traffic counts', home)
         self.assertNotIn(b'No IP logs.', home)
         self.assertEqual(home.count(b'Download Free'), 3)
         self.assertIn(b'aria-label="Legal information"', home)

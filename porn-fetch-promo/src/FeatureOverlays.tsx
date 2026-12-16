@@ -127,7 +127,7 @@ export const PrivacyExplanation = () => {
       </Interactive.Div>
       {"footnote" in step && (
         <Interactive.Div
-          name="SNI privacy limitation · asterisk note"
+          name="Protected connection limitation"
           style={{
             marginTop: 22,
             paddingTop: 19,

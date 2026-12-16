@@ -19,7 +19,7 @@
     <div class="guide-method">
         <h2>{{ _("Save a video") }}</h2>
         <ol class="guide-sequence" role="list">
-            {% call step(_("Tap Add videos in Downloads"), _("The panel opens with the URL field and your output folder.")) %}
+            {% call step(_("Tap Add videos in Downloads"), _("Expand Output to check the destination folder.")) %}
                 {{ phone_image('start', 'start', _("Porn Fetch %(platform)s Downloads screen with Add videos", platform="Android")) }}
             {% endcall %}
             {% call step(_("Check the output folder"), _("This is where your file will go. To change it, use Choose folder.")) %}
@@ -28,17 +28,10 @@
             {% call step(_("Paste the link into Video URL"), _("Your page address appears above Get Video.")) %}
                 {{ phone_image('add', 'add', _("%(platform)s Add videos panel with Video URL, Get Video and Output folder", platform="Android")) }}
             {% endcall %}
-            {% call step(_("Tap Get Video"), _("The video appears in Downloads with its title and quality. Ready means you can start the download.")) %}
-                {{ phone_image('ready', 'ready', _("%(platform)s fetched video card showing Ready, 720 and Download", platform="Android")) }}
-            {% endcall %}
-            {% call step(_("Tap Download on the video"), _("A progress bar appears. Files are saved to your selected folder automatically when the download finishes.")) %}
-                {{ phone_image('downloading', 'progress', _("%(platform)s download in progress with a percentage bar and Stop control", platform="Android")) }}
-            {% endcall %}
-            {% call step(_("Open the output folder in your file manager"), _("In Files by Google, open Downloads if you saved there. Your video appears among the recent files.")) %}
-                {{ cropped_image(url_for('static', filename='media/web/guide-android-files.webp'), _("Files by Google showing a newly saved video in Downloads"), 'crop-android-files', 900, 751) }}
-            {% endcall %}
+            {{ step(_("Tap Get Video"), _("The video appears in Downloads with its title and quality. Ready means you can start the download.")) }}
+            {{ step(_("Tap Download on the video"), _("A progress bar appears. Files are saved to your selected folder automatically when the download finishes.")) }}
+            {{ step(_("Open the output folder in your file manager"), _("If you chose shared storage, open Downloads/Porn Fetch.")) }}
         </ol>
-        <p class="guide-source">{{ _("Screenshots from Porn Fetch 3.9.1 show PornHub as an example. Use a %(provider)s link for this guide.", provider=guide.name) }}</p>
     </div>
 </section>
 {%- endmacro %}

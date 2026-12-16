@@ -13,13 +13,13 @@ Enregistrez l’historique de visionnage, les vidéos aimées et les playlists d
 Filtrez par date, qualité ou expression régulière. Personnalisez les noms de fichiers.
 
 00:00:22.000 --> 00:00:26.500
-Configurez un DNS chiffré et des proxies. Le mode anonyme masque les informations sensibles à l’écran.
+Configurez le DNS chiffré et les proxys. Masquez les données sensibles à l’écran.
 
 00:00:26.500 --> 00:00:29.000
 Tor peut acheminer les connexions prises en charge via le réseau Tor.
 
 00:00:29.000 --> 00:00:33.500
-La fragmentation SNI dépend de la plateforme et du réseau. Les adresses IP de destination peuvent rester visibles.
+Les téléchargements peuvent attendre si la connexion requise est coupée.
 
 00:00:33.500 --> 00:00:36.500
 Sélectionnez la version HTTP, l’identité du navigateur et l’interface réseau.

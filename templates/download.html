@@ -48,7 +48,12 @@
 </div>
 </details>
 <details class="installation-guide compact-guide" id="guide-{{ card.key }}"><summary>{{ _("Installation guide for %(platform)s", platform=card.name) }}</summary><ol>{% for step in card.steps %}<li>{{ site_text(step) }}</li>{% endfor %}</ol>{% if card.key == 'cli' %}{% include 'partials/ios_warning.html' %}<p><a {{ site_link("/download/android") }}>{{ _("Android / Termux guide") }}</a> · <a {{ site_link("/download/ios") }}>{{ _("iOS guide") }}</a></p>{% endif %}<p>{{ _("Next:") }} <a {{ site_link("/guides") }}>{{ _("learn how to save your first video") }}</a>{{ _(". Need help?") }} <a href="mailto:support@echteralsfake.me">{{ _("Contact support") }}</a> {{ _("with your version, platform and exact error.") }}</p></details>
-{% if card.key == "android" %}<details class="ux-disclosure"><summary>{{ _("Preview the Android app") }}</summary>{% include "partials/android_account_screenshot.html" %}</details>{% endif %}
+{% if card.key == "android" %}
+<details class="ux-disclosure">
+    <summary>{{ _("Preview the Android app") }}</summary>
+    {% include "partials/guide_mobile_screenshot.html" %}
+</details>
+{% endif %}
 </section>
 {% endfor %}
 <details class="ux-disclosure device-switcher"><summary>{{ _("Choose another device") }}</summary><nav class="platform-selector" aria-label="{{ _("Choose your platform") }}">
