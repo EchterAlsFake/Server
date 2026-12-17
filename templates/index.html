@@ -131,7 +131,7 @@
 
 <section class="section-space home-guides" aria-labelledby="guides-title">
     <div class="section-heading"><div><p class="eyebrow">{{ _("Getting started") }}</p><h2 id="guides-title">{{ _("Find your website.") }}<br>{{ _("Follow the steps.") }}</h2></div><p class="section-description">{{ _("Find supported link types, setup instructions and troubleshooting for each website.") }}</p></div>
-    <ul>{% for provider, guide in featured_guides.items() %}<li><a {{ site_link("/guides/download-" ~ provider ~ "-videos") }}>{{ _("How to download %(provider)s videos", provider=guide.name) }}</a></li>{% endfor %}</ul>
+    <ul>{% for provider, guide in featured_guides.items() %}<li><a {{ site_link("/guides/download-" ~ provider ~ "-videos") }}>{{ guide.title if website_language == "en" else _("How to download %(provider)s videos", provider=guide.name) }}</a></li>{% endfor %}</ul>
     <a class="text-link" {{ site_link("/guides") }}>{{ _("See all website guides →") }}</a>
 </section>
 

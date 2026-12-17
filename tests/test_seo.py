@@ -3,14 +3,15 @@
 import json
 import re
 from collections import Counter
-from html import unescape
+from html import escape, unescape
 from html.parser import HTMLParser
+from pathlib import Path
 from urllib.parse import urlsplit
 from unittest.mock import patch
 from xml.etree import ElementTree
 
 from _support import ServerTestCase, main
-from pf_server.guide_content import GUIDES, GUIDE_DATE, guide_path
+from pf_server.guide_content import CREATOR_IMPORTS, GUIDES, GUIDE_DATE, GUIDE_PUBLISHED, INPUT_FLAGS, guide_path
 from pf_server.product_catalog import ACCOUNT_LISTS, WEBSITES, WEBSITE_SUPPORT_VERSION
 
 
@@ -88,7 +89,7 @@ class SEOTests(ServerTestCase):
 
     def test_staging_remains_crawlable_so_noindex_can_be_seen(self):
         with patch.dict(main.app.config, {"SEO_INDEXING_ENABLED": False}):
-            for path in ("/", "/download", "/guides", guide_path("pornhub"), "/hi" + guide_path("pornhub")):
+            for path in ("/", "/download", "/guides", guide_path("pornhub")):
                 response = self.get(path)
                 self.assertEqual(response.headers["X-Robots-Tag"], "noindex, nofollow")
                 self.assertEqual(Page(response.text).meta["robots"], "noindex, nofollow")
@@ -124,7 +125,7 @@ class SEOTests(ServerTestCase):
                 descriptions.add(page.meta["description"])
                 graph = page.structured[0]["@graph"]
                 article = next(item for item in graph if item["@type"] == "Article")
-                self.assertEqual(article["dateModified"], guide.get("updated", guide.get("published", GUIDE_DATE)))
+                self.assertEqual(article["dateModified"], guide.get("updated", GUIDE_DATE))
                 self.assertEqual(article["mainEntityOfPage"], page.canonical)
                 crumbs = next(item for item in graph if item["@type"] == "BreadcrumbList")
                 self.assertEqual(len(crumbs["itemListElement"]), 3)
@@ -137,9 +138,8 @@ class SEOTests(ServerTestCase):
         namespace = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
         locations = [item.text for item in root.findall("s:url/s:loc", namespace)]
         self.assertEqual(len(locations), len(set(locations)))
-        for provider in GUIDES:
-            for prefix in ("", "/de", "/es", "/fr", "/nl", "/pt-br", "/hi", "/bn", "/zh-hans"):
-                self.assertIn(self.origin + prefix + guide_path(provider), locations)
+        guide_urls = {self.origin + "/guides", *(self.origin + guide_path(key) for key in GUIDES)}
+        self.assertEqual({url for url in locations if "/guides" in urlsplit(url).path}, guide_urls)
         for legal_path in ("/impress", "/privacy_policy", "/terms"):
             for prefix in ("", "/de", "/es", "/hi", "/zh-hans"):
                 self.assertIn(self.origin + prefix + legal_path, locations)
@@ -166,31 +166,41 @@ class SEOTests(ServerTestCase):
         for private in ("/porn_fetch", "/buy_license", "/buy_card", "/download_license", "/checklist", "/download/catalog.json"):
             self.assertNotIn(self.origin + private, locations)
 
-    def test_priority_guides_show_localized_opening_steps_and_search_descriptions(self):
-        from pf_server.website_locale import LANGUAGES, catalog_for, path_in_language
-
+    def test_guide_content_metadata_and_link_examples(self):
         sitemap = ElementTree.fromstring(self.get("/sitemap.xml").data)
         last_modified = {
             entry.findtext("{*}loc"): entry.findtext("{*}lastmod")
             for entry in sitemap.findall("{*}url")
         }
-        for provider in ("eporner", "xhamster"):
-            guide = GUIDES[provider]
-            for locale in LANGUAGES:
-                with self.subTest(provider=provider, locale=locale):
-                    catalog = catalog_for(locale)
-                    path = path_in_language(guide_path(provider), locale)
-                    html = self.get(path).text
-                    page = Page(html)
-                    rendered = unescape(html)
-                    intro = guide["intro"] if locale == "en" else catalog[guide["intro"]]
-                    description = guide["description"] if locale == "en" else catalog[guide["description"]]
-                    self.assertIn(f'<p class="guide-lead">{intro}</p>', rendered)
-                    self.assertEqual(rendered.count(intro), 1)
-                    self.assertEqual(page.meta["description"], description)
-                    self.assertEqual(page.meta["og:description"], description)
-                    self.assertEqual(page.meta["twitter:description"], description)
-                    self.assertEqual(last_modified[self.origin + path], guide["updated"])
+        hub_html = unescape(self.get("/guides").text)
+        for field in ("intro", "summary", "question", "answer"):
+            self.assertEqual(len({guide[field] for guide in GUIDES.values()}), len(GUIDES))
+        for provider, guide in GUIDES.items():
+            with self.subTest(provider=provider):
+                path = guide_path(provider)
+                html = self.get(path).text
+                page = Page(html)
+                rendered = unescape(html)
+                self.assertIn(guide["summary"], hub_html)
+                self.assertEqual(page.h1s, [guide["title"]])
+                self.assertIn(f'<p class="guide-lead">{guide["intro"]}</p>', rendered)
+                self.assertEqual(rendered.count(guide["intro"]), 1)
+                self.assertEqual(page.meta["description"], guide["description"])
+                self.assertEqual(last_modified[self.origin + path], guide.get("updated", GUIDE_DATE))
+                for heading, paragraphs in guide["sections"]:
+                    self.assertIn(heading, rendered)
+                    for paragraph in paragraphs:
+                        self.assertIn(paragraph, rendered)
+                for field in ("question", "answer"):
+                    self.assertIn(guide[field], rendered)
+                self.assertIn("Video URL", guide["links"])
+                for label, paths in guide["links"].items():
+                    self.assertIn(label, rendered)
+                    self.assertIn(INPUT_FLAGS[label], rendered)
+                    for example in paths:
+                        self.assertIn(f"<code>{escape(example)}</code>", html)
+                self.assertNotIn("guide-workflow", html)
+                self.assertNotIn("guide-comparison", html)
 
     def test_download_pages_identify_the_platform_and_keep_channel_urls_canonical(self):
         expectations = {
@@ -208,7 +218,7 @@ class SEOTests(ServerTestCase):
                 with self.subTest(path=prefix + path):
                     page = Page(self.get(prefix + path + "?channel=beta").text)
                     self.assertEqual(page.canonical, self.origin + prefix + path)
-                    self.assertIn(prefix + "/guides", page.links)
+                    self.assertIn("/guides", page.links)
                     self.assertIn(path, hub.links)
                     if not prefix:
                         self.assertIn(heading, page.h1s[0])
@@ -218,75 +228,64 @@ class SEOTests(ServerTestCase):
                         if detail != "terminal" or prefix != "/bn":
                             self.assertIn(detail.lower(), page.meta["description"].lower())
 
-    def test_every_localized_guide_has_translated_content_and_reciprocal_seo(self):
-        from pf_server.website_locale import catalog_for
+    def test_retired_guides_redirect_once_and_localized_pages_link_directly_to_english(self):
+        from pf_server.website_locale import LANGUAGES
 
-        locales = {
-            "de": "de", "es": "es", "fr": "fr", "nl": "nl",
-            "pt-br": "pt-BR", "hi": "hi", "bn": "bn", "zh-hans": "zh-Hans",
-        }
-        hub_html = {code: self.get(f"/{code}/guides").text for code in locales}
-        hubs = {code: Page(html) for code, html in hub_html.items()}
-        homes = {code: Page(self.get(f"/{code}/").text) for code in locales}
-        for provider, guide in GUIDES.items():
-            path = guide_path(provider)
-            english = Page(self.get(path, headers={"Accept-Language": "de,es,fr,nl,pt-BR,hi,bn,zh-Hans"}).text)
-            self.assertEqual(english.language, "en")
-            self.assertEqual(english.alternates, {
-                "en": self.origin + path, "x-default": self.origin + path,
-                **{tag: f"{self.origin}/{code}{path}" for code, tag in locales.items()},
-            })
-            for code, tag in locales.items():
-                with self.subTest(provider=provider, locale=code):
-                    prefix = f"/{code}"
-                    localized_path = prefix + path
-                    self.assertIn(localized_path, hubs[code].links)
-                    self.assertIn(localized_path, homes[code].links)
-                    response = self.get(localized_path + "?utm_source=test")
-                    self.assertEqual(response.status_code, 200)
-                    self.assertIn('class="guide-surface guide-detail"', response.text)
-                    page = Page(response.text)
-                    self.assertEqual(page.language, tag)
-                    self.assertEqual(page.canonical, self.origin + localized_path)
-                    self.assertEqual(page.alternates, english.alternates)
-                    self.assertIn(path, page.links)
-                    self.assertIn(prefix + "/download/android", page.links)
-                    self.assertIn(prefix + "/help", page.links)
-                    self.assertIn(guide["name"], page.h1s[0])
-                    self.assertNotEqual(page.h1s, english.h1s)
-                    self.assertNotEqual(page.meta["description"], english.meta["description"])
-                    self.assertNotIn("rating", page.meta)
-                    article = next(item for item in page.structured[0]["@graph"] if item["@type"] == "Article")
-                    self.assertEqual(article["inLanguage"], tag)
-                    self.assertEqual(article["mainEntityOfPage"], page.canonical)
-                    translations = catalog_for(code)
-                    self.assertIn(translations[guide["summary"]], unescape(hub_html[code]))
-                    rendered = unescape(response.text)
-                    self.assertIn(f'<p class="guide-lead">{translations[guide["intro"]]}</p>', rendered)
-                    if "description" not in guide:
-                        self.assertIn(translations[guide["summary"]], page.meta["description"])
-                    for message in (guide["intro"], guide["question"], guide["answer"],
-                                    *(text for heading, paragraphs in guide["sections"] for text in (heading, *paragraphs))):
-                        self.assertNotEqual(translations[message], message)
-                        self.assertIn(translations[message], rendered)
+        paths = ["/guides", *(guide_path(key) for key in GUIDES)]
+        for path in paths:
+            response = self.get(path, headers={"Accept-Language": "de,fr,es"})
+            page = Page(response.text)
+            self.assertEqual(response.status_code, 200)
+            self.assertEqual(page.language, "en")
+            self.assertFalse(page.alternates)
+            self.assertEqual(page.canonical, self.origin + path)
+            self.assertNotIn("language-picker", response.text)
+        for code in LANGUAGES.keys() - {"en"}:
+            home = self.get(f"/{code}/").text
+            self.assertIn(f'href="/{code}/download"', home)
+            for path in paths:
+                with self.subTest(locale=code, path=path):
+                    self.assertIn(f'href="{path}" hreflang="en" data-language-fallback', home)
+                    self.assertNotIn(f'href="/{code}{path}"', home)
+                    query = "?utm_source=test&value=one%20two"
+                    response = self.get(f"/{code}{path}{query}")
+                    self.assertEqual(response.status_code, 308)
+                    self.assertEqual(response.location, path + query)
+                    self.assertEqual(response.headers["X-Robots-Tag"], "noindex")
+            self.assertEqual(self.get(f"/{code}" + guide_path("unknown")).status_code, 404)
+        self.assertEqual(self.get("/unknown/guides").status_code, 404)
+        head = self.client.head("/zh-hans/guides", base_url=self.origin)
+        self.assertEqual(head.status_code, 308)
+        self.assertEqual(head.location, "/guides")
+        path = guide_path("eporner")
+        onion = self.client.get("/de" + path, base_url=main.app.config["ONION_ORIGIN"])
+        self.assertEqual(onion.status_code, 308)
+        self.assertEqual(onion.location, path)
 
-    def test_41_account_lists_match_compatibility_and_localization(self):
-        from pf_server.website_locale import LANGUAGES, catalog_for, path_in_language
+    def test_account_imports_are_distinct_from_list_access(self):
+        self.assertEqual(CREATOR_IMPORTS, {
+            "pornhub", "beeg", "empflix", "tnaflix", "eporner",
+            "porntrex", "redgifs", "redtube", "tube8", "youporn",
+        })
+        self.assertLess(CREATOR_IMPORTS, ACCOUNT_LISTS.keys())
+        for provider in GUIDES:
+            with self.subTest(provider=provider):
+                html = self.get(guide_path(provider)).text
+                self.assertEqual('class="guide-import"' in html, provider in CREATOR_IMPORTS)
+                self.assertEqual('id="account-heading"' in html, provider in ACCOUNT_LISTS)
 
+    def test_41_account_lists_match_compatibility(self):
         self.assertEqual(WEBSITE_SUPPORT_VERSION, "4.1.0")
         expected = {"pornhub", "xhamster", "xvideos", "beeg", "eporner", "empflix",
                     "tnaflix", "porntrex", "redgifs", "redtube", "tube8", "xnxx", "youjizz", "youporn"}
         self.assertEqual(set(ACCOUNT_LISTS), expected)
         self.assertEqual({row[0] for row in WEBSITES if row[4] == "Yes"},
                          {GUIDES[key]["name"] for key in expected})
-        for locale in LANGUAGES:
-            catalog = catalog_for(locale)
-            for key, labels in ACCOUNT_LISTS.items():
-                with self.subTest(locale=locale, provider=key):
-                    html = unescape(self.get(path_in_language(guide_path(key), locale)).text)
-                    for label in labels:
-                        translated = label if locale == "en" else catalog[label]
-                        self.assertIn(f"<li>{translated}</li>", html)
+        for key, labels in ACCOUNT_LISTS.items():
+            with self.subTest(provider=key):
+                html = unescape(self.get(guide_path(key)).text)
+                for label in labels:
+                    self.assertIn(f"<li>{label}</li>", html)
         self.assertNotIn('id="account-heading"', self.get(guide_path("xfreehd")).text)
         self.assertIn("activate Porn Fetch Premium", self.get(guide_path("eporner")).text)
         self.assertIn("HTTP 429", self.get(guide_path("eporner")).text)
@@ -358,7 +357,7 @@ class SEOTests(ServerTestCase):
                 self.assertIn(catalog.get("Updating to Porn Fetch 4.1", "Updating to Porn Fetch 4.1"), help_page)
                 for marker in (".unverified-", "settings.json", "config.ini", "Tor", "DNS", "HTTPS"):
                     self.assertIn(marker, help_page)
-                self.assertIn(path_in_language(guide_path("eporner"), locale), Page(help_page).links)
+                self.assertIn(guide_path("eporner"), Page(help_page).links)
 
     def test_privacy_disclosure_in_published_languages(self):
         from pf_server.website_locale import path_in_language, published_languages
@@ -427,60 +426,57 @@ class SEOTests(ServerTestCase):
     def test_empty_and_unavailable_catalogs_do_not_invent_downloads(self):
         for unavailable, expected in ((False, "No website-hosted packages"), (True, "temporarily unavailable")):
             with patch("pf_server.guide_routes.load_catalog", return_value={"releases": [], "unavailable": unavailable}):
-                response = self.get(guide_path("pornhub"))
+                response = self.get("/guides")
                 self.assertIn(expected, response.text)
                 self.assertNotIn('/downloads/3.9', response.text)
 
-    def test_guides_offer_platforms_relevant_links_and_consistent_images(self):
-        from pathlib import Path
-        from pf_server.guide_content import RELATED_GUIDES, GUIDE_PUBLISHED
+    def test_guides_link_to_shared_instructions_and_use_consistent_images(self):
+        hub = Page(self.get("/guides").text)
+        for link in hub.links:
+            if link.startswith("#"):
+                self.assertIn(link[1:], hub.ids)
+        for platform in ("windows", "macos", "linux", "android", "ios", "cli"):
+            self.assertIn("/download/" + platform, hub.links)
         for provider in GUIDES:
             response = self.get(guide_path(provider))
             page = Page(response.text)
             self.assertIn(f"Porn Fetch {WEBSITE_SUPPORT_VERSION}", response.text)
-            self.assertNotIn("published beta", response.text)
-            self.assertNotIn("old 3.8 release", response.text)
-            self.assertIn('Download for Free', response.text)
-            self.assertIn('Get Premium (lifetime)', response.text)
-            self.assertNotIn('Get Porn Fetch for your device', response.text)
             self.assertNotIn("?channel=beta", response.text)
-            for platform in ("windows", "macos", "linux", "android", "ios", "cli"):
-                self.assertIn("/download/" + platform, page.links)
-            related = RELATED_GUIDES[provider]
-            self.assertEqual(len(set(related)), 4)
-            self.assertNotIn(provider, related)
-            for key in related:
-                self.assertIn(guide_path(key), page.links)
+            self.assertIn("/download", page.links)
+            for anchor in ("android", "iphone", "download-steps", "cli", "free-premium"):
+                self.assertIn("/guides#" + anchor, page.links)
+            for link in page.links:
+                if link.startswith("/guides#"):
+                    self.assertIn(link.split("#")[1], hub.ids)
             article = next(row for row in page.structured[0]["@graph"] if row["@type"] == "Article")
             self.assertEqual(article["datePublished"], GUIDES[provider].get("published", GUIDE_PUBLISHED))
+            self.assertEqual(article["headline"], page.h1s[0])
+            self.assertEqual(article["inLanguage"], "en")
             self.assertEqual(article["image"], page.meta["og:image"])
             self.assertEqual(page.meta["og:image"], page.meta["twitter:image"])
-            self.assertIn('media/downloads.png', response.text)
+            self.assertEqual(page.meta["og:image:width"], "720")
+            self.assertEqual(page.meta["og:image:height"], "1600")
+            self.assertIn("Android", page.meta["og:image:alt"])
             image_path = Path(main.app.static_folder) / urlsplit(article["image"]).path.removeprefix("/static/")
             self.assertTrue(image_path.is_file())
 
     def test_android_screenshot_and_current_release_instructions(self):
-        from pathlib import Path
         screenshot = "/static/media/android-account-4.1.0.png"
-        for provider in GUIDES:
-            response = self.get(guide_path(provider))
-            self.assertIn(f"Porn Fetch {WEBSITE_SUPPORT_VERSION}", response.text)
-            self.assertNotIn("published beta", response.text)
-            self.assertNotIn("old 3.8 release", response.text)
-            self.assertIn('Download for Free', response.text)
-            self.assertIn('Get Premium (lifetime)', response.text)
-            self.assertNotIn('Get Porn Fetch for your device', response.text)
-            self.assertIn("saved to your selected folder automatically", response.text)
-            self.assertNotIn("A completed card also has", response.text)
-            self.assertNotIn(screenshot, response.text)
-            for stage in ("start", "add"):
-                name = f"guide-android-{stage}-4.1.0"
-                for filename in (f"{name}.png", f"web/{name}-720.webp"):
-                    self.assertIn(filename, response.text)
-                    self.assertTrue((Path(main.app.static_folder) / "media" / filename).is_file())
-            self.assertIn("Expand Output", response.text)
-            self.assertNotIn("3.9.1", response.text)
-            self.assertIn("Ctrl+L", response.text)
+        html = self.get("/guides").text
+        self.assertIn(f"Porn Fetch {WEBSITE_SUPPORT_VERSION}", html)
+        self.assertNotIn("published beta", html)
+        self.assertNotIn("old 3.8 release", html)
+        self.assertIn("saved to your selected folder automatically", html)
+        self.assertNotIn("A completed card also has", html)
+        self.assertNotIn(screenshot, html)
+        for stage in ("start", "add"):
+            name = f"guide-android-{stage}-4.1.0"
+            for filename in (f"{name}.png", f"web/{name}-720.webp"):
+                self.assertIn(filename, html)
+                self.assertTrue((Path(main.app.static_folder) / "media" / filename).is_file())
+        self.assertIn("Expand Output", html)
+        self.assertNotIn("3.9.1", html)
+        self.assertIn("Ctrl+L", html)
         android = self.get("/download/android")
         self.assertIn(screenshot, android.text)
         for name in ("android-account-4.1.0", "guide-android-start-4.1.0"):
@@ -489,28 +485,25 @@ class SEOTests(ServerTestCase):
                 self.assertTrue((Path(main.app.static_folder) / "media" / filename).is_file())
         self.assertIn("first five videos", self.get(guide_path("xvideos")).text)
 
-    def test_mobile_guides_preserve_search_content_and_explain_ios_compatibility_before_purchase(self):
-        for provider in GUIDES:
-            response = self.get(guide_path(provider))
-            html = response.text
-            self.assertLess(html.index('id="android"'), html.index('id="download-steps"'))
-            self.assertLess(html.index('id="iphone"'), html.index('id="download-steps"'))
-            self.assertLess(html.index('id="all-platforms"'), html.index('id="android"'))
-            article = html[html.index('<article class="product-document video-guide">'):]
-            self.assertLess(article.index("Use Porn Fetch 4.1 or later on iOS 15+"), article.index('href="/porn_fetch"'))
-            self.assertIn('/download/ios', article)
-            self.assertIn('On My iPhone', article)
-            self.assertNotIn('does not work on iOS', article)
-            self.assertNotIn('guide-ios-', html)
-            self.assertIn("Up to 10 active installations", html)
-            self.assertIn("Downloads/Porn Fetch", article)
-            for heading, paragraphs in GUIDES[provider]["sections"]:
-                self.assertIn(heading, html)
-            metadata = Page(html)
-            self.assertIn("Android", metadata.meta["description"])
-            self.assertEqual(metadata.meta["og:image:width"], "720")
-            self.assertEqual(metadata.meta["og:image:height"], "1600")
-            self.assertIn("Android", metadata.meta["og:image:alt"])
+    def test_shared_guide_covers_devices_account_access_and_library_tools(self):
+        html = self.get("/guides").text
+        self.assertLess(html.index('id="android"'), html.index('id="download-steps"'))
+        self.assertLess(html.index('id="iphone"'), html.index('id="download-steps"'))
+        self.assertLess(html.index('id="all-platforms"'), html.index('id="android"'))
+        guide = html[html.index('<div class="video-guide">'):]
+        self.assertLess(guide.index("Use Porn Fetch 4.1 or later on iOS 15+"), guide.index('href="/porn_fetch"'))
+        self.assertIn('/download/ios', guide)
+        self.assertIn('On My iPhone', guide)
+        self.assertNotIn('does not work on iOS', guide)
+        self.assertNotIn('guide-ios-', html)
+        self.assertIn("Downloads/Porn Fetch", guide)
+        for text in ("--model", "--playlist", "--resume", "Video selection", "Save sign-in",
+                     "Import subscriptions into Creators", "Add and scan", "Quick check",
+                     "Automatically download new videos", "Export for Jellyfin", "first five videos"):
+            self.assertIn(text, guide)
+        for image in ("filters.png", "accounts.png", "downloads.png"):
+            self.assertIn("media/" + image, guide)
+        self.assertIn("Android", Page(html).meta["description"])
         home = self.get("/").text
         self.assertNotIn('class="guide-surface', home)
         self.assertNotIn('/static/guides.js', home)
@@ -521,10 +514,10 @@ class SEOTests(ServerTestCase):
             return [{"experimental": False}] if platform == "android" else []
 
         with patch("pf_server.guide_routes.latest_artifacts", side_effect=artifacts):
-            html = self.get(guide_path("xvideos")).text
+            html = self.get("/guides").text
             self.assertNotIn("No Android APK is currently listed", html)
         with patch("pf_server.guide_routes.latest_artifacts", return_value=[{"experimental": True}]):
-            html = self.get(guide_path("xvideos")).text
+            html = self.get("/guides").text
             self.assertIn("No Android APK is currently listed", html)
 
     def test_excluded_legal_pages_omit_new_locales_and_use_fallback_links(self):

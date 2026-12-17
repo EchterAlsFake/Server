@@ -1,39 +1,212 @@
 {% extends "guide_base.html" %}
+{% from "partials/guide_mobile_steps.html" import android_steps, step %}
+{% from "partials/guide_phone_image.html" import cropped_image %}
 {% block content %}
-<div class="guides-page">
+<div class="video-guide">
     {% include "partials/breadcrumbs.html" %}
-    <header class="page-heading">
-        <h1>{{ _("Video download guides for supported sites") }}</h1>
-        <p>{{ _("Choose a website for a step-by-step mobile walkthrough, real app screenshots, supported links, and troubleshooting. Desktop and CLI instructions are included too.") }}</p>
+    <header class="guide-hero">
+        <h1>Porn Fetch guides</h1>
+        <p class="guide-lead">Find a link format for one of {{ guides|length }} supported sites or <a href="#first-video">save your first video</a> with Porn Fetch {{ support_version }}.</p>
+        <nav class="guide-shortcuts" aria-label="Guide topics">
+            <a href="#selection">Playlists &amp; filters</a>
+            <a href="#files">Files &amp; folders</a>
+            <a href="#accounts">Accounts</a>
+            <a href="#creators">Creators</a>
+            <a href="#library">Jellyfin</a>
+            <a href="#free-premium">Free &amp; Premium</a>
+        </nav>
     </header>
-    <div class="guide-platform-grid guide-platforms" aria-label="{{ _("Get the mobile app") }}">
-        <div class="guide-platform-card"><h2>Android</h2><p>{{ _("Android 9+. Install the APK directly on your phone.") }}</p><a class="btn btn-secondary" {{ site_link("/download/android") }}>{{ _("Android download & setup →") }}</a></div>
-        <div class="guide-platform-card"><h2>iPhone</h2><p>{{ _("iOS 15+.") }} <strong>{{ _("PC required for sideloading.") }}</strong></p><a class="btn btn-secondary" {{ site_link("/download/ios") }}>{{ _("iPhone download & setup →") }}</a></div>
-    </div>
-    <p class="guide-intro">{{ _("These instructions cover Porn Fetch %(version)s.", version=support_version) }} <a {{ site_link("/releases") }}>{{ _("Check release notes") }}</a>.</p>
-    <section aria-labelledby="start-title">
-        <h2 id="start-title">{{ _("Start here") }}</h2>
-        <div class="guide-grid">
-        {% for provider, guide in guides.items() %}{% if loop.index <= 5 %}
-            <article class="guide-card"><h3><a {{ site_link("/guides/download-" ~ provider ~ "-videos") }}>{{ _("How to download %(provider)s videos", provider=guide.name) }}</a></h3><p>{{ guide.summary }}</p></article>
-        {% endif %}{% endfor %}
+    <section id="sites" aria-labelledby="sites-heading">
+        <div class="directory-heading">
+            <h2 id="sites-heading">Guides by website</h2>
+            <label hidden class="guide-filter">
+                <span class="visually-hidden">Filter guides by website or topic</span>
+                <input type="search" placeholder="Filter by site or topic" aria-controls="site-directory">
+            </label>
+        </div>
+        <ul class="guide-directory" id="site-directory">
+            {% for provider, guide in guides.items()|sort(attribute='1.name') %}
+            <li data-topics="{{ guide.title }} {{ guide.question }} {{ guide.links|join(' ') }} {{ account_lists.get(provider, ())|join(' ') }}{% if provider in creator_imports %} Import subscriptions Creators{% endif %}">
+                <a href="{{ guide_path(provider) }}"><strong>{{ guide.name }}</strong><span>{{ guide.summary }}</span></a>
+            </li>
+            {% endfor %}
+        </ul>
+        <p id="directory-status" role="status"></p>
+        <p>Use a full page URL in the app. It can filter entries in a list, but it can’t search a website by keyword.</p>
+    </section>
+    <section id="first-video" aria-labelledby="first-heading">
+        <h2 id="first-heading">Save your first video</h2>
+        <p>Open the video in your browser and copy the address from the address bar. Only download material you have permission to save. <a href="/legal-statement">Responsible use for adults 18+</a></p>
+        <nav id="all-platforms" class="guide-device-selector" aria-label="Platform instructions">
+            {% for key, target, icon, label in [('android','android','android','Android'), ('ios','iphone','ios','iPhone'), ('desktop','download-steps','macos','Desktop'), ('cli','cli','cli','CLI')] %}
+            <a class="guide-device-tab" data-platform="{{ key }}" id="tab-{{ key }}" href="#{{ target }}" aria-controls="{{ target }}">
+                <img src="{{ url_for('static', filename='media/platforms/' ~ icon ~ '.svg') }}" alt="" width="24" height="24">{{ label }}
+            </a>
+            {% endfor %}
+            <a class="guide-device-tab guide-all" data-platform="all" href="#all-platforms">All platforms</a>
+        </nav>
+        <div id="mobile-downloads">
+            {{ android_steps(android_available, catalog_unavailable) }}
+            <section id="iphone" class="guide-workflow" data-guide-platform="ios" aria-labelledby="ios-title">
+                <div class="guide-setup">
+                    <h2 id="ios-title">iPhone / iPad</h2>
+                    <p>Use Porn Fetch 4.1 or later on iOS 15+. Version 4.0.1 could crash at startup.</p>
+                    {% include "partials/ios_warning.html" %}
+                    <a class="btn btn-secondary" {{ site_link("/download/ios") }}>iPhone download &amp; setup →</a>
+                </div>
+                <div class="guide-method">
+                    <h2>Save a video</h2>
+                    <ol class="guide-sequence" role="list">
+                        {{ step("Tap Add videos in Downloads", "Copy the full video page address from your browser.") }}
+                        {{ step("Paste the link into Video URL", "Your page address appears above Get Video.") }}
+                        {{ step("Tap Get Video", "Expand the video card to pick a quality. Wait for Ready before starting the transfer.") }}
+                        {{ step("Tap Download on the video", "Open Files and look for the Porn Fetch folder under On My iPhone or On My iPad.") }}
+                    </ol>
+                </div>
+            </section>
+        </div>
+        <section id="download-steps" class="guide-workflow" data-guide-platform="desktop" aria-labelledby="desktop-title">
+            <div class="guide-setup">
+                <h2 id="desktop-title">Desktop</h2>
+                <h3>Before your first download</h3>
+                <p>Install Porn Fetch. <a {{ site_link("/download/windows") }}>Windows</a> · <a {{ site_link("/download/macos") }}>macOS</a> · <a {{ site_link("/download/linux") }}>Linux</a></p>
+                <p>Copy the full video page address from your browser.</p>
+            </div>
+            <div class="guide-method">
+                <h2>Save a video</h2>
+                <ol class="guide-sequence" role="list">
+                    {{ step("Settings → Downloads → Save videos to", "This is where your file will go.") }}
+                    {% call step("Paste the link in Queue", "One field accepts video, channel and playlist links. Ctrl+L focuses it.") %}
+                        {{ cropped_image(url_for('static', filename='media/downloads.png'), "Porn Fetch Queue with a single link field and Get Video", 'crop-desktop', 1440, 900) }}
+                    {% endcall %}
+                    {{ step("Select Get Video", "Check the title and select an available quality. Ready means the file is waiting for you to start the transfer.") }}
+                    {{ step("Select Download on the video row", "The progress indicator shows the transfer. Wait for it to finish.") }}
+                    {{ step("Open your output folder", "Use Show in folder to locate the completed file.") }}
+                </ol>
+            </div>
+        </section>
+        <section id="cli" class="guide-workflow" data-guide-platform="cli" aria-labelledby="cli-title">
+            <div class="guide-setup">
+                <h2 id="cli-title">Command line</h2>
+                <h3>Before your first download</h3>
+                <p><a {{ site_link("/download/cli") }}>CLI installation guide</a></p>
+                <p>Use your installed CLI executable in place of porn-fetch-cli if it has a different name or path.</p>
+                <p>Copy the full video page address from your browser.</p>
+            </div>
+            <div class="guide-method">
+                <h2>Save a video</h2>
+                <ol class="guide-sequence" role="list">
+                    {% call step("Run the CLI with --help", "The help lists --url for the video and --output for the destination.") %}
+                        {{ cropped_image(url_for('static', filename='media/web/guide-cli-help.png'), "Porn Fetch CLI help showing the URL and output options", 'crop-cli', 440, 261) }}
+                    {% endcall %}
+                    {% call step("Run the download command", "Replace VIDEO_URL with your page address. Keep the quotes around both paths.") %}
+                        <pre><code translate="no">porn-fetch-cli --url "VIDEO_URL" --output "./PornFetch"</code></pre>
+                    {% endcall %}
+                    {{ step("Open your output folder", "Look for the PornFetch folder where you ran the command. Change --output to save elsewhere.") }}
+                </ol>
+                <p>Repeat <code>--url</code> for several videos. For a profile, use <code>--model</code>. For a playlist, use <code>--playlist</code> or <code>--collection</code>. These commands start downloads. To review a list before saving, use the app’s Queue.</p>
+                <p>To restart <strong>all</strong> paused transfers, run <code>porn-fetch-cli --resume</code> under the same user account.</p>
+            </div>
+        </section>
+        {% if catalog_unavailable %}<p class="guide-availability" role="status">The release catalog is temporarily unavailable. <a {{ site_link("/download") }}>Check downloads again shortly</a>.</p>
+        {% elif not releases_available %}<p class="guide-availability" role="status">No website-hosted packages are available right now. <a {{ site_link("/download") }}>Check download availability</a>.</p>{% endif %}
+    </section>
+    <section id="selection" class="guide-topic" aria-labelledby="selection-title">
+        <div>
+            <h2 id="selection-title">Pick a few videos from a long list</h2>
+            <p>Copy a channel or playlist address from one of the <a href="#sites">site guides</a>. On mobile, open <strong>Add videos</strong>, choose <strong>Model URL</strong> for a profile or <strong>Playlist URL</strong> for a collection, then tap <strong>Get Videos</strong>.</p>
+            <p>On desktop, open <strong>Queue → Video selection → Add filter</strong> before loading the link. To find episodes in HD, set <strong>Title</strong> to contain “Episode” and <strong>Resolution</strong> to at least 720p. Both rules must match. Resolution checks the highest quality the source offers. You still choose which quality to save.</p>
+            <p>Paste your link and choose <strong>Load channel</strong> or <strong>Load playlist</strong>. Check the rows you want and choose <strong>Download selected</strong>. If a list comes back empty, use <strong>Remove all filters</strong>, check <strong>Maximum results</strong> in Settings and load it again. Changing a filter only affects new lookups.</p>
+        </div>
+        {{ cropped_image('/static/media/filters.png', 'Video selection with Title containing Episode and Resolution set to at least 720p', 'filters-preview', 1440, 1060, '/static/media/web/filters-960.webp') }}
+    </section>
+    <section id="files" aria-labelledby="files-title">
+        <h2 id="files-title">Name files and keep progress</h2>
+        <div class="guide-columns">
+            <div>
+                <h3>Put each channel in its own folder</h3>
+                <p>Before loading a list, open <strong>Queue → Video selection → Output</strong> on desktop or <strong>Add videos → Output</strong> on mobile. In the title format field, try this pattern.</p>
+                <pre><code translate="no">$author/$index - $title</code></pre>
+                <p>The slash creates a subfolder under your output folder. The first entry in a list from Studio A might become <code>Studio A/01 - Episode One.mp4</code>. For overlapping lists, include <code>$video_id</code> to distinguish videos with the same title.</p>
+            </div>
+            <div>
+                <h3>Continue an interrupted download</h3>
+                <p>If you plan to resume later, leave <strong>Delete partial files when stopping</strong> off in desktop Video selection. Enabling it discards unfinished parts, so the next attempt starts from the beginning.</p>
+                <p>In <a href="#creators">Creators</a>, interrupted transfers reopen paused. Reuse the saved subscription to resume with the original filename, destination and quality. New settings apply to videos that haven’t been prepared yet.</p>
+            </div>
         </div>
     </section>
-    <section aria-labelledby="more-title">
-        <h2 id="more-title">{{ _("More supported websites") }}</h2>
-        <div class="guide-grid guide-grid-compact">
-        {% for provider, guide in guides.items() %}{% if loop.index > 5 %}
-            <article class="guide-card"><h3><a {{ site_link("/guides/download-" ~ provider ~ "-videos") }}>{{ _("%(provider)s download guide", provider=guide.name) }}</a></h3><p>{{ guide.summary }}</p></article>
-        {% endif %}{% endfor %}
+    <section id="accounts" class="guide-topic" aria-labelledby="accounts-title">
+        <div>
+            <h2 id="accounts-title">Find a favorite or a saved playlist</h2>
+            <p>You can connect accounts on {{ account_lists|length }} sites. Open <strong>Account</strong>, choose the website and review its available lists. Select <strong>Connect account</strong> in the app. Use a sign-in method shown for that site. On desktop, <strong>Reuse browser sign-in</strong> lets you import an existing session where supported. If your session expires, sign in again on the site and repeat the import.</p>
+            <p>Use <strong>Browse</strong> when the app needs you to pick a playlist or subscription first. Then choose <strong>Load videos</strong> and review the queue. Access to your lists doesn’t give you permission to download restricted media.</p>
+            <p>For a shared computer, keep the sign-in temporary. <strong>Save sign-in</strong> encrypts the session on this device. To remove it, choose <strong>Manage connection → Disconnect locally</strong>. Never share cookies, session tokens or passwords with support.</p>
         </div>
+        {{ cropped_image('/static/media/accounts.png', 'Account screen showing available PornHub lists before connecting', 'accounts-preview', 1440, 900, '/static/media/web/accounts-960.webp') }}
     </section>
-    <section class="guide-basics" aria-labelledby="basics-title">
-        <h2 id="basics-title">{{ _("Before your first download") }}</h2>
-        <p>{{ _("Install the app for") }} <a {{ site_link("/download/android") }}>Android</a> {{ _("or") }} <a {{ site_link("/download/ios") }}>iPhone</a>{{ _(". iPhone installation requires a PC to sign and sideload the IPA; no jailbreak is required for the native app. Porn Fetch is also available for") }} <a {{ site_link("/download/windows") }}>Windows</a>, <a {{ site_link("/download/linux") }}>Linux</a>, <a {{ site_link("/download/macos") }}>macOS</a>{{ _(", and the") }} <a {{ site_link("/download/cli") }}>{{ _("command line") }}</a>.</p>
-        <p>{{ _("Free use supports available qualities up to 720p, one active download and the first five videos of each public profile, model, channel or playlist. Account collections are exempt from the five-video preview. App updates and desktop download history and statistics are free. Premium unlocks higher qualities when available, parallel downloads and full public collections. Some YouPorn MP4-only videos also require a license because their resolution is unknown. Keyword search is unavailable: use a full supported page URL.") }}</p>
-        <p>{{ _("For adults 18+. Only save content you are authorized to download. Porn Fetch is independent of the listed websites; support can change when a website changes.") }}</p>
-        <div class="guide-actions"><a class="btn guide-action" {{ site_link("/download") }}>{{ _("Download for Free") }}</a><a class="btn guide-action" {{ site_link("/porn_fetch") }}>{{ _("Lifetime Premium · €%(premium_price)s", premium_price=premium_price) }}</a></div>
-        <a class="text-link" {{ site_link("/help") }}>{{ _("Installation, license, and support help →") }}</a>
+    <section id="creators" aria-labelledby="creators-title">
+        <h2 id="creators-title">Follow creators and check for new uploads</h2>
+        <p>Use <strong>Creators</strong> on desktop or Android to keep a local catalogue of a channel, profile or supported collection. If you only need one pass through a list, use <a href="#selection">the queue</a>.</p>
+        <div class="guide-columns">
+            <div>
+                <h3>Set up a subscription</h3>
+                <p>If Creators reports that PocketBase is missing, add that component through the desktop installer’s Maintenance Tool. Then choose <strong>Check again</strong>. The Android APK includes it.</p>
+                <p>Choose <strong>+ Add subscription</strong> or <strong>+ Add</strong>. Paste the source URL, give it a name and choose a folder. Check the quality, which starts at <strong>Best available</strong> for a new subscription. Choose <strong>Add and scan</strong>.</p>
+                <p>Already following people? In <strong>Account</strong>, choose <strong>Import subscriptions into Creators</strong>. Imported sources start in your default download folder. Repeat the import to pick up new follows.</p>
+                <p>You can import from {% for key in creator_imports|sort %}{% if loop.last %}and {% endif %}{{ guides[key].name }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+            </div>
+            <div>
+                <h3>Update your catalogue</h3>
+                <p>Use <strong>Scan now</strong> to refresh the list or enable <strong>Scan when Porn Fetch starts</strong>. Scans run in the app. There is no background schedule while it’s closed.</p>
+                <p><strong>Download all videos</strong> works across every page. It resumes paused transfers and retries failed ones. It skips completed, ignored and active items, even if you changed the status filter.</p>
+                <p>With Premium, <strong>Automatically download new videos</strong> queues additions found after the first successful full scan. To save the older catalogue too, start that download yourself.</p>
+            </div>
+        </div>
+        <p>Checking your files? On desktop in Creators, <strong>Quick check</strong> examines file metadata. <strong>Full verification</strong> reads every byte and can take longer. Removing a subscription leaves the downloaded files in place.</p>
+    </section>
+    <section id="library" aria-labelledby="library-title">
+        <h2 id="library-title">Organize a Jellyfin library</h2>
+        <div class="guide-columns">
+            <div>
+                <h3>For new files</h3>
+                <p>On desktop, go to <strong>Settings → Downloads → Media Library Export</strong> and choose <strong>Export for Jellyfin</strong> with Premium. Choose <strong>One folder per new video</strong> to keep the video, NFO description, JSON record and available artwork together.</p>
+                <p>Add the parent folder to a Jellyfin Movies library and scan it. You only need an API key for automatic scan notifications. Jellyfin needs access to the files themselves, even when notifications are enabled.</p>
+            </div>
+            <div>
+                <h3>For a video you already saved</h3>
+                <p>Choose <strong>Export or repair an existing video</strong> and select the file. If its Porn Fetch JSON record is still beside it, leave the source URL blank. Otherwise, supply the original video page and choose <strong>Preview metadata</strong>.</p>
+                <p>Check the details, then choose <strong>Export metadata</strong>. This rebuilds companion files and preserves the video. If the original page has disappeared, only the information you saved locally is available.</p>
+            </div>
+        </div>
+        <h3>Preview an export in the CLI</h3>
+        <p>Replace the path and <code>VIDEO_URL</code> with your existing file and its source page. Keep <code>--dry-run</code> to preview the metadata. Remove that flag when you’re ready to write the files.</p>
+        <pre><code translate="no">porn-fetch-cli --export-metadata-for "./example.mp4" --source-url "VIDEO_URL" --dry-run</code></pre>
+    </section>
+    <section id="free-premium" data-metric-section="comparison" aria-labelledby="limits-title">
+        <h2 id="limits-title">What can I save for free?</h2>
+        <div class="guide-comparison">
+            <div>
+                <h3>Free</h3>
+                <p>Download one video at a time at up to 720p. Public lists preview the first five videos before filters run. In Creators, the same five entries stay eligible across scans. Account lists are exempt from the public list preview.</p>
+                <a class="btn btn-secondary" href="/download">Download Porn Fetch</a>
+            </div>
+            <div>
+                <h3>Premium</h3>
+                <p>Load full public lists, run parallel downloads, automate creator downloads and export your library. Higher resolutions depend on the source. Some sites require a separate sign-in. A license cannot unlock restricted content.</p>
+                <a class="btn btn-secondary" href="/porn_fetch">View Premium</a>
+            </div>
+        </div>
+        <p>Still stuck? Check the <a href="/releases">release notes</a> and <a href="/help">installation and license help</a>. If you contact support, include the app version, operating system and exact error.</p>
     </section>
 </div>
+<dialog class="guide-viewer" aria-labelledby="viewer-title">
+    <div class="guide-viewer-bar">
+        <strong id="viewer-title">Full screenshot</strong>
+        <button type="button" class="guide-zoom" aria-pressed="false">Actual size</button>
+        <form method="dialog"><button autofocus>Close</button></form>
+    </div>
+    <div class="guide-viewer-image" tabindex="0" role="region" aria-labelledby="viewer-title"><img alt=""></div>
+</dialog>
 {% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='guides.js') }}" defer></script>{% endblock %}

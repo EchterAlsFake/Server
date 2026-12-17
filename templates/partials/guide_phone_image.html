@@ -1,8 +1,8 @@
 {% macro cropped_image(full, alt, crop, width, height, preview=None) -%}
 <figure class="guide-figure">
-    <a class="guide-image-link" href="{{ full }}" aria-label="{{ _('Open full screenshot: %(alt)s', alt=alt) }}">
+    <a class="guide-image-link" href="{{ full }}" aria-label="Open full screenshot of {{ alt }}">
         <span class="guide-crop {{ crop }}"><img src="{{ preview or full }}" width="{{ width }}" height="{{ height }}" alt="{{ alt }}" loading="lazy" decoding="async"></span>
-        <span class="guide-enlarge" aria-hidden="true">⛶ &nbsp;{{ _("View full screenshot") }}</span>
+        <span class="guide-enlarge" aria-hidden="true">⛶ &nbsp;View full screenshot</span>
     </a>
 </figure>
 {%- endmacro %}

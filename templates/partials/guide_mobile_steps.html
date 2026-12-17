@@ -1,36 +1,36 @@
-{% from "partials/guide_phone_image.html" import phone_image, cropped_image %}
+{% from "partials/guide_phone_image.html" import phone_image %}
 {% macro step(action, result) -%}
 <li><div class="guide-step-body"><h3>{{ action }}</h3><p>{{ result }}</p>{% if caller is defined %}{{ caller() }}{% endif %}</div></li>
 {%- endmacro %}
 
-{% macro android_steps(guide, available, unavailable) -%}
+{% macro android_steps(available, unavailable) -%}
 <section id="android" class="guide-workflow" data-guide-platform="android" aria-labelledby="android-title">
     <div class="guide-setup">
         <h2 id="android-title">Android</h2>
-        <h3>{{ _("Before your first download") }}</h3>
+        <h3>Before your first download</h3>
         <ul>
-            <li>{{ _("Android 9+. Install the APK directly on your phone.") }}</li>
-            <li>{{ _("During setup, give Porn Fetch access to a folder for your videos.") }}</li>
-            <li>{{ _("Copy the page address of a %(provider)s video you have permission to save.", provider=guide.name) }}</li>
+            <li>Android 9+. Install the APK directly on your phone.</li>
+            <li>During setup, give Porn Fetch access to a folder for your videos.</li>
+            <li>Copy the full page address of a video you have permission to save.</li>
         </ul>
-        <a class="btn btn-secondary" {{ site_link("/download/android") }}>{{ _("Android download & setup →") }}</a>
-        {% if not available %}<p class="guide-availability">{{ _("%(status)s Check the downloads page.", status=_('Package availability could not be checked.') if unavailable else _('No Android APK is currently listed.')) }}</p>{% endif %}
+        <a class="btn btn-secondary" {{ site_link("/download/android") }}>Android download &amp; setup →</a>
+        {% if not available %}<p class="guide-availability">{{ 'Package availability could not be checked.' if unavailable else 'No Android APK is currently listed.' }} Check the downloads page.</p>{% endif %}
     </div>
     <div class="guide-method">
-        <h2>{{ _("Save a video") }}</h2>
+        <h2>Save a video</h2>
         <ol class="guide-sequence" role="list">
-            {% call step(_("Tap Add videos in Downloads"), _("Expand Output to check the destination folder.")) %}
-                {{ phone_image('start', 'start', _("Porn Fetch %(platform)s Downloads screen with Add videos", platform="Android")) }}
+            {% call step("Tap Add videos in Downloads", "Expand Output to check the destination folder.") %}
+                {{ phone_image('start', 'start', "Porn Fetch Android Downloads screen with Add videos") }}
             {% endcall %}
-            {% call step(_("Check the output folder"), _("This is where your file will go. To change it, use Choose folder.")) %}
-                {{ phone_image('add', 'folder', _("%(platform)s Add videos panel with Video URL, Get Video and Output folder", platform="Android")) }}
+            {% call step("Check the output folder", "This is where your file will go. To change it, use Choose folder.") %}
+                {{ phone_image('add', 'folder', "Android Add videos panel with Video URL, Get Video and Output folder") }}
             {% endcall %}
-            {% call step(_("Paste the link into Video URL"), _("Your page address appears above Get Video.")) %}
-                {{ phone_image('add', 'add', _("%(platform)s Add videos panel with Video URL, Get Video and Output folder", platform="Android")) }}
+            {% call step("Paste the link into Video URL", "Your page address appears above Get Video.") %}
+                {{ phone_image('add', 'add', "Android Add videos panel with Video URL, Get Video and Output folder") }}
             {% endcall %}
-            {{ step(_("Tap Get Video"), _("The video appears in Downloads with its title and quality. Ready means you can start the download.")) }}
-            {{ step(_("Tap Download on the video"), _("A progress bar appears. Files are saved to your selected folder automatically when the download finishes.")) }}
-            {{ step(_("Open the output folder in your file manager"), _("If you chose shared storage, open Downloads/Porn Fetch.")) }}
+            {{ step("Tap Get Video", "The video appears in Downloads with its title and quality. Ready means you can start the download.") }}
+            {{ step("Tap Download on the video", "A progress bar appears. Files are saved to your selected folder automatically when the download finishes.") }}
+            {{ step("Open the output folder in your file manager", "If you chose shared storage, open Downloads/Porn Fetch.") }}
         </ol>
     </div>
 </section>

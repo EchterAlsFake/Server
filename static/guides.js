@@ -2,6 +2,24 @@
   const guide = document.querySelector('.video-guide');
   if (!guide) return;
 
+  const filter = guide.querySelector('.guide-filter');
+  const search = filter.querySelector('input');
+  const entries = [...guide.querySelectorAll('.guide-directory li')];
+  const status = guide.querySelector('#directory-status');
+  function filterGuides() {
+    const term = search.value.trim().toLowerCase();
+    let matches = 0;
+    for (const entry of entries) {
+      entry.hidden = !`${entry.textContent} ${entry.dataset.topics}`.toLowerCase().includes(term);
+      if (!entry.hidden) matches++;
+    }
+    status.textContent = !term ? '' : matches ? `${matches} of ${entries.length} guides` :
+      'No matches. Try a website name or clear the filter to see every guide.';
+  }
+  filter.hidden = false;
+  search.addEventListener('input', filterGuides);
+  window.addEventListener('pageshow', filterGuides);
+
   const choices = [...guide.querySelectorAll('.guide-device-tab')];
   const panels = [...guide.querySelectorAll('[data-guide-platform]')];
   const ua = navigator.userAgent;

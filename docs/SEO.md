@@ -4,6 +4,9 @@ Research and source review: **25 October 2026**. Initial audience: English-speak
 adults looking for a supported video-downloading workflow. Canonical product
 origin: `https://pornfetch.to`.
 
+For current guide maintenance, see the [source checklist](#guide-inventory-and-source-checklist).
+The dated sections below describe earlier website versions.
+
 ## Search Console review on 18 November 2026
 
 Google web search for 18 October–14 November recorded 8,792 clicks and 97,654
@@ -376,69 +379,52 @@ delivery assets are checked in, so deployment does not need to rebuild them.
 
 ## Guide inventory and source checklist
 
-All paths below the guide hub use `/guides/download-<provider>-videos`.
-The five featured providers are an editorial priority requested for this launch,
-not a search-volume estimate. Search Console will supply real query evidence.
+The English directory at `/guides` contains the shared device walkthroughs,
+screenshots, account setup, filters, Creators and library export instructions.
+Each supported site has a separate `/guides/download-<provider>-videos` page.
+Keep the first five entries in `GUIDES` in the intended homepage order.
 
-App references are relative to the sibling `Porn_Fetch` repository. Baseline
-capabilities: `docs/WEBSITES.md`; source version and publishing caveat: `CONTEXT.md`.
-URL kinds and forms: `src/shared/provider_routing.py` (`HOST_PATTERNS`,
-`PROFILE_SEGMENTS`, `COLLECTION_SEGMENTS`, `route_url`, `_is_video_url`).
+The guide directory and articles are English only. Other website languages
+link straight to the English URLs and mark them as language fallbacks.
+Previously translated guide URLs return a permanent redirect to their English
+equivalent. Keep redirects out of the sitemap and language alternatives.
+If translations return, check the text, links and screenshots against the
+current release before publishing the translated routes again.
 
-| Provider | Specific guide coverage and source checks |
-| --- | --- |
-| PornHub | Video and short routing; playlists and profile tabs; account history, recommendations, feed and favorites; CLI-only albums. Check routing plus account UI and CLI album flow. |
-| XHamster | Videos, moments/shorts, profiles; liked videos and authenticated account playlists. Check account UI's playlist field and `fetch_account_videos`; do not describe a public playlist flow. |
-| XVideos | Videos, profiles and collections; session-token/browser-cookie login and account lists. Check account UI. `route_url` explicitly rejects Quickies fragments. |
-| Eporner | Case-sensitive video IDs, supported localized video and profile paths; quality caveat. Check `eporner_video_id`, `resolve_video`, and `UI/AppStrings.qml` quality help. |
-| XNXX | Individual videos and profile/user/performer pages. Check routing and capability table; there is no app keyword-search or login feature. |
-| SpankBang | ID/locale-prefixed profiles and supported individual video forms. A single-video path containing `playlist` does not imply collection fetching. Check `_content_section` and `_is_video_url`. |
-| YouPorn | Watch/embed URLs and individual `collection(s)/videos/ID` paths; unknown-resolution MP4 entitlement caveat. Check collection routing, shared preparation, and license gates. |
-| Beeg | Signed numeric video IDs; no profiles. Check video routing and `UI/AppStrings.qml` strict-language/API caveat. |
-| Porntrex | Numeric video pages, supported model/channel pages, filters and result limits. Check routing, GUI processor, and settings. |
-| XFreeHD | Video input and SD/HD mapping; CLI-only albums. Check `src/shared/media.py::xfreehd_quality`, routing, and CLI single-download flow. |
-| RedTube | Numeric videos, playlists, profile types, restricted user-feed caveat. Check routing and `docs/URL_TEST_FIXTURES.md`. |
-| Thumbzilla | Watch links, playlists, performer/channel/amateur pages; no app account login. Check routing and capability table. |
-| Tube8 | Video paths and profile types, with public user-feed limitations. Check routing and `docs/URL_TEST_FIXTURES.md`. |
-| EMPFlix | Supported legacy/numeric video forms and profile/performer pages. Check video routing; do not assume TNAFlix channel support. |
-| TNAFlix | Legacy/numeric video forms plus profile/performer/channel pages. Check video and profile routing. |
+For changes to an article, check the matching code in the sibling
+`Porn_Fetch` repository.
 
-Common instructions were checked against:
-
-- `src/frontend/UI/DownloadsPage.qml`: Video URL → Get Video; quality per row;
-  Download and Download Selected; distinct Model URL and Playlist URL inputs.
-- `src/frontend/UI/AndroidDownloadsPage.qml`: Add videos; URL-kind selector;
-  Get Video/Get Videos; quality per card; Download; automatic output-folder saving; folder control (published 3.8.82).
-- `src/frontend/UI/SettingsPage.qml`: Output Path, Max Result Limit.
-- `src/frontend/UI/AccountPage.qml` and `AndroidAccountPage.qml`: provider-specific
-  account authentication and lists. Avoid implying browser-cookie import is
-  available in every device/browser combination.
-- `src/backend/video_processor.py`: filtering and selected quality;
-  `src/backend/download_manager.py` and `src/cli/downloads.py`:
-  download/entitlement enforcement; `src/shared/media.py`: 720p free maximum.
-- `src/cli/wizard.py`, `flows/single_download.py`, `flows/scrape.py`,
-  `flows/accounts.py`, `downloads.py`, and `batch.py`: terminal workflows.
-
-Do not advertise HQporner or MissAV based on the separate API documentation: they
-are not supported app providers. Native iOS 15+ GUI support is now available through a sideloaded IPA. Do not imply universal
-account access, every source resolution, or in-app keyword search.
+- Compare the public capability overview in `docs/WEBSITES.md` with
+  `src/shared/supported_websites.py` and `src/shared/provider_routing.py`.
+  Exercise example addresses with `route_url` using synthetic IDs. A match
+  only establishes the input type. An upstream provider can still reject it.
+- Check list labels and subscription imports in
+  `src/shared/account_capabilities.py`. Check the actual controls under
+  `src/frontend/UI`, especially `AccountDetail.qml`, `DownloadsPage.qml`
+  and `AndroidDownloadsPage.qml`. Desktop Queue uses a single URL field.
+- Check file names and quality choices in `src/shared/download_options.py`
+  and `src/shared/media.py`. Check terminal examples in `src/cli/batch.py`.
+- Check subscription limits, scan behavior and library export against
+  `docs/CREATORS.md`, `docs/LICENSING.md`, `docs/JELLYFIN_METADATA.md` and
+  the corresponding controls in the client.
 
 ## Updating content
 
-Edit `pf_server/guide_content.py` and the guide templates; do not edit generated
-API docs to change these user guides. Maintain a distinct explanation for each
-provider rather than replacing its name in generic marketing paragraphs.
+Edit `pf_server/guide_content.py` for site-specific tasks, URL examples,
+limitations, troubleshooting and metadata. Use `templates/guides.html` for
+procedures shared by sites. Keep personal lists separate from public link
+types. Never put real credentials or private list URLs in examples.
 
-`GUIDE_DATE` is the initial publication date. For a substantive change to one
-provider, add/update that record's ISO `updated` date. The visible date, Article
-`dateModified`, and sitemap `lastmod` read that same value. Do not refresh dates
-on deployment. If shared instructions change materially, update affected records.
+`GUIDE_PUBLISHED` and an article’s optional `published` field record the
+original publication date. `GUIDE_DATE` is the default revision date. For a
+substantive edit to one article, set its ISO `updated` date. The visible date,
+Article `dateModified` and sitemap `lastmod` use the same value. Leave those
+dates unchanged on routine deployments.
 
-Recheck the source checklist when the app's URL routing, account workflows,
-quality gates, or interface labels change. Keep beta wording aligned with the
-actual release status. Prefer accurate limitations over a promise the app cannot
-fulfill. Use source links, release notes and maintainer information to make the
-project verifiable; never claim an upstream test passed unless it actually ran.
+Run `uv run --locked python -m unittest discover -s tests -p test_seo.py` to
+check the sitemap, redirects, metadata and article links. Run
+`uv run --locked python scripts/check_seo_browser.py` for device selection,
+the directory filter, keyboard navigation and the JavaScript-free experience.
 
 ## Deployment and public verification
 

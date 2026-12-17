@@ -31,15 +31,13 @@ LANGUAGE_TAGS = {"zh-hans": "zh-Hans", "pt-br": "pt-BR"}
 LEGACY_LEGAL_ROUTES = {"/impress", "/privacy_policy", "/terms"}
 LEGACY_LEGAL_LOCALES = {"de", "es", "hi", "zh-hans"}
 CATALOG_DIR = Path(__file__).resolve().parents[1] / "i18n" / "website"
-# Reuse the GET views so localized pages share release and guide data with English.
+# Reuse the GET views so localized pages share release data with English.
 LOCALIZED_ROUTES = {
     "/": "pages.landing_page",
     "/download": "pages.download",
     "/download/<platform>": "downloads.platform_download",
     "/about": "pages.about",
     "/help": "downloads.help_page",
-    "/guides": "guides.index",
-    "/guides/download-<provider>-videos": "guides.provider_guide",
     "/releases": "downloads.release_history",
     "/releases/<version>": "downloads.release_notes",
     "/impress": "pages.impress",
@@ -259,6 +257,8 @@ def init_website_locale(app):
             g.website_source_path = request.path.removeprefix(f"/{locale}")
         elif locale := request.environ.get("pf.website_language"):
             g.website_language = locale
+        elif endpoint == "guides.retired_guide":
+            g.website_language, g.website_source_path = split_language(request.path)
         elif endpoint is None:
             g.website_language = split_language(request.path)[0]
 

@@ -12,7 +12,7 @@ from unittest.mock import patch
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "tests"), str(ROOT)]
 from _support import ServerTestCase, main
-from pf_server.guide_content import GUIDES
+from pf_server.guide_content import CREATOR_IMPORTS, GUIDES
 from playwright.sync_api import sync_playwright, expect
 from werkzeug.serving import make_server
 
@@ -50,7 +50,11 @@ def run():
 
                 # Test the 5 required widths: 360, 390, 768, 1024, 1440
                 for width in (360, 390, 768, 1024, 1440):
-                    context = browser.new_context(ignore_https_errors=True, reduced_motion="reduce", viewport={"width": width, "height": 844})
+                    context = browser.new_context(
+                        ignore_https_errors=True, reduced_motion="reduce",
+                        color_scheme="light" if width in (360, 1024) else "dark",
+                        viewport={"width": width, "height": 844},
+                    )
                     context.route("**/_metrics/**", lambda route: route.fulfill(body=""))
                     page = context.new_page()
                     errors = []
@@ -68,96 +72,114 @@ def run():
                             assert header_inner["height"] <= 54, f"Mobile header height should be reduced, got {header_inner['height']}"
                             expect(page.locator('.site-header .header-premium-cta')).to_be_hidden()
 
-                        # Device selector is near the top and accessible
-                        selector = page.locator('#all-platforms')
-                        expect(selector).to_be_visible()
-                        expect(page.locator('#tab-android')).to_be_visible()
-                        expect(page.locator('#tab-ios')).to_be_visible()
-                        expect(page.locator('#tab-desktop')).to_be_visible()
-                        expect(page.locator('#tab-cli')).to_be_visible()
-                        expect(page.locator('.guide-all')).to_be_visible()
-
-                        # Test platform selection: Switch to Android
-                        page.locator('#tab-android').click()
-                        expect(page.locator('#android')).to_be_visible()
-                        expect(page.locator('#iphone')).to_be_hidden()
-                        expect(page.locator('#download-steps')).to_be_hidden()
-
-                        # Verify compact tutorial screenshots in mobile steps
-                        step_preview = page.locator('#android .guide-image-link').first.bounding_box()
-                        assert step_preview["height"] <= 220, f"Tutorial screenshot height should be compact preview <= 220px, got {step_preview['height']}"
-
-                        # Switch to iPhone
-                        page.locator('#tab-ios').click()
-                        expect(page.locator('#iphone')).to_be_visible()
-                        expect(page.locator('#android')).to_be_hidden()
-                        expect(page.locator('#download-steps')).to_be_hidden()
-
-                        # Switch to Desktop
-                        page.locator('#tab-desktop').click()
-                        expect(page.locator('#download-steps')).to_be_visible()
-                        expect(page.locator('#android')).to_be_hidden()
-                        expect(page.locator('#iphone')).to_be_hidden()
-
-                        # Desktop layout check at 1024 and 1440
-                        if width >= 1024:
-                            steps_box = page.locator('#download-steps .guide-setup').bounding_box()
-                            shot_box = page.locator('#download-steps .guide-method').bounding_box()
-                            assert shot_box["x"] > steps_box["x"] + steps_box["width"], "Desktop columns must not overlap"
-                            assert abs(steps_box["y"] - shot_box["y"]) < 60, "Desktop steps and screenshot should be side-by-side in balanced two-column layout"
-                            preview = page.locator('#download-steps .guide-image-link').bounding_box()
-                            assert preview["height"] <= 340, f"Desktop screenshot height should be constrained, got {preview['height']}"
-
-                        # CLI and keyboard access to the selector.
-                        page.locator('#tab-cli').click()
-                        expect(page.locator('#cli')).to_be_visible()
-                        expect(page.locator('#download-steps')).to_be_hidden()
-                        page.locator('#tab-cli').focus()
-                        page.keyboard.press('Home')
-                        expect(page.locator('#tab-android')).to_be_focused()
-                        expect(page.locator('#android')).to_be_visible()
-                        page.keyboard.press('End')
-                        expect(page.locator('.guide-all')).to_be_focused()
-
-                        # Switch to All platforms to verify all platforms accessible together
-                        page.locator('.guide-all').click()
-                        expect(page.locator('#android')).to_be_visible()
-                        expect(page.locator('#iphone')).to_be_visible()
-                        expect(page.locator('#download-steps')).to_be_visible()
-                        assert page.locator('#iphone').bounding_box()['y'] < page.locator('#download-steps').bounding_box()['y']
-
-                        choice = page.locator('#android a[href="/download/android"]')
-                        choice.focus()
-                        expect(choice).to_be_focused()
-                        assert choice.bounding_box()["height"] >= 44
-
-                        for image in page.locator('.guide-image-link img').all():
-                            image.scroll_into_view_if_needed()
-                            page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=image.element_handle())
-                            assert image.evaluate("el => el.naturalWidth > 0")
-
-                        # The inline links also work without JavaScript. With JS, check the
-                        # modal shows the actual full-size capture and restores keyboard focus.
-                        preview = page.locator('#android .guide-image-link').first
-                        preview.focus()
-                        page.keyboard.press('Enter')
-                        viewer = page.locator('.guide-viewer')
-                        expect(viewer).to_be_visible()
-                        expect(viewer.locator('img')).to_have_js_property('src', origin + preview.get_attribute('href'))
-                        viewer.locator('.guide-zoom').click()
-                        expect(viewer.locator('.guide-zoom')).to_have_attribute('aria-pressed', 'true')
-                        page.keyboard.press('Escape')
-                        expect(viewer).to_be_hidden()
-                        expect(preview).to_be_focused()
-                        expect(page.locator('.guide-comparison a[href="/download"]')).to_be_visible()
-                        page.evaluate('scrollTo(0, 0)')
-
-                        if provider == 'xvideos':
+                        expect(page.locator("h1")).to_have_text(GUIDES[provider]["title"])
+                        expect(page.locator("#site-details")).to_be_visible()
+                        expect(page.locator("#troubleshooting")).to_contain_text(GUIDES[provider]["answer"])
+                        if provider == "xvideos":
                             page.screenshot(path=f"/tmp/guide-{engine.name}-{width}.png")
 
+                    page.locator('#android').click()
+                    expect(page).to_have_url(origin + "/guides#android")
+                    expect(page.locator("#android")).to_be_visible()
                     page.goto(origin + '/guides')
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-                    expect(page.locator('a[href="/download/ios"]').first).to_be_visible()
+                    search = page.get_by_role('searchbox')
+                    search.fill('ePorner')
+                    expect(page.locator('.guide-directory li:visible')).to_have_count(1)
+                    search.fill('import subscriptions')
+                    expect(page.locator('.guide-directory li:visible')).to_have_count(len(CREATOR_IMPORTS))
+                    search.fill('no-such-site')
+                    expect(page.locator('#directory-status')).to_contain_text('No matches')
+                    search.fill('')
+                    expect(page.locator('.guide-directory li:visible')).to_have_count(len(GUIDES))
+                    search.blur()
+                    page.evaluate('scrollTo(0, 0)')
+                    page.screenshot(path=f"/tmp/guides-{engine.name}-{width}.png")
+
+                    # The shared walkthrough exposes all four platforms.
+                    selector = page.locator('#all-platforms')
+                    expect(selector).to_be_visible()
+                    expect(page.locator('#tab-android')).to_be_visible()
+                    expect(page.locator('#tab-ios')).to_be_visible()
+                    expect(page.locator('#tab-desktop')).to_be_visible()
+                    expect(page.locator('#tab-cli')).to_be_visible()
+                    expect(page.locator('.guide-all')).to_be_visible()
+
+                    # Test platform selection: Switch to Android
+                    page.locator('#tab-android').click()
+                    expect(page.locator('#android')).to_be_visible()
+                    expect(page.locator('#iphone')).to_be_hidden()
+                    expect(page.locator('#download-steps')).to_be_hidden()
+
+                    # Verify compact tutorial screenshots in mobile steps
+                    step_preview = page.locator('#android .guide-image-link').first.bounding_box()
+                    assert step_preview["height"] <= 220, f"Tutorial screenshot height should be compact preview <= 220px, got {step_preview['height']}"
+
+                    # Switch to iPhone
+                    page.locator('#tab-ios').click()
+                    expect(page.locator('#iphone')).to_be_visible()
+                    expect(page.locator('#android')).to_be_hidden()
+                    expect(page.locator('#download-steps')).to_be_hidden()
+
+                    # Switch to Desktop
+                    page.locator('#tab-desktop').click()
+                    expect(page.locator('#download-steps')).to_be_visible()
+                    expect(page.locator('#android')).to_be_hidden()
+                    expect(page.locator('#iphone')).to_be_hidden()
+
+                    # Desktop layout check at 1024 and 1440
+                    if width >= 1024:
+                        steps_box = page.locator('#download-steps .guide-setup').bounding_box()
+                        shot_box = page.locator('#download-steps .guide-method').bounding_box()
+                        assert shot_box["x"] > steps_box["x"] + steps_box["width"], "Desktop columns must not overlap"
+                        assert abs(steps_box["y"] - shot_box["y"]) < 60, "Desktop steps and screenshot should be side-by-side in balanced two-column layout"
+                        preview = page.locator('#download-steps .guide-image-link').bounding_box()
+                        assert preview["height"] <= 340, f"Desktop screenshot height should be constrained, got {preview['height']}"
+
+                    # CLI and keyboard access to the selector.
+                    page.locator('#tab-cli').click()
+                    expect(page.locator('#cli')).to_be_visible()
+                    expect(page.locator('#download-steps')).to_be_hidden()
+                    page.locator('#tab-cli').focus()
+                    page.keyboard.press('Home')
+                    expect(page.locator('#tab-android')).to_be_focused()
+                    expect(page.locator('#android')).to_be_visible()
+                    page.keyboard.press('End')
+                    expect(page.locator('.guide-all')).to_be_focused()
+
+                    # Switch to All platforms to verify all platforms accessible together
+                    page.locator('.guide-all').click()
+                    expect(page.locator('#android')).to_be_visible()
+                    expect(page.locator('#iphone')).to_be_visible()
+                    expect(page.locator('#download-steps')).to_be_visible()
+                    assert page.locator('#iphone').bounding_box()['y'] < page.locator('#download-steps').bounding_box()['y']
+
+                    choice = page.locator('#android a[href="/download/android"]')
+                    choice.focus()
+                    expect(choice).to_be_focused()
+                    assert choice.bounding_box()["height"] >= 44
+
+                    for image in page.locator('.guide-image-link img').all():
+                        image.scroll_into_view_if_needed()
+                        page.wait_for_function("img => img.complete && img.naturalWidth > 0", arg=image.element_handle())
+                        assert image.evaluate("el => el.naturalWidth > 0")
+
+                    # The inline links also work without JavaScript. With JS, check the
+                    # modal shows the actual full-size capture and restores keyboard focus.
+                    preview = page.locator('#android .guide-image-link').first
+                    preview.focus()
+                    page.keyboard.press('Enter')
+                    viewer = page.locator('.guide-viewer')
+                    expect(viewer).to_be_visible()
+                    expect(viewer.locator('img')).to_have_js_property('src', origin + preview.get_attribute('href'))
+                    viewer.locator('.guide-zoom').click()
+                    expect(viewer.locator('.guide-zoom')).to_have_attribute('aria-pressed', 'true')
+                    page.keyboard.press('Escape')
+                    expect(viewer).to_be_hidden()
+                    expect(preview).to_be_focused()
+                    expect(page.locator('.guide-comparison a[href="/download"]')).to_be_visible()
+                    page.evaluate('scrollTo(0, 0)')
+
                     assert not errors, errors
                     context.close()
 
@@ -166,7 +188,7 @@ def run():
                     context = browser.new_context(**p.devices[device], ignore_https_errors=True, reduced_motion="reduce")
                     context.route("**/_metrics/**", lambda route: route.fulfill(body=""))
                     page = context.new_page()
-                    page.goto(origin + '/guides/download-xvideos-videos')
+                    page.goto(origin + '/guides')
                     platform = 'android' if device == 'Pixel 7' else 'ios'
                     tab_id = f'#tab-{platform}'
                     expect(page.locator(tab_id)).to_have_attribute('aria-current', 'true')
@@ -191,7 +213,9 @@ def run():
                 # No-JS fallback: All platforms visible in document order
                 context = browser.new_context(ignore_https_errors=True, java_script_enabled=False, viewport={"width": 390, "height": 844})
                 page = context.new_page()
-                page.goto(origin + '/guides/download-xvideos-videos')
+                page.goto(origin + '/guides')
+                expect(page.get_by_role('searchbox')).to_have_count(0)
+                expect(page.locator('.guide-directory li:visible')).to_have_count(len(GUIDES))
                 expect(page.locator('#android')).to_be_visible()
                 expect(page.locator('#iphone')).to_be_visible()
                 expect(page.locator('#download-steps')).to_be_visible()

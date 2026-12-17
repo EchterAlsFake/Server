@@ -33,8 +33,8 @@ PUBLIC_PAGES = {
         "Compare stable and beta Porn Fetch releases. Read what changed in each version and find its original download files and SHA-256 checksums.",
     ),
     "/guides": (
-        "Video Download Guides for Supported Sites — Porn Fetch",
-        "Find your site and follow illustrated Porn Fetch download steps for Android, iPhone, desktop or CLI. Check supported links and troubleshoot errors.",
+        "Porn Fetch guides — Downloads, accounts and Creators",
+        "Choose a site, save your first video, filter a playlist or follow creators. Get illustrated instructions for Android, iPhone, desktop and the CLI.",
     ),
     "/impress": (
         "Legal Disclosure — Porn Fetch",
@@ -69,14 +69,7 @@ def page_metadata():
     release = None
     guide = guide_for_path(path)
     if guide:
-        description = translate(guide["description"]) if "description" in guide else translate(
-            "Porn Fetch guide for %(provider)s on Android, iPhone and desktop. %(summary)s",
-            provider=guide["name"], summary=translate(guide["summary"]),
-        )
-        title_description = (
-            translate("How to Download %(provider)s Videos — Porn Fetch", provider=guide["name"]),
-            description,
-        )
+        title_description = (f"{guide['title']} — Porn Fetch", guide["description"])
     if path.startswith("/download/"):
         from .download_pages import PLATFORMS
 
@@ -176,7 +169,7 @@ def page_metadata():
             "inLanguage": language_tag(locale),
             "datePublished": guide.get("published", GUIDE_PUBLISHED),
             "image": origin + "/static/media/web/guide-android-add-4.1.0-720.webp",
-            "dateModified": guide.get("updated", guide.get("published", GUIDE_DATE)),
+            "dateModified": guide.get("updated", GUIDE_DATE),
             "author": {"@id": origin + "/#maintainer"},
             "publisher": {"@id": origin + "/#maintainer"},
         })
@@ -270,7 +263,7 @@ def sitemap():
     releases = {f"/releases/{release['version']}": release for release in request_catalog()["releases"]}
     entries = "\n".join(
         f"  <url><loc>{escape(origin + path_in_language(path, locale))}</loc>"
-        + (f"<lastmod>{guide.get('updated', guide.get('published', GUIDE_DATE))}</lastmod>"
+        + (f"<lastmod>{guide.get('updated', GUIDE_DATE)}</lastmod>"
            if (guide := guide_for_path(path)) else "")
         + "</url>"
         for path in [*paths, *releases]
